@@ -4,15 +4,18 @@ import json
 import os
 import secrets
 import sys
-import unicodedata
+import time
 from collections.abc import Awaitable, Callable
+from contextlib import contextmanager
 
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import DummyHistory, InMemoryHistory
 
 from .limits import Stopped
 from .privacy import encode, require_safe
+from .privacy import visible as _visible
 from .project import Project, identifier
+from .provider import ProviderError
 
 _HELP = """直接输入问题。↑ 和 ↓ 浏览本次终端输入，Ctrl+D 退出。
 /session NAME  切换会话
@@ -32,17 +35,6 @@ def _foreground() -> bool:
         return os.ttyname(reader) == os.ttyname(writer) and os.tcgetpgrp(reader) == os.getpgrp()
     except (OSError, ValueError, AttributeError):
         return False
-
-
-def _visible(text: str) -> str:
-    # Keep JSON escapes valid even for C1 controls, invisible format characters
-    # and Unicode line separators, which json.dumps may otherwise leave intact.
-    return "".join(
-        json.dumps(c, ensure_ascii=True)[1:-1]
-        if c != "\n" and unicodedata.category(c) in {"Cc", "Cf", "Cs", "Zl", "Zp"}
-        else c
-        for c in text
-    )
 
 
 def print_output(value: object) -> None:
@@ -119,9 +111,84 @@ async def repl(
             return
         except KeyboardInterrupt:
             print_output("已取消输入。")
+        except ProviderError as exc:
+            print_output(f"本轮模型请求失败（{_visible(str(exc))}）")
         except Stopped as exc:
             print_output(f"本轮已停止（{_visible(str(exc))}）")
         except TimeoutError:
             print_output("本轮已超时。")
         except (ValueError, OSError):
             print_output("请求或输出未通过检查，或本地操作失败。")
+
+
+def live_terminal():
+    try:
+        return (
+            _foreground()
+            and sys.stderr.isatty()
+            and os.ttyname(sys.stderr.fileno()) == os.ttyname(sys.stdout.fileno())
+            and os.getenv("TERM") != "dumb"
+        )
+    except (OSError, ValueError):
+        return False
+
+
+@contextmanager
+def stream_display(*, preview: bool):
+    """Show transient text only on a foreground terminal. Normal output stays atomic."""
+    from rich.console import Console
+    from rich.live import Live
+    from rich.text import Text
+
+    from .streaming import StreamPreview
+
+    screen = Console(file=sys.stderr, markup=False, highlight=False)
+    with Live(
+        Text("正在连接模型…", style="cyan"),
+        console=screen,
+        transient=True,
+        auto_refresh=False,
+        redirect_stdout=False,
+        redirect_stderr=False,
+    ) as live:
+        # Keep a small rolling window and render it literally. Never print a second final answer.
+        lines = []
+        length = 0
+        last = None
+        tool = False
+
+        def render(line=None):
+            nonlocal last
+            if line:
+                lines.append(line[-256:])
+                del lines[:-3]
+            now = time.monotonic()
+            if not line and last is not None and now - last < 0.10:
+                return
+            last = now
+            status = "正在准备工具请求…" if tool else f"正在生成 · {length} 字符"
+            text = Text(status, style="cyan")
+            if lines and not tool:
+                text.append(" · 未核验预览", style="dim")
+                text.append("\n" + "\n".join(lines), style="default")
+            live.update(text, refresh=True)
+
+        buffer = StreamPreview(render) if preview else None
+
+        def show(delta):
+            nonlocal length, tool, last
+            if delta is None:
+                if not tool:
+                    last = None
+                tool = True
+            elif not tool:
+                length += len(delta)
+                if buffer:
+                    buffer.feed(delta)
+            render()
+
+        try:
+            yield show
+        finally:
+            if buffer:
+                buffer.finish()

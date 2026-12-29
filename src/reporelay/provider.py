@@ -3,6 +3,8 @@
 import asyncio
 import json
 import os
+from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -151,6 +153,10 @@ class OpenAIModel:
             )
         self.client = client
         self.stream = stream
+        # A fresh preview scope per generation. None signals a tool without exposing arguments.
+        self.display: Callable[[], AbstractContextManager[Callable[[str | None], None]]] | None = (
+            None
+        )
 
     async def count(self, request: Request) -> int:
         try:
@@ -164,12 +170,18 @@ class OpenAIModel:
         try:
             params = request.parameters(self.name)
             if self.stream:
-                async with self.client.responses.stream(
-                    **params, store=False, max_output_tokens=cap
-                ) as events:
-                    async for _ in events:
-                        pass
-                    response = await events.get_final_response()
+                with (
+                    self.display() if self.display and not request.force else nullcontext() as show
+                ):
+                    async with self.client.responses.stream(
+                        **params, store=False, max_output_tokens=cap
+                    ) as events:
+                        async for event in events:
+                            if show and event.type == "response.output_text.delta":
+                                show(event.delta)
+                            elif show and event.type == "response.function_call_arguments.delta":
+                                show(None)
+                        response = await events.get_final_response()
             else:
                 response = await self.client.responses.create(
                     **params, store=False, max_output_tokens=cap

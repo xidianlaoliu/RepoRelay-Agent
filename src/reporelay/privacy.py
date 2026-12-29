@@ -3,9 +3,10 @@
 import json
 import os
 import re
+import unicodedata
 
 _SECRET = re.compile(
-    r"(?i)\b(?:sk-[\w-]{12,}|gh[pours]_[\w-]{16,}|github_pat_[\w-]{12,}|"
+    r"(?i)(?<![A-Za-z0-9_])(?:sk-[\w-]{12,}|gh[pours]_[\w-]{16,}|github_pat_[\w-]{12,}|"
     r"AKIA[0-9A-Z]{16}|AIza[\w-]{25,}|xox[baprs]-[\w-]{10,}|"
     r"bearer\s+[A-Za-z0-9_./=+-]{8,})"
     r"|-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----"
@@ -59,3 +60,14 @@ def encode(value: object) -> str:
 def observation(value: object) -> str:
     require_safe(value)
     return "<untrusted-data>" + encode(value) + "</untrusted-data>"
+
+
+def visible(text: str) -> str:
+    # Keep JSON escapes valid even for C1 controls, invisible format characters
+    # and Unicode line separators, which json.dumps may otherwise leave intact.
+    return "".join(
+        json.dumps(c, ensure_ascii=True)[1:-1]
+        if c != "\n" and unicodedata.category(c) in {"Cc", "Cf", "Cs", "Zl", "Zp"}
+        else c
+        for c in text
+    )

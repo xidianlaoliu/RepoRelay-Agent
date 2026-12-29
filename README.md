@@ -23,8 +23,10 @@ uv run reporelay demo --handoff
 
 ```bash
 uv run reporelay auth set
-uv run reporelay chat
+uv run reporelay chat --stream
 ```
+
+普通只读对话支持[终端流式预览](docs/terminal.md)。执行写操作或使用交接记忆时，终端只显示生成进度，完整核查后再交付正文。
 
 ## 从交接到执行
 
@@ -52,9 +54,8 @@ uv run reporelay chat
 
 ## 未来路线图
 
-以下内容均为后续迭代目标，尚未包含在 v0.1.0 中。
+以下内容为后续迭代目标。
 
-- **优先推进**　完善终端实时流式展示
 - **执行与校验**　执行结果独立验证、同轮多工具并发、自动 Reviewer 与驳回返工、嵌套 Plan-and-Execute
 - **协议与治理**　MCP HTTP 支持、完整操作审计日志
 - **集成与演进**　Runtime HTTP API、SDK、Skill 自动匹配与经验沉淀

@@ -6,6 +6,7 @@ import os
 import sqlite3
 import sys
 from contextlib import asynccontextmanager
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 from typing import NoReturn
@@ -47,7 +48,9 @@ def _model_options(p):
     p.add_argument("--context", type=int, default=48000, help="动态输入字符数上限")
     p.add_argument("--tokens", type=int, help="启用逐轮官方计数，限制输入与输出用量")
     p.add_argument("--output", type=int, default=2048, help="单次生成词元上限")
-    p.add_argument("--stream", action="store_true", help="请求 SSE，整条响应核验后输出")
+    p.add_argument(
+        "--stream", action="store_true", help="请求 SSE，前台 chat 显示实时进度和受限预览"
+    )
     p.add_argument("--trace", action="store_true", help="向标准错误流输出无正文事件")
 
 
@@ -225,6 +228,11 @@ async def _chat(project, args, pinned):
             run = _run(args)
             try:
                 async with _online(args) as model:
+                    if args.stream and not args.trace and console.live_terminal():
+                        model.display = partial(
+                            console.stream_display,
+                            preview=not (pinned or args.recall or args.consult or args.write),
+                        )
                     agent = Assistant(
                         project,
                         model,
