@@ -28,6 +28,7 @@ def require_safe(value: object) -> None:
                 "REPORELAY_PG_DSN",
                 "REPORELAY_REDIS_URL",
                 "REPORELAY_MCP_TOKEN",
+                "REPORELAY_RUNTIME_TOKEN",
             )
         )
         if any(s and s in value for s in secrets) or _SECRET.search(value):

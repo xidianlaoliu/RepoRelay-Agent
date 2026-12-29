@@ -171,6 +171,8 @@ def parser():
     mcp.add_argument("--invoke", help="明确指定工具名，调用前显示参数并审批")
     mcp.add_argument("--args", default="{}", help="仅限 JSON 对象")
     mcp.add_argument("argv", nargs=argparse.REMAINDER)
+    runtime = add("runtime", "在本机提供有独立口令的只读任务队列 HTTP API")
+    runtime.add_argument("--port", type=int, required=True)
     jobs = add("jobs", "本地只读任务队列").add_subparsers(dest="job", required=True)
     enqueue = jobs.add_parser("add")
     enqueue.add_argument("question")
@@ -190,10 +192,15 @@ def _emit(args, event, **fields):
 
 
 def _run(args):
+    labels = {}
+
     def event(row):
         if args.audit_log:
             args.audit_log.emit(row)
         if args.trace:
+            if "step" in row:
+                alias = labels.setdefault(row["step"], len(labels) + 1)
+                row = {**row, "step": alias}
             print(encode(row), file=sys.stderr, flush=True)
 
     return Run(
@@ -481,6 +488,8 @@ def dispatch(args):
             "dropped",
         ):
             status = result["status"]
+        if args.command == "jobs" and args.job == "work" and result.get("job"):
+            status = result["job"]["status"]
         return result
     except (KeyboardInterrupt, EOFError, asyncio.CancelledError):
         status = "cancelled"
@@ -509,11 +518,19 @@ def _dispatch_project(p, args):
                 "model": os.getenv("OPENAI_MODEL") or credentials.DEFAULT_MODEL,
                 "has_key": bool(credentials.load()[1]),
             }
+        case "runtime":
+            from .runtime_http import serve_runtime
+
+            return serve_runtime(p, args.port, audit=args.audit_log)
         case "serve":
             from .mcp_io import serve, serve_http
 
             pins = memory_cli.parse_pins([args.group])
-            reader = partial(export, p, pins, args.budget)
+
+            def reader():
+                with _effect(args, "mcp_read"):
+                    return export(p, pins, args.budget)
+
             if args.http_port is not None:
                 return serve_http(reader, args.http_port)
             return serve(reader)

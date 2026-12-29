@@ -31,7 +31,10 @@ def validate_http_url(url: str) -> str:
 
 def _authorization() -> str:
     token = os.getenv("REPORELAY_MCP_TOKEN", "")
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", token) or token == os.getenv("OPENAI_API_KEY"):
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", token) or token in (
+        os.getenv("OPENAI_API_KEY"),
+        os.getenv("REPORELAY_RUNTIME_TOKEN"),
+    ):
         raise ValueError("请单独设置 REPORELAY_MCP_TOKEN，使用 32 字节随机值的十六进制表示")
     return "Bearer " + token
 

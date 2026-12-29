@@ -231,3 +231,22 @@ def test_transient_log_failure_disables_following_team_step(setup, monkeypatch, 
     assert records(path)[-1]["event"] == "approval"
     captured = capsys.readouterr()
     assert "audit_write_failed" in captured.err and "private details" not in captured.err
+
+
+def test_trace_does_not_export_step_names(setup, monkeypatch, capsys):
+    flags, _, root = setup
+    (root / "plan.json").write_text('{"steps":[{"id":"privateproject","task":"check"}]}')
+    script(monkeypatch, "ok")
+    assert cli.main([*flags, "--audit", "team", "plan.json", "--run", "--trace"]) == 0
+    trace = capsys.readouterr().err
+    assert "privateproject" not in trace
+    events = [json.loads(line) for line in trace.splitlines()]
+    assert [v["step"] for v in events if "step" in v] == [1, 1]
+
+
+def test_failed_worker_audit_matches_cli(setup, monkeypatch):
+    flags, path, _ = setup
+    assert cli.main([*flags, "jobs", "add", "query"]) == 0
+    script(monkeypatch, " ")
+    assert cli.main([*flags, "--audit", "jobs", "work"]) == 1
+    assert records(path)[-1]["status"] == "failed"

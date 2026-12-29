@@ -25,7 +25,7 @@ _EVENTS = frozenset(
 _LABELS = {
     "name": frozenset(
         "tree read read_file find_text outline read_receipt replace shell remote consult "
-        "edit undo mcp mcp_start mcp_invoke skill skill_save runtime".split()
+        "edit undo mcp mcp_start mcp_invoke mcp_read runtime_submit runtime_cancel runtime_read skill skill_save runtime".split()
     ),
     "role": frozenset("research review edit developer".split()),
     "status": frozenset(
