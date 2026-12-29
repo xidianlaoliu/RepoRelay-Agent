@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from hashlib import sha256
 from pathlib import Path
 
-from .ranking import rank
+from .ranking import rank, terms
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS memory_facts(
@@ -432,36 +432,60 @@ class Notebook:
     def _fits(rows, limit, budget):
         return len(rows) <= limit and sum(len(v["text"]) for v in rows.values()) <= budget
 
-    def _reserve(self, c, query, order, edges, items, limit, budget):
-        """Protect one feasible dependency bundle among leading direct phrase matches.
-
-        Keep rank order for exact lookups, weaker matches and conflicting alternatives.
-        A reservation only affects admission, never the ranking or authorization.
-        """
+    def _admit(self, c, order, query, edges, items, limit, budget, literal):
+        """Exchange redundant singletons only. Never cut or evict an admitted bundle."""
+        selected = {}
+        protected = set()
         roots = {e["left"] for e in edges if e["active"] and e["kind"] == "requires"}
-        if not roots or limit < 2:
-            return {}
         phrase = query.strip().casefold()
-        prefix = {}
-        for key in order[:limit]:
-            text = items[key]["text"].strip().casefold()
-            if phrase == key.casefold() or phrase == text or phrase not in text:
-                break
-            if key not in roots:
-                prefix[key] = items[key]
+        signals = {t for t in terms(phrase) if len(t) > 1} if roots and not literal else set()
+        matches = {}
+
+        def hits(key):
+            if key not in matches:
+                matches[key] = signals.intersection(terms(key + "\n" + items[key]["text"]))
+            return matches[key]
+
+        for key in order:
+            if key in selected:
                 continue
-            if not prefix:
-                break
-            bundle = self._closure(c, [key], edges, items)
-            combined = prefix | bundle
-            if (
-                self._fits(bundle, limit, budget)
-                and not self._fits(combined, limit, budget)
-                and self._compatible(combined, edges)
-            ):
-                return bundle
-            break
-        return {}
+            if len(selected) == limit:
+                if not signals or len(protected) == limit:
+                    break
+                if key not in roots:
+                    continue
+            group = self._closure(c, [key], edges, items)
+            candidate = selected | group
+            if not self._compatible(candidate, edges):
+                continue
+            if not self._fits(candidate, limit, budget):
+                if (
+                    len(group) == 1
+                    or not signals
+                    or not hits(key)
+                    or not self._fits(group, limit, budget)
+                ):
+                    continue
+                # Existing bundles stay intact. A replacement must preserve every
+                # matched query term of each discarded single, even under character pressure.
+                keep = protected.union(group)
+                covered = set().union(*(hits(k) for k in keep))
+                for prior in reversed(selected):
+                    if prior in keep or phrase in (
+                        prior.casefold(),
+                        items[prior]["text"].strip().casefold(),
+                    ):
+                        continue
+                    if hits(prior) and hits(prior) <= covered:
+                        del candidate[prior]
+                        if self._fits(candidate, limit, budget):
+                            break
+                else:
+                    continue
+            selected = candidate
+            if len(group) > 1:
+                protected.update(group)
+        return selected
 
     def search(
         self, query: str, *, limit: int = 5, budget: int = 4000, literal: bool = False
@@ -476,23 +500,7 @@ class Notebook:
         with self._tx(since=since) as c:
             current, items = self._candidates(c)
             _check(current == edges and items == docs, "search snapshot changed")
-            reserved = (
-                {} if literal else self._reserve(c, query, order, current, items, limit, budget)
-            )
-            selected = {}
-            for key in order:
-                if key in selected:
-                    continue
-                candidate = selected | self._closure(c, [key], current, items)
-                # Key union charges a shared prerequisite only once. Do not deliver
-                # reserved material until its own root actually reaches admission.
-                cost = candidate | reserved if reserved else candidate
-                if self._fits(cost, limit, budget) and self._compatible(candidate, current):
-                    selected = candidate
-                    if reserved and reserved.keys() <= selected.keys():
-                        reserved = {}
-                    if len(selected) == limit:
-                        break
+            selected = self._admit(c, order, query, current, items, limit, budget, literal)
             self._fresh(selected.values())
             return list(selected.values())
 

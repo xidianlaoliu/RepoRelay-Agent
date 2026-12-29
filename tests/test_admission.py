@@ -48,3 +48,43 @@ def test_exact_lookup_or_explicit_conflict_retains_original_hit(book):
 def test_stale_dependency_cannot_be_admitted(book):
     book.put("policy", "network unavailable", expected=1)
     assert "command" not in keys(book, "build", limit=2)
+
+
+def test_distributed_terms_can_replace_redundancy_but_not_distinct_matches(book):
+    book.put("a_memo", "package archive", expected=1)
+    # The answer spans the whole pair. No item contains the full question.
+    assert keys(book, "package and network", limit=2) == ["command", "policy"]
+    assert keys(book, "package archive and network", limit=2)[0] == "a_memo"
+    assert keys(book, "unrelated", limit=2)[0] == "a_memo"
+
+
+def test_preserve_earlier_bundle_and_charge_shared_key_once(tmp_path):
+    order = ["a", "memo", "b", "c", "other", "shared"]
+    b = Notebook(tmp_path / "db", "u", ranker=lambda *args: order)
+    for key in order:
+        b.put(key, "test " + key, expected=0)
+    b.connect("a", "shared")
+    b.connect("b", "shared")
+    b.connect("c", "other")
+    assert keys(b, "test", limit=3) == ["a", "shared", "b"]
+    assert keys(b, "test", limit=2) == ["a", "shared"]
+    assert keys(b, "test", limit=4) == ["a", "shared", "memo", "b"]
+
+
+def test_never_displace_a_key_or_entire_text_equal_to_query(book):
+    book.put("a_memo", "build", expected=1)
+    assert keys(book, "BUILD", limit=2)[0] == "a_memo"
+
+
+def test_failed_exchange_does_not_partially_remove_candidates(tmp_path):
+    order = ["one", "two", "three", "four"]
+    b = Notebook(tmp_path / "db", "u", ranker=lambda *args: order)
+    for k, v in zip(
+        order,
+        ["build log", "build instructions", "build package", "isolated configuration"],
+        strict=True,
+    ):
+        b.put(k, v, expected=0)
+    b.connect("three", "four")
+    # Dropping "two" alone is insufficient. The log is the unique match for "log".
+    assert keys(b, "build log details", limit=2) == ["one", "two"]
