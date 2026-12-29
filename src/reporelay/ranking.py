@@ -161,10 +161,9 @@ class LocalRanker(_Onnx):
         active = list(dict.fromkeys(q for q in queries if q.strip()))
         if not active or not docs:
             return [[] for _ in queries]
-        size = self.config.batch_size
-        vectors = self._np.concatenate(
-            [self._encode(list(batch), query=True) for batch in batched(active, size)]
-        )
+        # Quantized encoders can change a query's vector when its batch mates change.
+        # Share passage encoding, keeping each query identical to a standalone search.
+        vectors = self._np.concatenate([self._encode([q], query=True) for q in active])
         if self.index:
             orders = self.index.rank(self, vectors, docs)
         else:
@@ -177,7 +176,9 @@ class LocalRanker(_Onnx):
         scores = [{} for _ in vectors]
         for keys in batched(docs, size):
             passages = self._encode([docs[key] for key in keys], query=False)
-            for row, similarities in zip(scores, vectors @ passages.T, strict=True):
+            # Use the same dot-product shape even for nearly tied candidates.
+            for i, row in enumerate(scores):
+                similarities = (vectors[i : i + 1] @ passages.T)[0]
                 row.update(zip(keys, similarities, strict=True))
         return [sorted(row, key=lambda key: (-row[key], key)) for row in scores]
 
@@ -223,9 +224,9 @@ class Retrieval:
             if postgres:
                 self.encoder.index = VectorIndex(namespace)
             if redis:
-                self.cache = RankCache(
-                    digest([namespace, postgres, self.cross.fingerprint() if self.cross else None])
-                )
+                # Retire rankings computed with mixed query batches, not passage vectors.
+                cross = self.cross.fingerprint() if self.cross else None
+                self.cache = RankCache(digest(["rank-v2", namespace, postgres, cross]))
 
     def rank_many(self, queries, docs):
         if not docs:

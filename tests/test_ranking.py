@@ -1,9 +1,10 @@
 import base64
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import pytest
 
-from reporelay.ranking import LocalRanker, rrf
+from reporelay.ranking import LocalRanker, Retrieval, rrf
+from reporelay.retrieval_store import digest
 
 # Self-authored ONNX opset 13 graph: Gather(table, input_ids). No trained weights.
 # Table rows are [100,100] for padding, [0,0] for unknown and prefixes,
@@ -43,15 +44,35 @@ def test_local_files_required(tmp_path):
 
 def test_many(encoder):
     docs = {"a": "a\ntrain", "b": "b\ncar", "c": "c\ntrain train"}
+    queries = ["auto", "train", "auto", " "]
     with patch.object(encoder, "_encode", wraps=encoder._encode) as encode:
-        orders = encoder.rank_many(["auto", "train", "auto", " "], docs)
-    assert encode.call_count == 3
+        orders = encoder.rank_many(queries, docs)
+    assert encode.call_args_list == [
+        call(["auto"], query=True),
+        call(["train"], query=True),
+        call([docs["a"], docs["b"]], query=False),
+        call([docs["c"]], query=False),
+    ]
     assert orders[0] == orders[2] == ["b", "a", "c"]
+    assert orders[0] is not orders[2]
     assert orders[1][-1] == "b"
     assert orders[3] == []
-    assert encoder("auto", docs) == orders[0]
+    assert [encoder(q, docs) for q in queries] == orders
+    assert encoder.rank_many(queries[::-1], docs) == orders[::-1]
     assert encoder("auto", {}) == []
     assert encoder.rank_many([], docs) == []
+
+
+def test_ranking_change_invalidates_only_cached_orders(encoder, monkeypatch):
+    pytest.importorskip("redis")
+    monkeypatch.setenv("REPORELAY_REDIS_URL", "redis://localhost")
+    monkeypatch.setenv("REPORELAY_PG_DSN", "dbname=unused")
+    old_vectors = digest(["v1", "test", encoder.fingerprint()])
+    for postgres in (False, True):
+        retrieval = Retrieval(encoder.path, None, "test", postgres=postgres, redis=True)
+        assert retrieval.cache.namespace != digest([old_vectors, postgres, None])
+        if postgres:
+            assert retrieval.encoder.index.namespace == old_vectors
 
 
 def test_padding_and_norm(encoder):
