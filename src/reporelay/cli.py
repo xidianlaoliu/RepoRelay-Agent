@@ -95,6 +95,17 @@ def parser():
     group.add_argument("file")
     group.add_argument("--run", action="store_true", help="不加此选项只检查依赖，并不发出请求")
     group.add_argument("--parallel", type=int, default=3)
+    group.add_argument(
+        "--review", action="store_true", help="对研究和编辑结果增加独立的只读模型评审"
+    )
+    group.add_argument(
+        "--rework",
+        type=int,
+        choices=(0, 1, 2),
+        default=0,
+        help="评审驳回后允许的返工次数，需 --review",
+    )
+    group.add_argument("--subplan", action="store_true", help="允许每个研究步骤生成一层只读子计划")
     group.add_argument("--checkpoint", help="按名称保留可恢复执行记录")
     group.add_argument("--retry", action="store_true", help="仅重试失败的只读步骤")
     for cmd in (chat, plan, group):
@@ -289,6 +300,10 @@ async def _agent(project, args):
         case "jobs":
             return await _queue(project, args)
         case "team":
+            if args.rework and not args.review:
+                raise ValueError("--rework 需要 --review")
+            if args.checkpoint and (args.subplan or args.review):
+                raise ValueError("子计划和自动评审暂不复用历史检查点")
             raw = project.workspace.source(args.file).decode("utf-8")
             plan = validate_plan(raw, pinned)
             if not args.run:
@@ -333,7 +348,14 @@ async def _agent(project, args):
                         else None
                     )
                     out = await team(
-                        agent, plan, parallel=args.parallel, checkpoint=checkpoint, retry=args.retry
+                        agent,
+                        plan,
+                        parallel=args.parallel,
+                        checkpoint=checkpoint,
+                        retry=args.retry,
+                        review=args.review,
+                        rework=args.rework,
+                        subplan=args.subplan,
                     )
                     return {
                         "status": "finished"

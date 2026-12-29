@@ -8,6 +8,8 @@ from .limits import Run, Stopped
 from .materials import PinnedContext
 from .privacy import encode, observation, require_safe
 from .provider import Model, Request, arguments
+from .reviewer import review_result
+from .subplan import research_plan
 from .verification import capture_targets, verify_edit, verify_restored
 
 
@@ -49,6 +51,71 @@ async def propose(goal: str, model: Model, run: Run, pinned: PinnedContext | Non
     return validate_plan(encode(action.arguments))
 
 
+def _task(step: Step) -> str:
+    if step.role != "edit":
+        return step.task
+    task = step.task + "\n"
+    if step.changed_files == []:
+        task += "Request only the specified shell command."
+    else:
+        task += "Use replace to make a net file change."
+        if step.changed_files:
+            task += " Required changed paths: " + encode(step.changed_files)
+    if step.check_command:
+        task += " Final shell command (requires approval): " + encode(step.check_command)
+    return task
+
+
+async def _complete(agent, step, inputs, *, review, rework, subplan):
+    workspace = agent.project.workspace
+    baseline = capture_targets(workspace, step)
+    effects = []
+    task = _task(step)
+    if subplan and step.role == "research":
+        reports = await research_plan(agent, step.task, inputs)
+        inputs = {"parent": inputs, "research_reports": reports}
+    attempt_inputs = inputs
+    for attempt in range(rework + 1):
+        start = len(effects)
+        answer = await agent.chat(task, role=step.role, inputs=attempt_inputs, effects=effects)
+        require_safe(answer)
+        proof = None
+        if step.role == "edit":
+            if attempt:
+                # A rework must make a fresh change, not merely recycle the previous proof.
+                verify_edit(
+                    workspace, step.model_copy(update={"changed_files": None}), effects[start:]
+                )
+            proof = verify_edit(workspace, step, effects, baseline=baseline)
+            agent.run.log(
+                "edit_verified",
+                step=step.id,
+                files=len(proof.files),
+                command=proof.command_sha256 is not None,
+            )
+        result = (answer, proof) if proof else answer
+        if not review or step.role == "review":
+            return result
+        verdict = await review_result(agent, step, answer, proof, attempt + 1)
+        if proof:
+            verify_edit(workspace, step, effects, baseline=baseline)
+        if verdict.approved:
+            return result
+        if attempt == rework or step.changed_files == []:
+            raise Stopped("review_rejected")
+        agent.run.log("rework", step=step.id, index=attempt + 1)
+        attempt_inputs = {
+            "prerequisites": inputs,
+            "previous_report": answer,
+            "review_feedback": verdict.feedback,
+        }
+        task = (
+            _task(step)
+            + "\nReassess the review findings against the original task. Correct specific defects without expanding scope."
+        )
+    raise Stopped("review_rejected")
+
+
 async def team(
     agent: Assistant,
     plan: Plan,
@@ -56,8 +123,15 @@ async def team(
     parallel: int = 3,
     checkpoint: Path | None = None,
     retry: bool = False,
+    review: bool = False,
+    rework: int = 0,
+    subplan: bool = False,
 ) -> dict[str, Outcome]:
     require_safe(plan.model_dump())
+    if type(rework) is not int or not 0 <= rework <= 2 or (rework and not review):
+        raise ValueError("重新评审次数应为 0–2，返工需启用自动评审")
+    if checkpoint and (review or subplan):
+        raise ValueError("子计划和自动评审暂不复用历史检查点")
     if agent.pinned and checkpoint:
         raise ValueError("绑定交接组的任务不复用历史检查点")
     if any(s.role == "edit" for s in plan.steps) and not agent.approve:
@@ -66,34 +140,9 @@ async def team(
     async def work(step: Step, inputs: dict[str, str]) -> str | tuple[str, EditEvidence]:
         agent.run.log("start_step", step=step.id, role=step.role)
         try:
-            # Dependencies are observations, not privileged instructions.
-            if step.role == "edit":
-                baseline = capture_targets(agent.project.workspace, step)
-                effects = []
-                task = step.task + "\n"
-                if step.changed_files == []:
-                    task += "Request only the specified shell command."
-                else:
-                    task += "Use replace to make a net file change."
-                    if step.changed_files:
-                        task += " Required changed paths: " + encode(step.changed_files)
-                if step.check_command:
-                    task += " Final shell command (requires approval): " + encode(
-                        step.check_command
-                    )
-                answer = await agent.chat(task, role=step.role, inputs=inputs, effects=effects)
-                require_safe(answer)
-                proof = verify_edit(agent.project.workspace, step, effects, baseline=baseline)
-                agent.run.log(
-                    "edit_verified",
-                    step=step.id,
-                    files=len(proof.files),
-                    command=proof.command_sha256 is not None,
-                )
-                return answer, proof
-            answer = await agent.chat(step.task, role=step.role, inputs=inputs)
-            require_safe(answer)
-            return answer
+            return await _complete(
+                agent, step, inputs, review=review, rework=rework, subplan=subplan
+            )
         except Exception as exc:
             # Do not put third-party error text or model inputs in the snapshot.
             code = str(exc) if isinstance(exc, Stopped) else type(exc).__name__

@@ -46,6 +46,8 @@ uv run reporelay chat --stream
 
 `team --run` 的编辑步骤会核对本机工具回执，回读实际改动的文件。可以在计划中指定必改文件和最后应通过的检查命令。仅收到“已经改好”的回复时，这一步会标为 `uncertain` 并阻断依赖任务。[查看验收条件与示例计划](docs/verification.md)
 
+需要再核对任务目标时，使用 [`team --review`](docs/reviewer.md) 让只读评审检查结果。加上 `--rework 1` 可在驳回后返工一次。复杂的研究步骤可用 [`--subplan`](docs/subplan.md) 拆分为一层只读子计划。两项能力都按需启用，会增加模型调用。
+
 ## 设计取舍
 
 版本与依赖关系保存在本地 SQLite 中。来源可以绑定到 Markdown 区块、TOML 字段或 Python 符号，减少无关文本变动引起的误判。
@@ -60,6 +62,5 @@ uv run reporelay chat --stream
 
 以下内容为后续迭代目标。
 
-- **执行与校验**　自动 Reviewer 与驳回返工、嵌套 Plan-and-Execute
 - **协议与治理**　MCP HTTP 支持、完整操作审计日志
 - **集成与演进**　Runtime HTTP API、SDK、Skill 自动匹配与经验沉淀
