@@ -302,3 +302,92 @@ def test_changed_preview_cannot_authorize_another_question(project):
     with pytest.raises(Stopped):
         run(changed, script, confirmation=preview["confirmation"])
     assert not script.requests
+
+
+def test_follow_up_requires_part_specific_anchor_even_if_common_was_cited(project):
+    first = Briefing(project, QUESTIONS, PINS, topic=Topic("two"))
+    run(
+        first,
+        Script(
+            read("local"),
+            read("ci"),
+            cite(
+                [ref(first, "local"), ref(first, "local", "common")],
+                [ref(first, "ci"), ref(first, "ci", "common")],
+            ),
+        ),
+    )
+    follow = Briefing(
+        project, ["continue"], dict(reversed(list(PINS.items()))), topic=Topic("two", part=2)
+    )
+    local, ci, common = ref(follow, "local"), ref(follow, "ci"), ref(follow, "ci", "common")
+    preview = follow.preview()
+    assert set(preview["previous_refs"]) == {ci, common}
+    assert preview["cite_one_of"] == [ci]
+    assert preview["first_choices"] == ["ci"]
+    preview["cite_one_of"].append(common)
+    prior = project.sessions.read("evidence", "two")
+    for refs in ([common], [common, local]):
+        with pytest.raises(Stopped, match="focus_not_cited"):
+            run(
+                follow,
+                Script(read("ci"), read("local"), cite(refs)),
+                confirmation=preview["confirmation"],
+            )
+        assert project.sessions.read("evidence", "two") == prior
+    valid = Script(read("ci"), cite([common, ci]))
+    result = run(follow, valid, confirmation=preview["confirmation"])
+    assert result["parts"] == [[common, ci]]
+    assert '"cite_one_of":["' + ci + '"]' in valid.requests[-1].content
+
+
+def test_group_lookup_can_explicitly_target_common_rule(project):
+    first = Briefing(project, QUESTIONS, PINS, topic=Topic("two"))
+    run(
+        first,
+        Script(
+            read("local"),
+            read("ci"),
+            cite(
+                [ref(first, "local"), ref(first, "local", "common")],
+                [ref(first, "ci"), ref(first, "ci", "common")],
+            ),
+        ),
+    )
+    follow = Briefing(project, ["common rule"], {"ci": 1}, topic=Topic("two", group="ci@1"))
+    common = ref(follow, "ci", "common")
+    assert (
+        run(follow, Script(read("ci"), cite([common])), confirmation=follow.token)["status"]
+        == "delivered"
+    )
+
+
+def test_asymmetric_citation_does_not_hide_shared_membership(project):
+    original = Briefing(project, QUESTIONS, PINS, topic=Topic("mixed"))
+    run(
+        original,
+        Script(
+            read("local"),
+            read("ci"),
+            cite(
+                [ref(original, "local")],
+                [ref(original, "ci"), ref(original, "ci", "common")],
+            ),
+        ),
+    )
+    # Local is no longer authorized. No re-read of local is permitted for this query.
+    project.book.withdraw("local", expected=1)
+    f = Briefing(project, ["CI?"], {"ci": 1}, topic=Topic("mixed", part=2))
+    assert f.preview()["cite_one_of"] == [ref(f, "ci")]
+    assert len(f.preview()["previous_refs"]) == 2
+    with pytest.raises(Stopped, match="focus_not_cited"):
+        run(f, Script(read("ci"), cite([ref(f, "ci", "common")])), confirmation=f.token)
+    assert project.sessions.read("evidence", "mixed").version == 1
+
+
+def test_same_group_different_direct_keys_can_support_two_parts(project):
+    first = Briefing(project, QUESTIONS, {"ci": 1}, topic=Topic("one-group"))
+    result = run(first, Script(read("ci"), cite([ref(first, "ci")], [ref(first, "ci", "common")])))
+    assert result["status"] == "delivered"
+    f = Briefing(project, ["detail"], {"ci": 1}, topic=Topic("one-group", part=2))
+    assert f.preview()["cite_one_of"] == [ref(f, "ci", "common")]

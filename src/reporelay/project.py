@@ -33,6 +33,7 @@ def private_directory(path: Path) -> Path:
 class Cursor:
     version: int = 0
     data: tuple = ()
+    shared_keys: tuple[str, ...] = ()
 
 
 _TABLE = """CREATE TABLE IF NOT EXISTS conversations(
@@ -56,10 +57,14 @@ class Sessions:
             ).fetchone()
         if row is None:
             return Cursor()
-        return Cursor(row[0], tuple(json.loads(row[1])))
+        stored = json.loads(row[1])
+        if channel == "evidence" and isinstance(stored, dict):
+            return Cursor(row[0], tuple(stored["parts"]), tuple(stored["shared_keys"]))
+        # Chat and older evidence sessions use the original list form.
+        return Cursor(row[0], tuple(stored))
 
     def update(
-        self, conn: sqlite3.Connection, channel: str, name: str, version: int, data: list
+        self, conn: sqlite3.Connection, channel: str, name: str, version: int, data: list | dict
     ) -> int:
         if not conn.in_transaction:
             raise ValueError("会话更新需要调用方持有事务")
