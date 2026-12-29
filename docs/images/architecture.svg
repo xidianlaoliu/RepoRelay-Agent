@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740" role="img" aria-labelledby="title desc">
+<title id="title">RepoRelay 系统架构</title>
+<desc id="desc">命令行按任务选择记忆管理、上下文装配与执行控制。检索增强组件可选。</desc>
+<style>text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.caps{font-family:"Avenir Next",Arial,sans-serif;letter-spacing:1.75px}.mono{font-family:Menlo,Consolas,monospace}</style>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#076D65" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#53758B" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="1" y="1" width="1078" height="738" rx="18" fill="#F7FAFC" stroke="#D7E2E9" stroke-width="1.6"/>
+<g transform="translate(34 30) scale(1.48)">
+<path d="M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5" fill="none" stroke="#076D65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="84" y="59" text-anchor="start" font-size="33" font-weight="700" fill="#132D42">RepoRelay</text>
+<path d="M279 34v29" fill="none" stroke="#B9CBD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="303" y="58" text-anchor="start" font-size="28" font-weight="600" fill="#132D42">系统架构</text>
+<text x="1044" y="55" text-anchor="end" font-size="16" font-weight="600" fill="#425F73" class="caps">ARCHITECTURE   /   v0.1.0</text>
+
+<!-- Command line -->
+<rect x="34" y="94" width="1012" height="80" rx="12" fill="#132D42" stroke="#132D42" stroke-width="1.6"/>
+<g transform="translate(58 118) scale(1.25)">
+<path d="M3 5h18v15H3z M7 10l3 2.5L7 15 M13 15h4" fill="none" stroke="#91E0D0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="103" y="142" text-anchor="start" font-size="22" font-weight="600" fill="#FFFFFF">命令行入口</text>
+<path d="M248 120v28" fill="none" stroke="#446077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="284" y="141" text-anchor="start" font-size="20" font-weight="600" fill="#9DE8D7" class="mono">chat</text>
+<text x="354" y="141" text-anchor="start" font-size="20" font-weight="500" fill="#FFFFFF">对话</text>
+<path d="M445 120v28" fill="none" stroke="#446077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="481" y="141" text-anchor="start" font-size="20" font-weight="600" fill="#9DE8D7" class="mono">plan</text>
+<text x="551" y="141" text-anchor="start" font-size="20" font-weight="500" fill="#FFFFFF">规划</text>
+<path d="M642 120v28" fill="none" stroke="#446077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="678" y="141" text-anchor="start" font-size="20" font-weight="600" fill="#9DE8D7" class="mono">team</text>
+<text x="748" y="141" text-anchor="start" font-size="20" font-weight="500" fill="#FFFFFF">协作</text>
+<path d="M839 120v28" fill="none" stroke="#446077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="875" y="141" text-anchor="start" font-size="20" font-weight="600" fill="#9DE8D7" class="mono">ask</text>
+<text x="945" y="141" text-anchor="start" font-size="20" font-weight="500" fill="#FFFFFF">查证</text>
+
+<!-- Command routing -->
+<path d="M540 174V202M182 202H898" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M182 202V229" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M540 202V229" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M898 202V229" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+
+<!-- Core modules -->
+<rect x="34" y="232" width="296" height="244" rx="12" fill="#FFFFFF" stroke="#CEDCE4" stroke-width="1.6"/>
+<rect x="56" y="254" width="52" height="52" rx="10" fill="#E4F5F1" stroke="#E4F5F1" stroke-width="0"/>
+<g transform="translate(67 265) scale(1.25)">
+<path d="M4 5q0-3 8-3t8 3-8 3-8-3V19q0 3 8 3t8-3V5 M4 12q0 3 8 3t8-3" fill="none" stroke="#076D65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="124" y="275" text-anchor="start" font-size="25" font-weight="600" fill="#132D42">记忆管理</text>
+<text x="125" y="300" text-anchor="start" font-size="15" font-weight="700" fill="#076D65" class="caps">MEMORY</text>
+<path d="M56 328h252" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="60" y="354" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="82" y="365" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">项目分区与版本记录</text>
+<rect x="60" y="394" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="82" y="405" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">来源指纹与有效期</text>
+<rect x="60" y="434" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="82" y="445" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">依赖补全与冲突检查</text>
+<rect x="392" y="232" width="296" height="244" rx="12" fill="#FFFFFF" stroke="#CEDCE4" stroke-width="1.6"/>
+<rect x="414" y="254" width="52" height="52" rx="10" fill="#E4F5F1" stroke="#E4F5F1" stroke-width="0"/>
+<g transform="translate(425 265) scale(1.25)">
+<path d="M7 2h10l4 4v12H7z M16 2v5h5 M11 11h6 M11 14h4 M3 6v16h13" fill="none" stroke="#076D65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="482" y="275" text-anchor="start" font-size="25" font-weight="600" fill="#132D42">上下文装配</text>
+<text x="483" y="300" text-anchor="start" font-size="15" font-weight="700" fill="#076D65" class="caps">CONTEXT</text>
+<path d="M414 328h252" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="418" y="354" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="440" y="365" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">按需加载交接材料</text>
+<rect x="418" y="394" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="440" y="405" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">合并重复的证据</text>
+<rect x="418" y="434" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="440" y="445" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">压缩历史与回执分页</text>
+<rect x="750" y="232" width="296" height="244" rx="12" fill="#FFFFFF" stroke="#CEDCE4" stroke-width="1.6"/>
+<rect x="772" y="254" width="52" height="52" rx="10" fill="#E4F5F1" stroke="#E4F5F1" stroke-width="0"/>
+<g transform="translate(783 265) scale(1.25)">
+<path d="M12 2l9 3v6q0 7-9 11-9-4-9-11V5Z M8 11.5l3 3 5-5" fill="none" stroke="#076D65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="840" y="275" text-anchor="start" font-size="25" font-weight="600" fill="#132D42">执行控制</text>
+<text x="841" y="300" text-anchor="start" font-size="15" font-weight="700" fill="#076D65" class="caps">HARNESS</text>
+<path d="M772 328h252" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="776" y="354" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="798" y="365" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">角色权限与调用预算</text>
+<rect x="776" y="394" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="798" y="405" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">读任务并行，写入独占</text>
+<rect x="776" y="434" width="6" height="6" rx="3" fill="#076D65" stroke="#076D65" stroke-width="0"/>
+<text x="798" y="445" text-anchor="start" font-size="20" font-weight="500" fill="#425F73">人工审批后复核依据</text>
+<path d="M330 354H389" fill="none" stroke="#076D65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M688 354H747" fill="none" stroke="#076D65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+
+<!-- Data and tools -->
+<path d="M175 477v46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M189 526v-46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M533 477v46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M547 526v-46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M891 477v46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M905 526v-46" fill="none" stroke="#53758B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="527" width="296" height="106" rx="12" fill="#EDF3F7" stroke="#D2E0E8" stroke-width="1.6"/>
+<g transform="translate(93 548) scale(1.1)">
+<path d="M17 10a7 7 0 1 0-14 0a7 7 0 1 0 14 0 M15 15l6 6" fill="none" stroke="#425F73" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="134" y="570" text-anchor="start" font-size="22" font-weight="600" fill="#132D42">存储与检索</text>
+<text x="182" y="608" text-anchor="middle" font-size="19" font-weight="500" fill="#425F73">SQLite  ·  BM25</text>
+<rect x="392" y="527" width="296" height="106" rx="12" fill="#EDF3F7" stroke="#D2E0E8" stroke-width="1.6"/>
+<g transform="translate(451 548) scale(1.1)">
+<path d="M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4 M5 16v-4h14v4" fill="none" stroke="#425F73" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="492" y="570" text-anchor="start" font-size="22" font-weight="600" fill="#132D42">模型接口</text>
+<text x="540" y="608" text-anchor="middle" font-size="19" font-weight="500" fill="#425F73">OpenAI Responses API</text>
+<rect x="750" y="527" width="296" height="106" rx="12" fill="#EDF3F7" stroke="#D2E0E8" stroke-width="1.6"/>
+<g transform="translate(809 548) scale(1.1)">
+<path d="M8 4L1 12l7 8 M16 4l7 8-7 8 M14 2l-4 20" fill="none" stroke="#425F73" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="850" y="570" text-anchor="start" font-size="22" font-weight="600" fill="#132D42">工作区工具</text>
+<text x="898" y="608" text-anchor="middle" font-size="19" font-weight="500" fill="#425F73">文件  ·  Shell  ·  MCP</text>
+<path d="M34 665H1046" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="38" y="707" text-anchor="start" font-size="20" font-weight="600" fill="#076D65">可选增强</text>
+<text x="254" y="707" text-anchor="middle" font-size="20" font-weight="500" fill="#425F73">pgvector 向量检索</text>
+<text x="465" y="707" text-anchor="middle" font-size="20" font-weight="500" fill="#425F73">RRF 排名融合</text>
+<text x="682" y="707" text-anchor="middle" font-size="20" font-weight="500" fill="#425F73">Cross-Encoder 精排</text>
+<text x="948" y="707" text-anchor="middle" font-size="20" font-weight="500" fill="#425F73">Redis 排名缓存</text>
+<path d="M143 690v20" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M365 690v20" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M565 690v20" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M824 690v20" fill="none" stroke="#CEDCE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -28,6 +28,10 @@ uv run reporelay chat
 
 ## 从交接到执行
 
+![RepoRelay 系统架构，分为记忆管理、上下文装配与执行控制三个模块](docs/images/architecture.png)
+
+[查看任务执行流程](docs/agent-context.md) · [打开矢量架构图](docs/images/architecture.svg)
+
 | 你想做什么 | RepoRelay 如何处理 |
 | --- | --- |
 | 找到测试命令和运行前提 | `brief` 检索项目记忆，沿已登记的依赖补齐必要条件 |
@@ -35,13 +39,6 @@ uv run reporelay chat
 | 带着同一份约束分工 | `plan`、`team` 和单次 `chat` 可用 `--group` 指定交接版本。团队按 DAG 并行处理只读任务，编辑任务独占执行 |
 
 运行时支持共享预算、工具大结果分页与基础 [stdio MCP](docs/mcp.md)。
-
-<details>
-<summary>查看架构图 · 哪几步需要调用模型？</summary>
-
-![RepoRelay 任务规划、上下文装配与执行检查](docs/images/task.png)
-
-</details>
 
 ## 设计取舍
 
