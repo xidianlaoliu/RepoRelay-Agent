@@ -26,11 +26,33 @@ class Step(_Strict):
     task: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
     needs: list[StepId] = Field(default_factory=list, max_length=63)
     role: Literal["research", "edit", "review"] = "research"
+    changed_files: list[Annotated[str, StringConstraints(min_length=1, max_length=1024)]] | None = (
+        Field(default=None, max_length=64)
+    )
+    check_command: str | None = Field(default=None, min_length=1, max_length=8000)
 
     @model_validator(mode="after")
-    def unique_dependencies(self):
+    def validate_step(self):
         if len(set(self.needs)) != len(self.needs):
             raise ValueError("duplicate dependencies")
+        if self.role != "edit" and (
+            self.changed_files is not None or self.check_command is not None
+        ):
+            raise ValueError("only edit steps accept verification conditions")
+        if self.check_command is not None and (
+            not self.check_command.strip() or "\0" in self.check_command
+        ):
+            raise ValueError("invalid check command")
+        if self.changed_files == [] and not self.check_command:
+            raise ValueError("a command-only step requires check_command")
+        paths = self.changed_files or []
+        if len(paths) != len(set(paths)) or any(
+            not p.strip()
+            or "\0" in p
+            or any(not part or part.startswith(".") for part in p.split("/"))
+            for p in paths
+        ):
+            raise ValueError("expected unique canonical workspace paths")
         return self
 
 
@@ -52,10 +74,19 @@ class Plan(_Strict):
         return self
 
 
+Digest = Annotated[str, StringConstraints(pattern="^[a-f0-9]{64}$")]
+
+
+class EditEvidence(_Strict):
+    files: dict[str, Digest]
+    command_sha256: Digest | None = None
+
+
 class Outcome(_Strict):
     status: Literal["ok", "failed", "blocked", "uncertain"]
     text: str
     error: str | None = None
+    verification: EditEvidence | None = None
 
 
 class _Snapshot(_Strict):
@@ -140,7 +171,7 @@ def _save(path: Path | None, plan: Plan, results: dict[str, Outcome]) -> None:
         Path(temp).unlink(missing_ok=True)
 
 
-Worker = Callable[[Step, dict[str, str]], Awaitable[str]]
+Worker = Callable[[Step, dict[str, str]], Awaitable[str | tuple[str, EditEvidence]]]
 
 
 async def run_plan(
@@ -151,6 +182,7 @@ async def run_plan(
     timeout: float = 180,  # noqa: ASYNC109 - public per-step timeout
     checkpoint: Path | None = None,
     retry_failed: bool = False,
+    check_restored: Callable[[Plan, dict[str, Outcome]], None] | None = None,
 ) -> dict[str, Outcome]:
     """Execute ready readers in batches and writers alone. Cancellation propagates."""
     if type(parallel) is not int or parallel < 1:
@@ -172,7 +204,8 @@ async def run_plan(
                 value = await worker(step.model_copy(deep=True), args)
             if timer.expired():
                 raise TimeoutError
-            outcome = Outcome(status="ok", text=value)
+            text, proof = (value, None) if isinstance(value, str) else value
+            outcome = Outcome(status="ok", text=text, verification=proof)
         except Exception as exc:
             writing = step.role == "edit"
             outcome = Outcome(
@@ -185,6 +218,8 @@ async def run_plan(
 
     with _exclusive(checkpoint):
         results = _load(checkpoint, plan, retry_failed)
+        if results and check_restored:
+            check_restored(plan, results)
         while len(results) < len(plan.steps):
             batch = []
             for s in plan.steps:
