@@ -40,7 +40,7 @@ uv run reporelay chat --stream
 | 把规则交给下一位开发者 | `compose` 发布交接组，`handoff` 核对指定版本，`ask` 按需读组并选择引用 |
 | 带着同一份约束分工 | `plan`、`team` 和单次 `chat` 可用 `--group` 指定交接版本。团队按 DAG 并行处理只读任务，编辑任务独占执行 |
 
-运行时支持[同轮只读工具并发](docs/parallel-read.md)、共享预算、工具大结果分页与基础 [stdio MCP](docs/mcp.md)。
+运行时支持[同轮只读工具并发](docs/parallel-read.md)、共享预算、工具大结果分页与[stdio 与本机 Streamable HTTP MCP](docs/mcp.md)。
 
 ### 如何确认编辑真的发生了
 
@@ -62,5 +62,5 @@ uv run reporelay chat --stream
 
 以下内容为后续迭代目标。
 
-- **协议与治理**　MCP HTTP 支持、完整操作审计日志
+- **协议与治理**　完整操作审计日志
 - **集成与演进**　Runtime HTTP API、SDK、Skill 自动匹配与经验沉淀

@@ -86,6 +86,7 @@ def parser():
     chat.add_argument("--skill", help="显式指定 skills/NAME/SKILL.md")
     chat.add_argument("--image", help="显式发送本地图片，请先检查画面内容")
     chat.add_argument("--consult", action="store_true", help="允许请求独立只读子任务")
+    chat.add_argument("--mcp-http", metavar="URL", help="连接须经审批的本机 MCP HTTP 工具服务")
     chat.add_argument(
         "--mcp", nargs=argparse.REMAINDER, help="可信外部工具服务的程序与参数，必须最后给出"
     )
@@ -157,10 +158,12 @@ def parser():
     shell = add("shell", "人工批准后执行本机命令，非沙箱")
     shell.add_argument("script")
     shell.add_argument("--timeout", type=float, default=15)
-    serve = add("serve", "以只读 MCP stdio 提供一份指定版本的交接")
+    serve = add("serve", "以只读 MCP 提供一份指定版本的交接")
     serve.add_argument("group", metavar="NAME@REV")
     serve.add_argument("--budget", type=int, default=6000)
-    mcp = add("mcp", "连接可信 stdio 服务，列出工具或明确调用")
+    serve.add_argument("--http-port", type=int, help="监听 127.0.0.1 的受保护 /mcp，默认使用 stdio")
+    mcp = add("mcp", "连接可信 stdio 或本机 HTTP 服务，列出工具或明确调用")
+    mcp.add_argument("--http", metavar="URL", help="连接本机 Streamable HTTP 服务")
     mcp.add_argument("--invoke", help="明确指定工具名，调用前显示参数并审批")
     mcp.add_argument("--args", default="{}", help="仅限 JSON 对象")
     mcp.add_argument("argv", nargs=argparse.REMAINDER)
@@ -213,7 +216,17 @@ async def _approval(detail):
 
 
 @asynccontextmanager
-async def _channel(argv):
+async def _channel(argv, http=None):
+    if http is not None:
+        if argv:
+            raise ValueError("MCP 只能选择一种连接方式")
+        from .mcp_io import remote_http, validate_http_url
+
+        endpoint = validate_http_url(http)
+        await _approval("连接本机 MCP HTTP 服务并提供该服务的独立口令\n" + endpoint)
+        async with remote_http(endpoint) as channel:
+            yield channel
+        return
     if argv is None:
         yield None
         return
@@ -231,9 +244,9 @@ async def _channel(argv):
 async def _chat(project, args, pinned):
     if pinned and (not args.question or args.session):
         raise ValueError("指定交接组时请使用无会话的单次 chat 问题")
-    if args.mcp is not None and not args.write:
+    if (args.mcp is not None or args.mcp_http is not None) and not args.write:
         raise ValueError("MCP 工具需要 --write 及逐次人工确认")
-    async with _channel(args.mcp) as channel:
+    async with _channel(args.mcp, args.mcp_http) as channel:
 
         async def submit(question, session):
             run = _run(args)
@@ -387,7 +400,7 @@ async def _ops(project, args):
             await _approval("恢复这次编辑，若当时是新建文件将删除该文件\n" + args.ticket)
             return w.restore(args.ticket)
         case "mcp":
-            async with _channel(args.argv) as channel:
+            async with _channel(args.argv, args.http) as channel:
                 if not args.invoke:
                     return await channel.list_tools()
                 parameters = arguments(args.args)
@@ -427,10 +440,13 @@ def dispatch(args):
                 "has_key": bool(credentials.load()[1]),
             }
         case "serve":
-            from .mcp_io import serve
+            from .mcp_io import serve, serve_http
 
             pins = memory_cli.parse_pins([args.group])
-            return serve(lambda: export(p, pins, args.budget))
+            reader = partial(export, p, pins, args.budget)
+            if args.http_port is not None:
+                return serve_http(reader, args.http_port)
+            return serve(reader)
         case "tree":
             return p.workspace.browse(args.path, args.depth)
         case "read":

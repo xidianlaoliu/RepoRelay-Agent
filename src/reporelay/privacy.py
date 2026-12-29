@@ -22,7 +22,13 @@ def require_safe(value: object) -> None:
     """Fail closed for known secrets. Does not classify arbitrary personal data."""
     if isinstance(value, str):
         secrets = (
-            os.getenv(k) for k in ("OPENAI_API_KEY", "REPORELAY_PG_DSN", "REPORELAY_REDIS_URL")
+            os.getenv(k)
+            for k in (
+                "OPENAI_API_KEY",
+                "REPORELAY_PG_DSN",
+                "REPORELAY_REDIS_URL",
+                "REPORELAY_MCP_TOKEN",
+            )
         )
         if any(s and s in value for s in secrets) or _SECRET.search(value):
             raise ValueError("内容可能含有密钥或私人路径，已暂停处理")
