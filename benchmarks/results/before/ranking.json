@@ -1,0 +1,115 @@
+{
+  "source": "ef2e98cd51d73ee53d548bbbb9d47a39e63551b3",
+  "sha256": "f48d607898c72091ae189019b2cf4dfb5d6789e723a46957d3a230782213cb7d",
+  "fixture_sha256": "c36819afa0733cc4f546652a503fe0a6115cf7ed0368544eeb75cfab0bd7c5c5",
+  "model": {
+    "id": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "sha256": {
+      "model.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    "config": {
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "passage_prefix": "",
+      "max_tokens": 512,
+      "batch_size": 16,
+      "pooling": "cls"
+    }
+  },
+  "loads": [
+    {
+      "count": 3,
+      "summary": {
+        "baseline": {
+          "mean_ms": 2285.6591084,
+          "median_ms": 1959.73825,
+          "min_ms": 1896.10175,
+          "max_ms": 3017.232167,
+          "p95_ms": 3017.232167,
+          "mean_encoding_ms": 2254.5719404
+        },
+        "reporelay": {
+          "mean_ms": 673.5451668000001,
+          "median_ms": 675.861375,
+          "min_ms": 656.889208,
+          "max_ms": 686.534209,
+          "p95_ms": 686.534209,
+          "mean_encoding_ms": 653.7760422
+        },
+        "speedup_by_mean": 3.393475628752741,
+        "mean_drop_pct": 70.53168758522818,
+        "p95_drop_pct": 77.24622531508362,
+        "matching_top_k": 15,
+        "queries_compared": 15,
+        "ordered_top_k_rate": 1.0,
+        "mean_overlap_at_k": 1.0,
+        "matching_displays": 5,
+        "matching_with_hits": 0,
+        "display_rate": 1
+      }
+    },
+    {
+      "count": 5,
+      "summary": {
+        "baseline": {
+          "mean_ms": 3277.4616334,
+          "median_ms": 3225.3075,
+          "min_ms": 3205.094167,
+          "max_ms": 3491.453375,
+          "p95_ms": 3491.453375,
+          "mean_encoding_ms": 3237.2528358
+        },
+        "reporelay": {
+          "mean_ms": 670.4976418,
+          "median_ms": 667.792875,
+          "min_ms": 661.868084,
+          "max_ms": 679.546541,
+          "p95_ms": 679.546541,
+          "mean_encoding_ms": 642.2942176
+        },
+        "speedup_by_mean": 4.888103147688058,
+        "mean_drop_pct": 79.54216656673923,
+        "p95_drop_pct": 80.53685763453736,
+        "matching_top_k": 15,
+        "queries_compared": 25,
+        "ordered_top_k_rate": 0.6,
+        "mean_overlap_at_k": 1.0,
+        "matching_displays": 5,
+        "matching_with_hits": 0,
+        "display_rate": 1
+      }
+    },
+    {
+      "count": 8,
+      "summary": {
+        "baseline": {
+          "mean_ms": 5526.1997166,
+          "median_ms": 5274.218334,
+          "min_ms": 5238.96775,
+          "max_ms": 6507.614041,
+          "p95_ms": 6507.614041,
+          "mean_encoding_ms": 5462.635519
+        },
+        "reporelay": {
+          "mean_ms": 703.2089662,
+          "median_ms": 701.851333,
+          "min_ms": 686.21575,
+          "max_ms": 716.651041,
+          "p95_ms": 716.651041,
+          "mean_encoding_ms": 658.8981346
+        },
+        "speedup_by_mean": 7.858545584909808,
+        "mean_drop_pct": 87.27499905427504,
+        "p95_drop_pct": 88.98749931257639,
+        "matching_top_k": 15,
+        "queries_compared": 40,
+        "ordered_top_k_rate": 0.375,
+        "mean_overlap_at_k": 0.925,
+        "matching_displays": 5,
+        "matching_with_hits": 0,
+        "display_rate": 1
+      }
+    }
+  ]
+}

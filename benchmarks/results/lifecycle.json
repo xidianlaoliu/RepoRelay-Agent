@@ -26,9 +26,9 @@
     },
     "relay": {
       "unsafe": 0,
-      "incomplete": 6,
-      "prerequisites": 4,
-      "with_command": 4,
+      "incomplete": 0,
+      "prerequisites": 10,
+      "with_command": 10,
       "by_kind": {
         "excludes": 0,
         "expiry_boundary": 0,
@@ -38,14 +38,7 @@
     }
   },
   "explicit_ok": 20,
-  "missed": [
-    "docs.needs_one",
-    "docs.needs_two",
-    "wheel.needs_one",
-    "wheel.needs_two",
-    "redis.needs_one",
-    "redis.needs_two"
-  ],
+  "missed": [],
   "negative": 20,
   "all_fit": 20,
   "body_checks": 10,
@@ -1021,11 +1014,11 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
-            "note@1"
+            "run@1",
+            "setup@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",
@@ -1069,12 +1062,12 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
-            "note@1",
+            "run@1",
+            "setup@1",
             "base@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",
@@ -1372,11 +1365,11 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
-            "note@1"
+            "run@1",
+            "setup@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",
@@ -1420,12 +1413,12 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
-            "note@1",
+            "run@1",
+            "setup@1",
             "base@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",
@@ -1723,11 +1716,11 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
+            "run@1",
             "setup@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",
@@ -1771,12 +1764,12 @@
         },
         "relay": {
           "selected": [
-            "archive@1",
+            "run@1",
             "setup@1",
             "base@1"
           ],
           "unsafe": null,
-          "complete": false
+          "complete": true
         },
         "specified_target": [
           "run@1",

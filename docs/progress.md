@@ -2,6 +2,10 @@
 
 本页记录首版发布后的变化。要查看发布时的实现，请切换到 [v0.1.0](https://github.com/xidianlaoliu/RepoRelay-Agent/tree/v0.1.0)。下面的功能已合入开发分支，尚未单独发布为稳定版。
 
+## 最新进展
+
+[检索与交接架构](admission.md) 记录了这次修订。检索现在按整组依赖考虑成本，多问路径共享文档编码并保持独立的查询编码，按问续接需要引用专属依据。详情见[新旧版本对照表](../benchmarks/RESULTS.md)。本次运行项目和评测协议测试共 466 项，包括独立 PostgreSQL、pgvector、Redis 及本机 HTTP 联调，未调用生成式 API。
+
 ## 先看一处真实的行为变化
 
 一份团队计划要求修改文件。Worker 回复“已修改”，实际上没有执行编辑。早期调度器收到正常文本就会把步骤记为 ok，后面的任务也可能据此继续。现在只有编辑步骤提供符合计划的工具证据，调度器才允许依赖它的任务开始。
@@ -41,7 +45,7 @@ uv sync --all-extras --locked
 .venv/bin/python -m pytest
 ```
 
-本次开发环境全量验收为 **447 项通过**，包含临时 PostgreSQL、pgvector、Redis、量化 ONNX 模型、真实回环 HTTP、临时文件及本机 Shell。服务集成测试需要按[检索指南](retrieval-quickstart.md)设置专用实例和模型路径，再用 `REPORELAY_TEST_STORES=1` 显式启用。普通运行默认跳过这一项。SSE 传输用官方 SDK 解析受控数据流，模型决策用受控响应复现拒绝、中断、篡改和超时。
+上一批开发环境全量验收为 **447 项通过**，包含临时 PostgreSQL、pgvector、Redis、量化 ONNX 模型、真实回环 HTTP、临时文件及本机 Shell。服务集成测试需要按[检索指南](retrieval-quickstart.md)设置专用实例和模型路径，再用 `REPORELAY_TEST_STORES=1` 显式启用。普通运行默认跳过这一项。SSE 传输用官方 SDK 解析受控数据流，模型决策用受控响应复现拒绝、中断、篡改和超时。
 
 并发回归曾发现三个进程同时首次创建审计文件时的偶发错误。文件创建后才加锁会漏掉创建过程。现改为先锁定已存在的项目私有目录，再打开日志文件。修复后独立执行该三进程用例六次均通过。
 

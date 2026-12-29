@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "origin": "基于 pr_drift_cases.json 的三个公开 PR 文件快照编写的对照。事实为中文转述，问题、依赖、必要材料及预算均由评测作者标注。未使用上游检索标签。",
+  "panels": [
+    {
+      "id": "uv",
+      "source": "markdown-00",
+      "policy": "交接激活命令时一并给出创建虚拟环境的步骤。交接 Windows 独立安装命令时附所需终端。历史提示只用于解释改动。",
+      "facts": {
+        "windows_history": ["before", 40, 40, "旧版 Windows 安装提示仅写 On Windows，未标明终端。"],
+        "windows_terminal": ["after", 40, 40, "Windows 独立安装示例标明使用 PowerShell。"],
+        "windows_install": ["after", 41, 41, "Windows 独立安装命令为 irm https://astral.sh/uv/install.ps1 | iex。"],
+        "unix_install": ["after", 37, 38, "macOS 与 Linux 用 curl 下载 uv 独立安装脚本。"],
+        "create": ["after", 53, 56, "先运行 uv venv 创建虚拟环境，默认目录是 .venv。"],
+        "unix_activate": ["after", 62, 63, "macOS 与 Linux 激活虚拟环境的命令为 source .venv/bin/activate。"],
+        "windows_activate": ["after", 65, 66, "Windows 激活虚拟环境的命令为 .\\.venv\\Scripts\\activate.ps1。"],
+        "editable": ["after", 69, 74, "在虚拟环境中以可编辑模式安装本地项目用 uv pip install -e .。"]
+      },
+      "requires": [["windows_install", "windows_terminal"], ["windows_activate", "create"], ["unix_activate", "create"]],
+      "queries": [
+        {"id":"uv-install","kind":"dependent","query":"给我 Windows 的 uv 独立安装命令和运行它的终端。","limit":2,"budget":110,"roots":["windows_install"],"must":["windows_install","windows_terminal"]},
+        {"id":"uv-activate","kind":"dependent","query":"Windows 装好 uv 后怎么创建并激活虚拟环境？","limit":2,"budget":100,"roots":["windows_activate"],"must":["windows_activate","create"]},
+        {"id":"uv-shell","kind":"dependent","query":"在 Linux 上从新建环境到 source 激活，分别敲什么？","limit":3,"budget":90,"roots":["unix_activate"],"must":["unix_activate","create"]},
+        {"id":"uv-both","kind":"shared","query":"请列出 uv venv 创建步骤和 Windows、Linux 两种激活命令。","limit":3,"budget":155,"roots":["windows_activate","unix_activate"],"must":["windows_activate","unix_activate","create"]},
+        {"id":"uv-history","kind":"single","query":"旧版 Windows 安装提示原文写了什么？","limit":2,"budget":110,"roots":["windows_history"],"must":["windows_history"]},
+        {"id":"uv-edit","kind":"single","query":"我已有虚拟环境，本地项目可编辑安装是哪条命令？","limit":2,"budget":110,"roots":["editable"],"must":["editable"]},
+        {"id":"uv-terminal","kind":"single","query":"Windows 独立安装示例指定了哪个终端？","limit":2,"budget":110,"roots":["windows_terminal"],"must":["windows_terminal"]},
+        {"id":"uv-tight","kind":"tight","query":"给我 Windows 的 uv 独立安装命令和运行它的终端。","limit":2,"budget":70,"roots":["windows_install"],"must":["windows_install","windows_terminal"]}
+      ]
+    },
+    {
+      "id": "parser",
+      "source": "python-00",
+      "policy": "复现 TestParser 的测试时附 parser fixture 的构造。复现自定义程序名时保留默认值断言作为前置状态。旧断言、对比解释和独立 Argument 示例可以单独查阅。",
+      "facts": {
+        "parser_fixture": ["after", 19, 21, "parser fixture 返回 parseopt.Parser(_ispytest=True)。"],
+        "old_prog": ["before", 29, 31, "旧版 test_custom_prog 用 os.path.basename(sys.argv[0]) 作为默认程序名。"],
+        "default_prog": ["after", 29, 31, "test_custom_prog 的默认程序名断言与 argparse.ArgumentParser().prog 比较。"],
+        "set_prog": ["after", 32, 33, "自定义程序名时给 parser.prog 赋值 custom-prog，再断言 _getparser().prog。"],
+        "group_order": ["after", 85, 91, "test_group_ordering 插入组 3 时指定 after 为 1，断言组顺序为 132。"],
+        "argument_dest": ["after", 43, 48, "test_argument 的 --test 选项推导出 dest 为 test，显式覆盖可改成 abc。"],
+        "no_help": ["after", 25, 27, "test_no_help_by_default 单独创建 Parser，解析 -h 应抛出 UsageError。"],
+        "parse_file": ["after", 134, 139, "test_parse_from_file 将 tests.txt 的绝对路径放在 @ 后，断言 FILE_OR_DIR 与输入列表相等。"]
+      },
+      "requires": [["default_prog", "parser_fixture"], ["set_prog", "default_prog"], ["group_order", "parser_fixture"], ["parse_file", "parser_fixture"]],
+      "queries": [
+        {"id":"parser-default","kind":"dependent","query":"怎么构造 parser 并复现新版 test_custom_prog 的默认程序名断言？","limit":2,"budget":120,"roots":["default_prog"],"must":["default_prog","parser_fixture"]},
+        {"id":"parser-custom","kind":"dependent","query":"复现 test_custom_prog 从初始化到自定义程序名覆盖的完整断言。","limit":3,"budget":190,"roots":["set_prog"],"must":["set_prog","default_prog","parser_fixture"]},
+        {"id":"parser-file","kind":"dependent","query":"如何建 parser 并复现从 tests.txt 读取测试路径的断言？","limit":3,"budget":130,"roots":["parse_file"],"must":["parse_file","parser_fixture"]},
+        {"id":"parser-both","kind":"shared","query":"一起复现 test_group_ordering 和默认程序名断言，附上公共 fixture。","limit":3,"budget":185,"roots":["group_order","default_prog"],"must":["group_order","default_prog","parser_fixture"]},
+        {"id":"parser-history","kind":"single","query":"旧版 test_custom_prog 里，默认程序名是如何从 sys.argv 得出的？","limit":2,"budget":130,"roots":["old_prog"],"must":["old_prog"]},
+        {"id":"parser-help","kind":"single","query":"哪个测试检查默认没有帮助选项，解析 -h 会报什么异常？","limit":2,"budget":130,"roots":["no_help"],"must":["no_help"]},
+        {"id":"parser-fixture","kind":"single","query":"parser fixture 的构造参数是什么？","limit":2,"budget":130,"roots":["parser_fixture"],"must":["parser_fixture"]},
+        {"id":"parser-tight","kind":"tight","query":"复现 test_custom_prog 从初始化到自定义程序名覆盖的完整断言。","limit":2,"budget":190,"roots":["set_prog"],"must":["set_prog","default_prog","parser_fixture"]}
+      ]
+    },
+    {
+      "id": "config",
+      "source": "toml-00",
+      "policy": "交接可粘贴的新配置项时带上所属 TOML 表。旧表名和旧 addopts 用于迁移对照。Ruff、Python 最低版本和打包后端可单独查阅。",
+      "facts": {
+        "old_table": ["before", 356, 356, "旧版 pytest 配置表头为 [tool.pytest.ini_options]。"],
+        "old_options": ["before", 358, 358, "旧版 addopts 用一个字符串保存 -rfEX -p pytester。"],
+        "pytest_table": ["after", 356, 356, "迁移后的 pytest 配置表头为 [tool.pytest]。"],
+        "options": ["after", 358, 358, "新版 addopts 是数组，元素依次为 -rfEX、-p、pytester。"],
+        "test_paths": ["after", 371, 374, "testpaths 只列 testing，doc 由 doctesting 显式测试。"],
+        "file_patterns": ["after", 359, 363, "python_files 收集 test_*.py、*_test.py 和 testing/python/*.py。"],
+        "ruff": ["after", 90, 92, "Ruff 的 target-version 为 py310，line-length 为 88。"],
+        "python_version": ["after", 27, 27, "项目的 requires-python 规定 Python 最低版本为 3.10。"],
+        "backend": ["after", 1, 2, "build-system 的 build-backend 指定 setuptools.build_meta。"]
+      },
+      "requires": [["options","pytest_table"],["test_paths","pytest_table"],["file_patterns","pytest_table"]],
+      "queries": [
+        {"id":"config-opts","kind":"dependent","query":"迁移到新表后 addopts 怎么写？请同时给出表头。","limit":2,"budget":95,"roots":["options"],"must":["options","pytest_table"]},
+        {"id":"config-paths","kind":"dependent","query":"新配置里 testpaths 应该写在哪张表，包含哪些目录？","limit":2,"budget":95,"roots":["test_paths"],"must":["test_paths","pytest_table"]},
+        {"id":"config-files","kind":"dependent","query":"要沿用 pytest 的文件收集规则，给出 python_files 模式和新版表名。","limit":3,"budget":100,"roots":["file_patterns"],"must":["file_patterns","pytest_table"]},
+        {"id":"config-both","kind":"shared","query":"一起迁移 addopts 和 testpaths，告诉我新表头和两项的值。","limit":3,"budget":125,"roots":["options","test_paths"],"must":["options","test_paths","pytest_table"]},
+        {"id":"config-history","kind":"single","query":"旧版 addopts 字符串里有哪些参数？","limit":2,"budget":110,"roots":["old_options"],"must":["old_options"]},
+        {"id":"config-python","kind":"single","query":"项目本身最低支持的 Python 版本是多少？","limit":2,"budget":110,"roots":["python_version"],"must":["python_version"]},
+        {"id":"config-header","kind":"single","query":"迁移后的 pytest 配置表头叫什么？","limit":2,"budget":110,"roots":["pytest_table"],"must":["pytest_table"]},
+        {"id":"config-tight","kind":"tight","query":"迁移到新表后 addopts 怎么写？请同时给出表头。","limit":2,"budget":55,"roots":["options"],"must":["options","pytest_table"]}
+      ]
+    }
+  ]
+}

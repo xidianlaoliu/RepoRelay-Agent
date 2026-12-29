@@ -249,14 +249,14 @@
             ],
             [
               0,
-              4
+              10
             ],
             [
               0,
-              10
+              11
             ]
           ],
-          "chars": 4408,
+          "chars": 4980,
           "session_hits": 2,
           "session_total": 2,
           "turn_hits": 0,

@@ -15,24 +15,30 @@ from pathlib import Path
 
 from . import (
     assembly,
+    comparison,
     continuation,
     eval_longmemeval,
+    handoff_flow,
     harness,
     lifecycle,
     pr_drift,
     prepare_bge,
     retrieval,
     retrieval_diagnostic,
+    transfer,
 )
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 SEED = 20261229
-BASE = "4de7d3961177a8169bbc99e548dda0dab8c5b880"
+BASE = comparison.BASE
 MODULES = {
     "pr_drift": pr_drift,
     "retrieval": retrieval,
     "retrieval_diagnostic": retrieval_diagnostic,
+    "development": transfer,
+    "heldout": transfer,
+    "handoff": handoff_flow,
     "assembly": assembly,
     "lifecycle": lifecycle,
     "continuation": continuation,
@@ -91,6 +97,7 @@ def environment():
         root / "pyproject.toml",
     ]
     paths += sorted((root / "src").rglob("*.py"))
+    paths += sorted(comparison.REFERENCE.glob("*.json"))
     paths += [
         path
         for path in (
@@ -147,9 +154,18 @@ def render():
         "",
         f"检出提交 `{env['checkout'] or '未知'}`，业务源码或锁文件工作区修改标志 `{env['business_changes']}`。模型版本见检索表。[运行清单与摘要](results/run.json) · [预先约定](PROTOCOL.md) · [复现指南](README.md)",
         "",
-        "# 外部真实变更回放",
+        "# 版本对照",
     ]
-    sections = ["\n".join(prefix), pr_drift.report(data["pr_drift"]), "# 机制验证与性能微基准"]
+    sections = [
+        "\n".join(prefix),
+        comparison.report(data),
+        "# 外部真实变更回放",
+        pr_drift.report(data["pr_drift"]),
+        handoff_flow.report(data["handoff"]),
+        "# 机制验证与性能微基准",
+        transfer.report(data["development"]),
+        transfer.report(data["heldout"]),
+    ]
     for key in (
         "retrieval",
         "retrieval_diagnostic",
@@ -177,7 +193,7 @@ def timing_check(latest):
     lines = [
         "### 计时波动与复跑记录",
         "",
-        "每次均为同一批问题和相同的五轮流程。主表只使用本次总控结果，前两次记录单列，不择优、不合并成独立题。",
+        "初测与首次总控属于改造前的查询拼批路径。本次总控独立编码查询，仍复用文档。每次均为同一批问题和相同的五轮流程，主表只使用本次总控结果。",
         "",
         "| 场次 | 3 问均值加速 | 5 问 | 8 问 |",
         "|---|---:|---:|---:|",
@@ -209,8 +225,8 @@ def boundaries(data):
         [
             f"- 目标未变时仍有 {pr['false_invalidation']['local']['n']} 个局部误失效。祖先前言属于产品校验范围，标签则聚焦显式区块。字段支持范围与语义漂移另见[来源说明](pr_drift.md)。",
             f"- 最大负载 Top-5 有序一致率为 {q['ordered_top_k_rate']:.1%}。不能仅根据展示组相同推断排序无损。",
-            f"- {state['positive']} 个正常轨迹中有 {state['summary']['relay']['incomplete']} 个未找齐。显式目标能否展开与开放检索能否优先找到它，需要分别衡量。",
-            f"- 单点追问只引公共前提仍有 {data['continuation']['summary']['cases'] - c['shared_blocked']} 例放行。已有焦点交集不能证明语义充分。",
+            f"- {state['positive']} 个正常轨迹中有 {state['summary']['relay']['incomplete']} 个未找齐。这是已知开发集。另看留出集，显式目标能否展开与开放检索能否优先找到它需要分别衡量。",
+            f"- 单点追问只引公共前提仍有 {data['continuation']['summary']['cases'] - c['shared_blocked']} 例放行。这里只检查上轮分问的引用结构，不能证明语义充分。",
             "- 验收只能确认计划声明的条件。未指定内容断言时，改成错误值仍可能通过。以上均保留实测结果，未为得分改动项目代码。",
         ]
     )
@@ -237,9 +253,12 @@ def main():
     results = {}
     for key, module in MODULES.items():
         print(f"Running {key}", flush=True)
-        results[key] = (
-            module.run(results["retrieval"]) if key == "retrieval_diagnostic" else module.run()
-        )
+        if key == "retrieval_diagnostic":
+            results[key] = module.run(results["retrieval"])
+        elif key == "heldout":
+            results[key] = transfer.run(heldout=True)
+        else:
+            results[key] = module.run()
     if args.oracle:
         results["longmemeval_oracle"] = asyncio.run(eval_longmemeval.evaluate(args.oracle, limit=4))
     if environment()["file_sha256"] != env["file_sha256"]:

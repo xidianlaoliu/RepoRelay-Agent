@@ -4,6 +4,17 @@
 
 想知道哪些记忆该失效，先看实验 1。如果准备优化响应时间，先把实验 2 的耗时和排序变化放在一起读。实验 3 单独检验装配、规则与引用。实验 4 只验证 LongMemEval 接口。实验 5 通过真实临时文件和命令检查验收边界。
 
+## 新增的版本对照
+
+先读[图解与边界](../docs/admission.md)，再看[开发集和留出集](transfer.md)、[审批期间切换来源](handoff-flow.md)。这三项均由总控执行。旧版和完整短语方案的真实回放已固定在 [results/before](results/before/)，不要求使用者切换正在工作的分支。测试题来源、顺序、预算、模型与原始指标保留在 JSON 中。
+
+如需从历史源码独立重建对照，需要完整 Git 历史、已经准备的 BGE 模型及对应版本的依赖。在可信的本地仓库根目录执行以下命令。第一条命令仅将已锁定的两个源版本提取到临时目录，单独加载并运行同一批回放。它会重写历史参考 JSON，之后应重新执行总控。第二条单独测量 42 个固定问题的单问开销，读取固定版本的 Notebook 和同一份本地数据库，计时记录位于 [admission_cost.json](results/admission_cost.json)。这是可选的历史比较，不属于总控。
+
+```sh
+uv run --locked --all-extras --with 'tiktoken==0.12.0' python -B -m benchmarks.comparison
+uv run --locked --all-extras python -B -m benchmarks.checks.admission_cost
+```
+
 ## 一条命令
 
 在包含 `pyproject.toml` 的 RepoRelay 根目录运行。要求 CPython 3.12、uv、支持标准 POSIX 文件操作的 macOS 或 Linux，以及本机 `grep`。整套默认流程无需 OpenAI 密钥。

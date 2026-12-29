@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "origin": "第二组固定对照。使用不同于首组的三个提交及知识点，事实取自 pr_drift_cases.json 绑定的公开文件。问题、交接约定、背景说明、必要材料和预算为本评测标注。",
+  "panels": [
+    {
+      "id": "cache",
+      "source": "markdown-01",
+      "policy": "缓存操作附具体影响范围。举例复现依赖锁定结果时附原始输入。历史写法和单个命令行开关的含义可直接查阅。示例版本只代表文档记录的当时输出。",
+      "facts": {
+        "c1": ["before",193,193,"原 README 将清除全局缓存的命令写作 uv clean。"],
+        "c2": ["after",193,193,"修订后清理命令写作 uv cache clean。"],
+        "c3": ["after",193,193,"清理会移除整个全局缓存。"],
+        "c4": ["after",190,190,"uv pip install --refresh 会重新校验全部依赖的缓存数据。"],
+        "c5": ["after",191,191,"只刷新 Flask 缓存的示例使用 uv pip install --refresh-package flask。"],
+        "c6": ["after",192,192,"uv pip install --reinstall 使 uv 忽略已安装版本。"],
+        "c7": ["after",206,209,"示例的 requirements.in 只有 flask>=2.0.0。"],
+        "c8": ["after",212,221,"默认 uv pip compile 的示例锁定 flask==3.0.0、click==8.1.7。"],
+        "c9": ["after",234,241,"用 --resolution=lowest 编译的示例锁定 flask==2.0.0、click==7.1.2。"],
+        "c10": ["after",201,204,"--resolution=lowest-direct 优先给直接依赖选最低兼容版本。"]
+      },
+      "requires": [["c2","c3"],["c8","c7"],["c9","c7"]],
+      "queries": [
+        {"id":"cache-clean","kind":"dependent","query":"修订后应该怎么清理 uv 缓存，会影响哪一部分？","limit":2,"budget":70,"roots":["c2"],"must":["c2","c3"],"why":"命令和全局作用域缺一不可，旧命令不可代替修订结果。"},
+        {"id":"cache-low","kind":"dependent","query":"最低版本策略的示例中，Flask 的输入限制是什么，最终锁定的 click 是哪个版本？","limit":3,"budget":100,"roots":["c9"],"must":["c7","c9"],"why":"取最低兼容版本时 click 的值必须结合示例输入核对。"},
+        {"id":"cache-compare","kind":"shared","query":"同一个 requirements.in 用默认和 lowest 编译，Flask 和 click 分别锁定到哪里？附原始要求。","limit":3,"budget":165,"roots":["c8","c9"],"must":["c7","c8","c9"],"why":"两个不同输出依赖同一份输入，不能把 lowest-direct 当成示例输出。"},
+        {"id":"cache-old","kind":"single","query":"旧版 README 是怎样写清除全局缓存的命令的？","limit":2,"budget":70,"roots":["c1"],"must":["c1"],"why":"问题只查修订前原文，当前清理命令无法替代。"},
+        {"id":"cache-package","kind":"single","query":"只想重新校验一个 Flask 包的缓存，具体参数怎么写？","limit":2,"budget":100,"roots":["c5"],"must":["c5"],"why":"只涉及单个依赖，全部刷新、重装和全局清理均不满足。"},
+        {"id":"cache-tight","kind":"tight","query":"给出默认锁文件里 Flask 的版本和它在输入文件中的版本约束。","limit":2,"budget":65,"roots":["c8"],"must":["c7","c8"],"why":"只放得下锁定结果或输入，禁止孤立交付默认编译输出。"}
+      ]
+    },
+    {
+      "id": "completion",
+      "source": "python-06",
+      "policy": "复现自动补全的结果断言时携带对应输入和公共环境开关。复现 Python 3.11 的编码选择时带上版本分界。只问历史实现、跳过条件或单条输入时可独立交付。",
+      "facts": {
+        "a1": ["before",293,297,"旧版 test_argcomplete 尝试 locale.getencoding()，捕获 AttributeError 后改用 locale.getpreferredencoding(False)。"],
+        "a2": ["after",293,294,"新版 test_argcomplete 按 sys.version_info >= (3, 11) 划分编码分支。"],
+        "a3": ["after",295,295,"满足分界条件时用 locale.getencoding()。"],
+        "a4": ["after",296,297,"其余版本使用 locale.getpreferredencoding(False)。"],
+        "a5": ["after",307,311,"bash 不可用或版本输出缺少 GNU bash 时跳过测试。"],
+        "a6": ["after",327,327,"脚本测试通过 monkeypatch 将 _ARGCOMPLETE 设为 1。"],
+        "a7": ["after",331,334,"选项补全输入是 --fu，COMP_LINE 为 pytest --fu。"],
+        "a8": ["after",344,345,"选项补全成功后检查 --funcargs 与 --fulltrace 两行。"],
+        "a9": ["after",346,350,"文件名补全先创建目录 test_argcomplete.d，输入 test_argc。"],
+        "a10": ["after",351,351,"文件名补全应列出 test_argcomplete 与 test_argcomplete.d/。"],
+        "a11": ["after",335,337,"子进程返回码为 255 时，按 argcomplete 不可用跳过测试。"]
+      },
+      "requires": [["a3","a2"],["a4","a2"],["a8","a7"],["a8","a6"],["a10","a9"],["a10","a6"]],
+      "queries": [
+        {"id":"completion-current","kind":"dependent","query":"调整后的 test_argcomplete 在 Python 3.11 走哪个编码 API，依据哪项条件？","limit":2,"budget":105,"roots":["a3"],"must":["a2","a3"],"why":"分界条件和成立分支共同解释 3.11 的行为。"},
+        {"id":"completion-files","kind":"dependent","query":"要重放文件名补全，开关怎么设置、准备哪个输入、断言里哪项是目录？","limit":3,"budget":145,"roots":["a10"],"must":["a6","a9","a10"],"why":"环境、输入与输出共同定义文件名补全测试，选项补全是另一组。"},
+        {"id":"completion-both","kind":"shared","query":"对照选项补全和文件名补全，两次分别输入什么、期待哪些结果，共用的开启变量是什么？","limit":5,"budget":230,"roots":["a8","a10"],"must":["a6","a7","a8","a9","a10"],"why":"两次测试各自有不同输入、输出，共享一个补全开关。"},
+        {"id":"completion-old","kind":"single","query":"改为比较 Python 版本之前，获取编码失败时捕获什么异常，回退到哪个函数？","limit":2,"budget":115,"roots":["a1"],"must":["a1"],"why":"原 try/except 摘要同时记载异常类型和回退函数。"},
+        {"id":"completion-skip","kind":"single","query":"补全子进程退出码 255 会被 pytest 视作何种跳过原因？","limit":3,"budget":135,"roots":["a11"],"must":["a11"],"why":"返回码 255 与 bash 本身不可用是不同条件。"},
+        {"id":"completion-tight","kind":"tight","query":"复现 --fu 自动补全需要哪个环境变量、哪条 COMP_LINE，预期两行是什么？","limit":2,"budget":160,"roots":["a8"],"must":["a6","a7","a8"],"why":"正文能放下，条数上限却无法同时覆盖开关、输入和断言。"}
+      ]
+    },
+    {
+      "id": "license",
+      "source": "toml-08",
+      "policy": "交接许可证声明时同时标注同一版本的 setuptools 最低要求，便于复核该次迁移。交接新文件清单时一并列出新声明。其余元数据可独立查阅。此处只核对 PR 同时变更的字段，不声称其他构建版本无法工作。",
+      "facts": {
+        "l1": ["before",4,4,"原构建配置在 requires 中列出 setuptools>=61。"],
+        "l2": ["before",16,16,"旧版 license 使用内联表格 { text = \"MIT\" }。"],
+        "l3": ["before",30,30,"原 classifiers 中含 License :: OSI Approved :: MIT License。"],
+        "l4": ["after",4,4,"更新后的构建配置要求 setuptools>=77。"],
+        "l5": ["after",16,16,"新版 license 直接取字符串 MIT。"],
+        "l6": ["after",17,17,"新增的 license-files 数组只列 LICENSE。"],
+        "l7": ["after",5,5,"构建依赖还包括 setuptools-scm[toml]>=6.2.3。"],
+        "l8": ["after",2,2,"build-backend 的值为 setuptools.build_meta。"],
+        "l9": ["after",11,11,"项目元数据的 readme 指向 README.rst。"]
+      },
+      "requires": [["l2","l1"],["l5","l4"],["l6","l5"]],
+      "queries": [
+        {"id":"license-migrate","kind":"dependent","query":"把 MIT 改成新 license 写法时，字段值和配套的 setuptools 下限各是多少？","limit":2,"budget":80,"roots":["l5"],"must":["l4","l5"],"why":"新版声明应配同一份快照的 setuptools 下限。"},
+        {"id":"license-before","kind":"dependent","query":"请复原迁移之前的 license 内联表及当时构建所用 setuptools 最低版本。","limit":2,"budget":90,"roots":["l2"],"must":["l1","l2"],"why":"要求旧表和旧下限，不能拼成跨版本组合。"},
+        {"id":"license-chain","kind":"dependent","query":"交接新版 license-files 文件清单，附上许可证写法和同步调整的构建依赖下限。","limit":3,"budget":100,"roots":["l6"],"must":["l4","l5","l6"],"why":"文件清单依赖新版声明，新版声明还需要同次变更后的 setuptools 要求。"},
+        {"id":"license-classifier","kind":"single","query":"原来 classifiers 中与 MIT 相关的整条分类字符串是什么？","limit":2,"budget":90,"roots":["l3"],"must":["l3"],"why":"旧版分类字符串独立于 license 字段的两种写法。"},
+        {"id":"license-scm","kind":"single","query":"这里的 setuptools-scm 带哪个 extra，版本至少多高？","limit":2,"budget":85,"roots":["l7"],"must":["l7"],"why":"setuptools-scm 与 setuptools 是两个独立依赖。"},
+        {"id":"license-tight","kind":"tight","query":"请将新版 license 声明与本次提交规定的构建工具下限一起列出。","limit":2,"budget":42,"roots":["l5"],"must":["l4","l5"],"why":"两条各自都能放下，合计超过本题字符上限，不能孤立给出新声明。"}
+      ]
+    }
+  ]
+}

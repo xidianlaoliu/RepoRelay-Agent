@@ -44,8 +44,8 @@
         "Redis 排名缓存失效后还能查到结果吗？"
       ],
       "warmup_ns": {
-        "baseline": 2068676208,
-        "reporelay": 642770500
+        "baseline": 1883580000,
+        "reporelay": 633034667
       },
       "rounds": [
         {
@@ -54,8 +54,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 1959738250,
-            "encode_ns": 1934634501,
+            "elapsed_ns": 1878989875,
+            "encode_ns": 1855381711,
             "encode_calls": 60,
             "top_k": [
               [
@@ -502,9 +502,9 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 686534209,
-            "encode_ns": 667350293,
-            "encode_calls": 20,
+            "elapsed_ns": 699251875,
+            "encode_ns": 679603458,
+            "encode_calls": 22,
             "top_k": [
               [
                 "memory.constraint",
@@ -587,8 +587,8 @@
                     "memory.symbol",
                     "memory.boundary",
                     "memory.ci",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.source",
                     "memory.local",
                     "memory.rule",
@@ -597,15 +597,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
-                    "memory.review",
                     "memory.ci",
-                    "memory.case",
+                    "memory.review",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ]
@@ -624,8 +624,8 @@
                     "verification.constraint",
                     "verification.config",
                     "verification.ci",
-                    "verification.tests",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -649,12 +649,12 @@
                     "verification.constraint",
                     "verification.symbol",
                     "verification.rule",
-                    "verification.review",
                     "verification.ci",
+                    "verification.review",
                     "verification.case",
                     "verification.local",
-                    "verification.tests",
                     "verification.rollback",
+                    "verification.tests",
                     "verification.source"
                   ]
                 }
@@ -733,8 +733,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -748,8 +748,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ]
@@ -768,8 +768,8 @@
                     "workspace.config",
                     "workspace.symbol",
                     "workspace.rule",
-                    "workspace.ci",
                     "workspace.case",
+                    "workspace.ci",
                     "workspace.tests",
                     "workspace.source"
                   ],
@@ -789,12 +789,12 @@
                   ],
                   "2": [
                     "workspace.constraint",
-                    "workspace.boundary",
                     "workspace.config",
+                    "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.review",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
+                    "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
                     "workspace.ci",
@@ -830,8 +830,8 @@
                     "dispatch.config",
                     "dispatch.ci",
                     "dispatch.source",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.rule"
                   ],
@@ -843,8 +843,8 @@
                     "dispatch.symbol",
                     "dispatch.ci",
                     "dispatch.case",
-                    "dispatch.local",
                     "dispatch.rule",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.tests",
                     "dispatch.source"
@@ -890,8 +890,8 @@
                     "mcp_io.symbol",
                     "mcp_io.constraint",
                     "mcp_io.review",
-                    "mcp_io.rollback",
                     "mcp_io.ci",
+                    "mcp_io.rollback",
                     "mcp_io.local",
                     "mcp_io.case",
                     "mcp_io.tests",
@@ -927,21 +927,21 @@
                     "audit.config",
                     "audit.source",
                     "audit.constraint",
-                    "audit.local",
                     "audit.case",
+                    "audit.local",
                     "audit.rollback"
                   ],
                   "2": [
                     "audit.constraint",
-                    "audit.config",
                     "audit.boundary",
+                    "audit.config",
                     "audit.symbol",
                     "audit.review",
                     "audit.ci",
                     "audit.rule",
                     "audit.local",
-                    "audit.tests",
                     "audit.case",
+                    "audit.tests",
                     "audit.rollback",
                     "audit.source"
                   ]
@@ -954,7 +954,7 @@
             "matching_sets": 3,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -963,9 +963,9 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 675861375,
-            "encode_ns": 656647334,
-            "encode_calls": 20,
+            "elapsed_ns": 637448833,
+            "encode_ns": 617582916,
+            "encode_calls": 22,
             "top_k": [
               [
                 "memory.constraint",
@@ -1048,8 +1048,8 @@
                     "memory.symbol",
                     "memory.boundary",
                     "memory.ci",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.source",
                     "memory.local",
                     "memory.rule",
@@ -1058,15 +1058,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
-                    "memory.review",
                     "memory.ci",
-                    "memory.case",
+                    "memory.review",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ]
@@ -1085,8 +1085,8 @@
                     "verification.constraint",
                     "verification.config",
                     "verification.ci",
-                    "verification.tests",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -1110,12 +1110,12 @@
                     "verification.constraint",
                     "verification.symbol",
                     "verification.rule",
-                    "verification.review",
                     "verification.ci",
+                    "verification.review",
                     "verification.case",
                     "verification.local",
-                    "verification.tests",
                     "verification.rollback",
+                    "verification.tests",
                     "verification.source"
                   ]
                 }
@@ -1194,8 +1194,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -1209,8 +1209,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ]
@@ -1229,8 +1229,8 @@
                     "workspace.config",
                     "workspace.symbol",
                     "workspace.rule",
-                    "workspace.ci",
                     "workspace.case",
+                    "workspace.ci",
                     "workspace.tests",
                     "workspace.source"
                   ],
@@ -1250,12 +1250,12 @@
                   ],
                   "2": [
                     "workspace.constraint",
-                    "workspace.boundary",
                     "workspace.config",
+                    "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.review",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
+                    "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
                     "workspace.ci",
@@ -1291,8 +1291,8 @@
                     "dispatch.config",
                     "dispatch.ci",
                     "dispatch.source",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.rule"
                   ],
@@ -1304,8 +1304,8 @@
                     "dispatch.symbol",
                     "dispatch.ci",
                     "dispatch.case",
-                    "dispatch.local",
                     "dispatch.rule",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.tests",
                     "dispatch.source"
@@ -1351,8 +1351,8 @@
                     "mcp_io.symbol",
                     "mcp_io.constraint",
                     "mcp_io.review",
-                    "mcp_io.rollback",
                     "mcp_io.ci",
+                    "mcp_io.rollback",
                     "mcp_io.local",
                     "mcp_io.case",
                     "mcp_io.tests",
@@ -1388,21 +1388,21 @@
                     "audit.config",
                     "audit.source",
                     "audit.constraint",
-                    "audit.local",
                     "audit.case",
+                    "audit.local",
                     "audit.rollback"
                   ],
                   "2": [
                     "audit.constraint",
-                    "audit.config",
                     "audit.boundary",
+                    "audit.config",
                     "audit.symbol",
                     "audit.review",
                     "audit.ci",
                     "audit.rule",
                     "audit.local",
-                    "audit.tests",
                     "audit.case",
+                    "audit.tests",
                     "audit.rollback",
                     "audit.source"
                   ]
@@ -1411,8 +1411,8 @@
             ]
           },
           "baseline": {
-            "elapsed_ns": 2632006958,
-            "encode_ns": 2588657792,
+            "elapsed_ns": 1878322875,
+            "encode_ns": 1854460415,
             "encode_calls": 60,
             "top_k": [
               [
@@ -1863,7 +1863,7 @@
             "matching_sets": 3,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -1872,8 +1872,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 3017232167,
-            "encode_ns": 2978772619,
+            "elapsed_ns": 1919529459,
+            "encode_ns": 1896380878,
             "encode_calls": 60,
             "top_k": [
               [
@@ -2320,9 +2320,9 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 685255625,
-            "encode_ns": 662442209,
-            "encode_calls": 20,
+            "elapsed_ns": 644460584,
+            "encode_ns": 624785084,
+            "encode_calls": 22,
             "top_k": [
               [
                 "memory.constraint",
@@ -2405,8 +2405,8 @@
                     "memory.symbol",
                     "memory.boundary",
                     "memory.ci",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.source",
                     "memory.local",
                     "memory.rule",
@@ -2415,15 +2415,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
-                    "memory.review",
                     "memory.ci",
-                    "memory.case",
+                    "memory.review",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ]
@@ -2442,8 +2442,8 @@
                     "verification.constraint",
                     "verification.config",
                     "verification.ci",
-                    "verification.tests",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -2467,12 +2467,12 @@
                     "verification.constraint",
                     "verification.symbol",
                     "verification.rule",
-                    "verification.review",
                     "verification.ci",
+                    "verification.review",
                     "verification.case",
                     "verification.local",
-                    "verification.tests",
                     "verification.rollback",
+                    "verification.tests",
                     "verification.source"
                   ]
                 }
@@ -2551,8 +2551,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -2566,8 +2566,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ]
@@ -2586,8 +2586,8 @@
                     "workspace.config",
                     "workspace.symbol",
                     "workspace.rule",
-                    "workspace.ci",
                     "workspace.case",
+                    "workspace.ci",
                     "workspace.tests",
                     "workspace.source"
                   ],
@@ -2607,12 +2607,12 @@
                   ],
                   "2": [
                     "workspace.constraint",
-                    "workspace.boundary",
                     "workspace.config",
+                    "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.review",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
+                    "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
                     "workspace.ci",
@@ -2648,8 +2648,8 @@
                     "dispatch.config",
                     "dispatch.ci",
                     "dispatch.source",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.rule"
                   ],
@@ -2661,8 +2661,8 @@
                     "dispatch.symbol",
                     "dispatch.ci",
                     "dispatch.case",
-                    "dispatch.local",
                     "dispatch.rule",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.tests",
                     "dispatch.source"
@@ -2708,8 +2708,8 @@
                     "mcp_io.symbol",
                     "mcp_io.constraint",
                     "mcp_io.review",
-                    "mcp_io.rollback",
                     "mcp_io.ci",
+                    "mcp_io.rollback",
                     "mcp_io.local",
                     "mcp_io.case",
                     "mcp_io.tests",
@@ -2745,21 +2745,21 @@
                     "audit.config",
                     "audit.source",
                     "audit.constraint",
-                    "audit.local",
                     "audit.case",
+                    "audit.local",
                     "audit.rollback"
                   ],
                   "2": [
                     "audit.constraint",
-                    "audit.config",
                     "audit.boundary",
+                    "audit.config",
                     "audit.symbol",
                     "audit.review",
                     "audit.ci",
                     "audit.rule",
                     "audit.local",
-                    "audit.tests",
                     "audit.case",
+                    "audit.tests",
                     "audit.rollback",
                     "audit.source"
                   ]
@@ -2772,7 +2772,7 @@
             "matching_sets": 3,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -2781,9 +2781,9 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 656889208,
-            "encode_ns": 638134081,
-            "encode_calls": 20,
+            "elapsed_ns": 644130334,
+            "encode_ns": 625396961,
+            "encode_calls": 22,
             "top_k": [
               [
                 "memory.constraint",
@@ -2866,8 +2866,8 @@
                     "memory.symbol",
                     "memory.boundary",
                     "memory.ci",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.source",
                     "memory.local",
                     "memory.rule",
@@ -2876,15 +2876,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
-                    "memory.review",
                     "memory.ci",
-                    "memory.case",
+                    "memory.review",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ]
@@ -2903,8 +2903,8 @@
                     "verification.constraint",
                     "verification.config",
                     "verification.ci",
-                    "verification.tests",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -2928,12 +2928,12 @@
                     "verification.constraint",
                     "verification.symbol",
                     "verification.rule",
-                    "verification.review",
                     "verification.ci",
+                    "verification.review",
                     "verification.case",
                     "verification.local",
-                    "verification.tests",
                     "verification.rollback",
+                    "verification.tests",
                     "verification.source"
                   ]
                 }
@@ -3012,8 +3012,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -3027,8 +3027,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ]
@@ -3047,8 +3047,8 @@
                     "workspace.config",
                     "workspace.symbol",
                     "workspace.rule",
-                    "workspace.ci",
                     "workspace.case",
+                    "workspace.ci",
                     "workspace.tests",
                     "workspace.source"
                   ],
@@ -3068,12 +3068,12 @@
                   ],
                   "2": [
                     "workspace.constraint",
-                    "workspace.boundary",
                     "workspace.config",
+                    "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.review",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
+                    "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
                     "workspace.ci",
@@ -3109,8 +3109,8 @@
                     "dispatch.config",
                     "dispatch.ci",
                     "dispatch.source",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.rule"
                   ],
@@ -3122,8 +3122,8 @@
                     "dispatch.symbol",
                     "dispatch.ci",
                     "dispatch.case",
-                    "dispatch.local",
                     "dispatch.rule",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.tests",
                     "dispatch.source"
@@ -3169,8 +3169,8 @@
                     "mcp_io.symbol",
                     "mcp_io.constraint",
                     "mcp_io.review",
-                    "mcp_io.rollback",
                     "mcp_io.ci",
+                    "mcp_io.rollback",
                     "mcp_io.local",
                     "mcp_io.case",
                     "mcp_io.tests",
@@ -3206,21 +3206,21 @@
                     "audit.config",
                     "audit.source",
                     "audit.constraint",
-                    "audit.local",
                     "audit.case",
+                    "audit.local",
                     "audit.rollback"
                   ],
                   "2": [
                     "audit.constraint",
-                    "audit.config",
                     "audit.boundary",
+                    "audit.config",
                     "audit.symbol",
                     "audit.review",
                     "audit.ci",
                     "audit.rule",
                     "audit.local",
-                    "audit.tests",
                     "audit.case",
+                    "audit.tests",
                     "audit.rollback",
                     "audit.source"
                   ]
@@ -3229,8 +3229,8 @@
             ]
           },
           "baseline": {
-            "elapsed_ns": 1896101750,
-            "encode_ns": 1872059830,
+            "elapsed_ns": 1869302250,
+            "encode_ns": 1845368751,
             "encode_calls": 60,
             "top_k": [
               [
@@ -3681,7 +3681,7 @@
             "matching_sets": 3,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -3690,8 +3690,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 1923216417,
-            "encode_ns": 1898734960,
+            "elapsed_ns": 1889865125,
+            "encode_ns": 1864456541,
             "encode_calls": 60,
             "top_k": [
               [
@@ -4138,9 +4138,9 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 663185417,
-            "encode_ns": 644306294,
-            "encode_calls": 20,
+            "elapsed_ns": 651691417,
+            "encode_ns": 632987542,
+            "encode_calls": 22,
             "top_k": [
               [
                 "memory.constraint",
@@ -4223,8 +4223,8 @@
                     "memory.symbol",
                     "memory.boundary",
                     "memory.ci",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.source",
                     "memory.local",
                     "memory.rule",
@@ -4233,15 +4233,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
-                    "memory.review",
                     "memory.ci",
-                    "memory.case",
+                    "memory.review",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ]
@@ -4260,8 +4260,8 @@
                     "verification.constraint",
                     "verification.config",
                     "verification.ci",
-                    "verification.tests",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -4285,12 +4285,12 @@
                     "verification.constraint",
                     "verification.symbol",
                     "verification.rule",
-                    "verification.review",
                     "verification.ci",
+                    "verification.review",
                     "verification.case",
                     "verification.local",
-                    "verification.tests",
                     "verification.rollback",
+                    "verification.tests",
                     "verification.source"
                   ]
                 }
@@ -4369,8 +4369,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -4384,8 +4384,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ]
@@ -4404,8 +4404,8 @@
                     "workspace.config",
                     "workspace.symbol",
                     "workspace.rule",
-                    "workspace.ci",
                     "workspace.case",
+                    "workspace.ci",
                     "workspace.tests",
                     "workspace.source"
                   ],
@@ -4425,12 +4425,12 @@
                   ],
                   "2": [
                     "workspace.constraint",
-                    "workspace.boundary",
                     "workspace.config",
+                    "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.review",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
+                    "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
                     "workspace.ci",
@@ -4466,8 +4466,8 @@
                     "dispatch.config",
                     "dispatch.ci",
                     "dispatch.source",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.rule"
                   ],
@@ -4479,8 +4479,8 @@
                     "dispatch.symbol",
                     "dispatch.ci",
                     "dispatch.case",
-                    "dispatch.local",
                     "dispatch.rule",
+                    "dispatch.local",
                     "dispatch.rollback",
                     "dispatch.tests",
                     "dispatch.source"
@@ -4526,8 +4526,8 @@
                     "mcp_io.symbol",
                     "mcp_io.constraint",
                     "mcp_io.review",
-                    "mcp_io.rollback",
                     "mcp_io.ci",
+                    "mcp_io.rollback",
                     "mcp_io.local",
                     "mcp_io.case",
                     "mcp_io.tests",
@@ -4563,21 +4563,21 @@
                     "audit.config",
                     "audit.source",
                     "audit.constraint",
-                    "audit.local",
                     "audit.case",
+                    "audit.local",
                     "audit.rollback"
                   ],
                   "2": [
                     "audit.constraint",
-                    "audit.config",
                     "audit.boundary",
+                    "audit.config",
                     "audit.symbol",
                     "audit.review",
                     "audit.ci",
                     "audit.rule",
                     "audit.local",
-                    "audit.tests",
                     "audit.case",
+                    "audit.tests",
                     "audit.rollback",
                     "audit.source"
                   ]
@@ -4590,36 +4590,36 @@
             "matching_sets": 3,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         }
       ],
       "summary": {
         "baseline": {
-          "mean_ms": 2285.6591084,
-          "median_ms": 1959.73825,
-          "min_ms": 1896.10175,
-          "max_ms": 3017.232167,
-          "p95_ms": 3017.232167,
-          "mean_encoding_ms": 2254.5719404
+          "mean_ms": 1887.2019168,
+          "median_ms": 1878.989875,
+          "min_ms": 1869.30225,
+          "max_ms": 1919.529459,
+          "p95_ms": 1919.529459,
+          "mean_encoding_ms": 1863.2096592
         },
         "reporelay": {
-          "mean_ms": 673.5451668000001,
-          "median_ms": 675.861375,
-          "min_ms": 656.889208,
-          "max_ms": 686.534209,
-          "p95_ms": 686.534209,
-          "mean_encoding_ms": 653.7760422
+          "mean_ms": 655.3966086,
+          "median_ms": 644.460584,
+          "min_ms": 637.448833,
+          "max_ms": 699.251875,
+          "p95_ms": 699.251875,
+          "mean_encoding_ms": 636.0711922
         },
-        "speedup_by_mean": 3.393475628752741,
-        "mean_drop_pct": 70.53168758522818,
-        "p95_drop_pct": 77.24622531508362,
+        "speedup_by_mean": 2.8794807480485334,
+        "mean_drop_pct": 65.27151637746789,
+        "p95_drop_pct": 63.57170390266982,
         "matching_top_k": 15,
         "queries_compared": 15,
         "ordered_top_k_rate": 1.0,
         "mean_overlap_at_k": 1.0,
         "matching_displays": 5,
-        "matching_with_hits": 0,
+        "matching_with_hits": 5,
         "display_rate": 1
       }
     },
@@ -4633,8 +4633,8 @@
         "run_reads 并行读取怎样保证回执顺序？"
       ],
       "warmup_ns": {
-        "baseline": 3231824834,
-        "reporelay": 670926917
+        "baseline": 3167483833,
+        "reporelay": 654172166
       },
       "rounds": [
         {
@@ -4643,9 +4643,9 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 679546541,
-            "encode_ns": 652461126,
-            "encode_calls": 20,
+            "elapsed_ns": 657974250,
+            "encode_ns": 631374835,
+            "encode_calls": 24,
             "top_k": [
               [
                 "memory.constraint",
@@ -4671,16 +4671,16 @@
               [
                 "coding.rollback",
                 "jobs.rollback",
+                "reviewer.rollback",
                 "context.rollback",
-                "materials.constraint",
-                "reviewer.rollback"
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
                 "ranking.tests",
-                "context.constraint",
-                "parallel.local"
+                "parallel.local",
+                "context.constraint"
               ]
             ],
             "display": [
@@ -4759,8 +4759,8 @@
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -4784,8 +4784,8 @@
                     "memory.constraint",
                     "memory.review",
                     "memory.boundary",
-                    "memory.case",
                     "memory.local",
+                    "memory.case",
                     "memory.rule",
                     "memory.symbol",
                     "memory.config",
@@ -4847,16 +4847,16 @@
                     "verification.boundary",
                     "verification.ci",
                     "verification.review",
-                    "verification.config",
                     "verification.tests",
+                    "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
-                    "verification.constraint",
                     "verification.tests",
+                    "verification.constraint",
                     "verification.rollback",
                     "verification.review",
                     "verification.boundary",
@@ -4896,8 +4896,8 @@
                     "retrieval_store.boundary",
                     "retrieval_store.config",
                     "retrieval_store.ci",
-                    "retrieval_store.rule",
                     "retrieval_store.source",
+                    "retrieval_store.rule",
                     "retrieval_store.local",
                     "retrieval_store.case",
                     "retrieval_store.rollback"
@@ -4918,8 +4918,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -4959,8 +4959,8 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
-                    "coding.tests",
                     "coding.ci",
+                    "coding.tests",
                     "coding.case",
                     "coding.source"
                   ],
@@ -4998,8 +4998,8 @@
                     "coding.boundary",
                     "coding.review",
                     "coding.source",
-                    "coding.ci",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -5014,8 +5014,8 @@
                     "coding.constraint",
                     "coding.boundary",
                     "coding.config",
-                    "coding.case",
                     "coding.local",
+                    "coding.case",
                     "coding.symbol",
                     "coding.ci",
                     "coding.source"
@@ -5064,8 +5064,8 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
@@ -5076,8 +5076,8 @@
                     "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -5124,8 +5124,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -5139,8 +5139,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ],
@@ -5153,8 +5153,8 @@
                     "jobs.ci",
                     "jobs.config",
                     "jobs.constraint",
-                    "jobs.tests",
                     "jobs.case",
+                    "jobs.tests",
                     "jobs.rule",
                     "jobs.local"
                   ],
@@ -5166,8 +5166,8 @@
                     "jobs.review",
                     "jobs.boundary",
                     "jobs.case",
-                    "jobs.config",
                     "jobs.local",
+                    "jobs.config",
                     "jobs.symbol",
                     "jobs.ci",
                     "jobs.source"
@@ -5211,8 +5211,8 @@
                     "workspace.config",
                     "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
                     "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
@@ -5228,11 +5228,11 @@
                     "workspace.source",
                     "workspace.symbol",
                     "workspace.ci",
-                    "workspace.rule",
                     "workspace.config",
+                    "workspace.rule",
                     "workspace.local",
-                    "workspace.tests",
-                    "workspace.case"
+                    "workspace.case",
+                    "workspace.tests"
                   ],
                   "4": [
                     "workspace.constraint",
@@ -5243,8 +5243,8 @@
                     "workspace.case",
                     "workspace.local",
                     "workspace.symbol",
-                    "workspace.config",
                     "workspace.rule",
+                    "workspace.config",
                     "workspace.ci",
                     "workspace.source"
                   ]
@@ -5298,16 +5298,16 @@
                   ],
                   "3": [
                     "dispatch.rollback",
-                    "dispatch.constraint",
                     "dispatch.review",
+                    "dispatch.constraint",
                     "dispatch.boundary",
                     "dispatch.source",
                     "dispatch.ci",
                     "dispatch.symbol",
                     "dispatch.config",
                     "dispatch.tests",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rule"
                   ],
                   "4": [
@@ -5321,16 +5321,16 @@
                     "dispatch.boundary",
                     "dispatch.case",
                     "dispatch.config",
-                    "dispatch.ci",
-                    "dispatch.source"
+                    "dispatch.source",
+                    "dispatch.ci"
                   ]
                 }
               }
             ]
           },
           "baseline": {
-            "elapsed_ns": 3205094167,
-            "encode_ns": 3168261802,
+            "elapsed_ns": 3126762500,
+            "encode_ns": 3089952962,
             "encode_calls": 100,
             "top_k": [
               [
@@ -6015,14 +6015,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              3,
-              4
-            ],
+            "different_query_indices": [],
             "matching_sets": 5,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -6031,8 +6028,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 3209739375,
-            "encode_ns": 3171440793,
+            "elapsed_ns": 3162929500,
+            "encode_ns": 3124787539,
             "encode_calls": 100,
             "top_k": [
               [
@@ -6717,9 +6714,9 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 667792875,
-            "encode_ns": 639044751,
-            "encode_calls": 20,
+            "elapsed_ns": 652345417,
+            "encode_ns": 625414332,
+            "encode_calls": 24,
             "top_k": [
               [
                 "memory.constraint",
@@ -6745,16 +6742,16 @@
               [
                 "coding.rollback",
                 "jobs.rollback",
+                "reviewer.rollback",
                 "context.rollback",
-                "materials.constraint",
-                "reviewer.rollback"
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
                 "ranking.tests",
-                "context.constraint",
-                "parallel.local"
+                "parallel.local",
+                "context.constraint"
               ]
             ],
             "display": [
@@ -6833,8 +6830,8 @@
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -6858,8 +6855,8 @@
                     "memory.constraint",
                     "memory.review",
                     "memory.boundary",
-                    "memory.case",
                     "memory.local",
+                    "memory.case",
                     "memory.rule",
                     "memory.symbol",
                     "memory.config",
@@ -6921,16 +6918,16 @@
                     "verification.boundary",
                     "verification.ci",
                     "verification.review",
-                    "verification.config",
                     "verification.tests",
+                    "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
-                    "verification.constraint",
                     "verification.tests",
+                    "verification.constraint",
                     "verification.rollback",
                     "verification.review",
                     "verification.boundary",
@@ -6970,8 +6967,8 @@
                     "retrieval_store.boundary",
                     "retrieval_store.config",
                     "retrieval_store.ci",
-                    "retrieval_store.rule",
                     "retrieval_store.source",
+                    "retrieval_store.rule",
                     "retrieval_store.local",
                     "retrieval_store.case",
                     "retrieval_store.rollback"
@@ -6992,8 +6989,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -7033,8 +7030,8 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
-                    "coding.tests",
                     "coding.ci",
+                    "coding.tests",
                     "coding.case",
                     "coding.source"
                   ],
@@ -7072,8 +7069,8 @@
                     "coding.boundary",
                     "coding.review",
                     "coding.source",
-                    "coding.ci",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -7088,8 +7085,8 @@
                     "coding.constraint",
                     "coding.boundary",
                     "coding.config",
-                    "coding.case",
                     "coding.local",
+                    "coding.case",
                     "coding.symbol",
                     "coding.ci",
                     "coding.source"
@@ -7138,8 +7135,8 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
@@ -7150,8 +7147,8 @@
                     "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -7198,8 +7195,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -7213,8 +7210,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ],
@@ -7227,8 +7224,8 @@
                     "jobs.ci",
                     "jobs.config",
                     "jobs.constraint",
-                    "jobs.tests",
                     "jobs.case",
+                    "jobs.tests",
                     "jobs.rule",
                     "jobs.local"
                   ],
@@ -7240,8 +7237,8 @@
                     "jobs.review",
                     "jobs.boundary",
                     "jobs.case",
-                    "jobs.config",
                     "jobs.local",
+                    "jobs.config",
                     "jobs.symbol",
                     "jobs.ci",
                     "jobs.source"
@@ -7285,8 +7282,8 @@
                     "workspace.config",
                     "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
                     "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
@@ -7302,11 +7299,11 @@
                     "workspace.source",
                     "workspace.symbol",
                     "workspace.ci",
-                    "workspace.rule",
                     "workspace.config",
+                    "workspace.rule",
                     "workspace.local",
-                    "workspace.tests",
-                    "workspace.case"
+                    "workspace.case",
+                    "workspace.tests"
                   ],
                   "4": [
                     "workspace.constraint",
@@ -7317,8 +7314,8 @@
                     "workspace.case",
                     "workspace.local",
                     "workspace.symbol",
-                    "workspace.config",
                     "workspace.rule",
+                    "workspace.config",
                     "workspace.ci",
                     "workspace.source"
                   ]
@@ -7372,16 +7369,16 @@
                   ],
                   "3": [
                     "dispatch.rollback",
-                    "dispatch.constraint",
                     "dispatch.review",
+                    "dispatch.constraint",
                     "dispatch.boundary",
                     "dispatch.source",
                     "dispatch.ci",
                     "dispatch.symbol",
                     "dispatch.config",
                     "dispatch.tests",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rule"
                   ],
                   "4": [
@@ -7395,22 +7392,19 @@
                     "dispatch.boundary",
                     "dispatch.case",
                     "dispatch.config",
-                    "dispatch.ci",
-                    "dispatch.source"
+                    "dispatch.source",
+                    "dispatch.ci"
                   ]
                 }
               }
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              3,
-              4
-            ],
+            "different_query_indices": [],
             "matching_sets": 5,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -7419,9 +7413,9 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 661868084,
-            "encode_ns": 633419709,
-            "encode_calls": 20,
+            "elapsed_ns": 651291083,
+            "encode_ns": 624909084,
+            "encode_calls": 24,
             "top_k": [
               [
                 "memory.constraint",
@@ -7447,16 +7441,16 @@
               [
                 "coding.rollback",
                 "jobs.rollback",
+                "reviewer.rollback",
                 "context.rollback",
-                "materials.constraint",
-                "reviewer.rollback"
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
                 "ranking.tests",
-                "context.constraint",
-                "parallel.local"
+                "parallel.local",
+                "context.constraint"
               ]
             ],
             "display": [
@@ -7535,8 +7529,8 @@
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -7560,8 +7554,8 @@
                     "memory.constraint",
                     "memory.review",
                     "memory.boundary",
-                    "memory.case",
                     "memory.local",
+                    "memory.case",
                     "memory.rule",
                     "memory.symbol",
                     "memory.config",
@@ -7623,16 +7617,16 @@
                     "verification.boundary",
                     "verification.ci",
                     "verification.review",
-                    "verification.config",
                     "verification.tests",
+                    "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
-                    "verification.constraint",
                     "verification.tests",
+                    "verification.constraint",
                     "verification.rollback",
                     "verification.review",
                     "verification.boundary",
@@ -7672,8 +7666,8 @@
                     "retrieval_store.boundary",
                     "retrieval_store.config",
                     "retrieval_store.ci",
-                    "retrieval_store.rule",
                     "retrieval_store.source",
+                    "retrieval_store.rule",
                     "retrieval_store.local",
                     "retrieval_store.case",
                     "retrieval_store.rollback"
@@ -7694,8 +7688,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -7735,8 +7729,8 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
-                    "coding.tests",
                     "coding.ci",
+                    "coding.tests",
                     "coding.case",
                     "coding.source"
                   ],
@@ -7774,8 +7768,8 @@
                     "coding.boundary",
                     "coding.review",
                     "coding.source",
-                    "coding.ci",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -7790,8 +7784,8 @@
                     "coding.constraint",
                     "coding.boundary",
                     "coding.config",
-                    "coding.case",
                     "coding.local",
+                    "coding.case",
                     "coding.symbol",
                     "coding.ci",
                     "coding.source"
@@ -7840,8 +7834,8 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
@@ -7852,8 +7846,8 @@
                     "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -7900,8 +7894,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -7915,8 +7909,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ],
@@ -7929,8 +7923,8 @@
                     "jobs.ci",
                     "jobs.config",
                     "jobs.constraint",
-                    "jobs.tests",
                     "jobs.case",
+                    "jobs.tests",
                     "jobs.rule",
                     "jobs.local"
                   ],
@@ -7942,8 +7936,8 @@
                     "jobs.review",
                     "jobs.boundary",
                     "jobs.case",
-                    "jobs.config",
                     "jobs.local",
+                    "jobs.config",
                     "jobs.symbol",
                     "jobs.ci",
                     "jobs.source"
@@ -7987,8 +7981,8 @@
                     "workspace.config",
                     "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
                     "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
@@ -8004,11 +7998,11 @@
                     "workspace.source",
                     "workspace.symbol",
                     "workspace.ci",
-                    "workspace.rule",
                     "workspace.config",
+                    "workspace.rule",
                     "workspace.local",
-                    "workspace.tests",
-                    "workspace.case"
+                    "workspace.case",
+                    "workspace.tests"
                   ],
                   "4": [
                     "workspace.constraint",
@@ -8019,8 +8013,8 @@
                     "workspace.case",
                     "workspace.local",
                     "workspace.symbol",
-                    "workspace.config",
                     "workspace.rule",
+                    "workspace.config",
                     "workspace.ci",
                     "workspace.source"
                   ]
@@ -8074,16 +8068,16 @@
                   ],
                   "3": [
                     "dispatch.rollback",
-                    "dispatch.constraint",
                     "dispatch.review",
+                    "dispatch.constraint",
                     "dispatch.boundary",
                     "dispatch.source",
                     "dispatch.ci",
                     "dispatch.symbol",
                     "dispatch.config",
                     "dispatch.tests",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rule"
                   ],
                   "4": [
@@ -8097,16 +8091,16 @@
                     "dispatch.boundary",
                     "dispatch.case",
                     "dispatch.config",
-                    "dispatch.ci",
-                    "dispatch.source"
+                    "dispatch.source",
+                    "dispatch.ci"
                   ]
                 }
               }
             ]
           },
           "baseline": {
-            "elapsed_ns": 3255713750,
-            "encode_ns": 3217175996,
+            "elapsed_ns": 3155738917,
+            "encode_ns": 3118739582,
             "encode_calls": 100,
             "top_k": [
               [
@@ -8791,14 +8785,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              3,
-              4
-            ],
+            "different_query_indices": [],
             "matching_sets": 5,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -8807,8 +8798,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 3491453375,
-            "encode_ns": 3442319460,
+            "elapsed_ns": 3139095167,
+            "encode_ns": 3102273044,
             "encode_calls": 100,
             "top_k": [
               [
@@ -9493,9 +9484,9 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 677158834,
-            "encode_ns": 648937087,
-            "encode_calls": 20,
+            "elapsed_ns": 851524542,
+            "encode_ns": 823080246,
+            "encode_calls": 24,
             "top_k": [
               [
                 "memory.constraint",
@@ -9521,16 +9512,16 @@
               [
                 "coding.rollback",
                 "jobs.rollback",
+                "reviewer.rollback",
                 "context.rollback",
-                "materials.constraint",
-                "reviewer.rollback"
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
                 "ranking.tests",
-                "context.constraint",
-                "parallel.local"
+                "parallel.local",
+                "context.constraint"
               ]
             ],
             "display": [
@@ -9609,8 +9600,8 @@
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -9634,8 +9625,8 @@
                     "memory.constraint",
                     "memory.review",
                     "memory.boundary",
-                    "memory.case",
                     "memory.local",
+                    "memory.case",
                     "memory.rule",
                     "memory.symbol",
                     "memory.config",
@@ -9697,16 +9688,16 @@
                     "verification.boundary",
                     "verification.ci",
                     "verification.review",
-                    "verification.config",
                     "verification.tests",
+                    "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
-                    "verification.constraint",
                     "verification.tests",
+                    "verification.constraint",
                     "verification.rollback",
                     "verification.review",
                     "verification.boundary",
@@ -9746,8 +9737,8 @@
                     "retrieval_store.boundary",
                     "retrieval_store.config",
                     "retrieval_store.ci",
-                    "retrieval_store.rule",
                     "retrieval_store.source",
+                    "retrieval_store.rule",
                     "retrieval_store.local",
                     "retrieval_store.case",
                     "retrieval_store.rollback"
@@ -9768,8 +9759,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -9809,8 +9800,8 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
-                    "coding.tests",
                     "coding.ci",
+                    "coding.tests",
                     "coding.case",
                     "coding.source"
                   ],
@@ -9848,8 +9839,8 @@
                     "coding.boundary",
                     "coding.review",
                     "coding.source",
-                    "coding.ci",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -9864,8 +9855,8 @@
                     "coding.constraint",
                     "coding.boundary",
                     "coding.config",
-                    "coding.case",
                     "coding.local",
+                    "coding.case",
                     "coding.symbol",
                     "coding.ci",
                     "coding.source"
@@ -9914,8 +9905,8 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
@@ -9926,8 +9917,8 @@
                     "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -9974,8 +9965,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -9989,8 +9980,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ],
@@ -10003,8 +9994,8 @@
                     "jobs.ci",
                     "jobs.config",
                     "jobs.constraint",
-                    "jobs.tests",
                     "jobs.case",
+                    "jobs.tests",
                     "jobs.rule",
                     "jobs.local"
                   ],
@@ -10016,8 +10007,8 @@
                     "jobs.review",
                     "jobs.boundary",
                     "jobs.case",
-                    "jobs.config",
                     "jobs.local",
+                    "jobs.config",
                     "jobs.symbol",
                     "jobs.ci",
                     "jobs.source"
@@ -10061,8 +10052,8 @@
                     "workspace.config",
                     "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
                     "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
@@ -10078,11 +10069,11 @@
                     "workspace.source",
                     "workspace.symbol",
                     "workspace.ci",
-                    "workspace.rule",
                     "workspace.config",
+                    "workspace.rule",
                     "workspace.local",
-                    "workspace.tests",
-                    "workspace.case"
+                    "workspace.case",
+                    "workspace.tests"
                   ],
                   "4": [
                     "workspace.constraint",
@@ -10093,8 +10084,8 @@
                     "workspace.case",
                     "workspace.local",
                     "workspace.symbol",
-                    "workspace.config",
                     "workspace.rule",
+                    "workspace.config",
                     "workspace.ci",
                     "workspace.source"
                   ]
@@ -10148,16 +10139,16 @@
                   ],
                   "3": [
                     "dispatch.rollback",
-                    "dispatch.constraint",
                     "dispatch.review",
+                    "dispatch.constraint",
                     "dispatch.boundary",
                     "dispatch.source",
                     "dispatch.ci",
                     "dispatch.symbol",
                     "dispatch.config",
                     "dispatch.tests",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rule"
                   ],
                   "4": [
@@ -10171,22 +10162,19 @@
                     "dispatch.boundary",
                     "dispatch.case",
                     "dispatch.config",
-                    "dispatch.ci",
-                    "dispatch.source"
+                    "dispatch.source",
+                    "dispatch.ci"
                   ]
                 }
               }
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              3,
-              4
-            ],
+            "different_query_indices": [],
             "matching_sets": 5,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -10195,9 +10183,9 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 666121875,
-            "encode_ns": 637608415,
-            "encode_calls": 20,
+            "elapsed_ns": 698420417,
+            "encode_ns": 671608166,
+            "encode_calls": 24,
             "top_k": [
               [
                 "memory.constraint",
@@ -10223,16 +10211,16 @@
               [
                 "coding.rollback",
                 "jobs.rollback",
+                "reviewer.rollback",
                 "context.rollback",
-                "materials.constraint",
-                "reviewer.rollback"
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
                 "ranking.tests",
-                "context.constraint",
-                "parallel.local"
+                "parallel.local",
+                "context.constraint"
               ]
             ],
             "display": [
@@ -10311,8 +10299,8 @@
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -10336,8 +10324,8 @@
                     "memory.constraint",
                     "memory.review",
                     "memory.boundary",
-                    "memory.case",
                     "memory.local",
+                    "memory.case",
                     "memory.rule",
                     "memory.symbol",
                     "memory.config",
@@ -10399,16 +10387,16 @@
                     "verification.boundary",
                     "verification.ci",
                     "verification.review",
-                    "verification.config",
                     "verification.tests",
+                    "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
-                    "verification.constraint",
                     "verification.tests",
+                    "verification.constraint",
                     "verification.rollback",
                     "verification.review",
                     "verification.boundary",
@@ -10448,8 +10436,8 @@
                     "retrieval_store.boundary",
                     "retrieval_store.config",
                     "retrieval_store.ci",
-                    "retrieval_store.rule",
                     "retrieval_store.source",
+                    "retrieval_store.rule",
                     "retrieval_store.local",
                     "retrieval_store.case",
                     "retrieval_store.rollback"
@@ -10470,8 +10458,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -10511,8 +10499,8 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
-                    "coding.tests",
                     "coding.ci",
+                    "coding.tests",
                     "coding.case",
                     "coding.source"
                   ],
@@ -10550,8 +10538,8 @@
                     "coding.boundary",
                     "coding.review",
                     "coding.source",
-                    "coding.ci",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -10566,8 +10554,8 @@
                     "coding.constraint",
                     "coding.boundary",
                     "coding.config",
-                    "coding.case",
                     "coding.local",
+                    "coding.case",
                     "coding.symbol",
                     "coding.ci",
                     "coding.source"
@@ -10616,8 +10604,8 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
@@ -10628,8 +10616,8 @@
                     "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -10676,8 +10664,8 @@
                     "jobs.boundary",
                     "jobs.ci",
                     "jobs.source",
-                    "jobs.constraint",
                     "jobs.rule",
+                    "jobs.constraint",
                     "jobs.case",
                     "jobs.local",
                     "jobs.rollback"
@@ -10691,8 +10679,8 @@
                     "jobs.symbol",
                     "jobs.tests",
                     "jobs.source",
-                    "jobs.rule",
                     "jobs.local",
+                    "jobs.rule",
                     "jobs.case",
                     "jobs.rollback"
                   ],
@@ -10705,8 +10693,8 @@
                     "jobs.ci",
                     "jobs.config",
                     "jobs.constraint",
-                    "jobs.tests",
                     "jobs.case",
+                    "jobs.tests",
                     "jobs.rule",
                     "jobs.local"
                   ],
@@ -10718,8 +10706,8 @@
                     "jobs.review",
                     "jobs.boundary",
                     "jobs.case",
-                    "jobs.config",
                     "jobs.local",
+                    "jobs.config",
                     "jobs.symbol",
                     "jobs.ci",
                     "jobs.source"
@@ -10763,8 +10751,8 @@
                     "workspace.config",
                     "workspace.boundary",
                     "workspace.symbol",
-                    "workspace.case",
                     "workspace.rule",
+                    "workspace.case",
                     "workspace.review",
                     "workspace.local",
                     "workspace.rollback",
@@ -10780,11 +10768,11 @@
                     "workspace.source",
                     "workspace.symbol",
                     "workspace.ci",
-                    "workspace.rule",
                     "workspace.config",
+                    "workspace.rule",
                     "workspace.local",
-                    "workspace.tests",
-                    "workspace.case"
+                    "workspace.case",
+                    "workspace.tests"
                   ],
                   "4": [
                     "workspace.constraint",
@@ -10795,8 +10783,8 @@
                     "workspace.case",
                     "workspace.local",
                     "workspace.symbol",
-                    "workspace.config",
                     "workspace.rule",
+                    "workspace.config",
                     "workspace.ci",
                     "workspace.source"
                   ]
@@ -10850,16 +10838,16 @@
                   ],
                   "3": [
                     "dispatch.rollback",
-                    "dispatch.constraint",
                     "dispatch.review",
+                    "dispatch.constraint",
                     "dispatch.boundary",
                     "dispatch.source",
                     "dispatch.ci",
                     "dispatch.symbol",
                     "dispatch.config",
                     "dispatch.tests",
-                    "dispatch.local",
                     "dispatch.case",
+                    "dispatch.local",
                     "dispatch.rule"
                   ],
                   "4": [
@@ -10873,16 +10861,16 @@
                     "dispatch.boundary",
                     "dispatch.case",
                     "dispatch.config",
-                    "dispatch.ci",
-                    "dispatch.source"
+                    "dispatch.source",
+                    "dispatch.ci"
                   ]
                 }
               }
             ]
           },
           "baseline": {
-            "elapsed_ns": 3225307500,
-            "encode_ns": 3187066128,
+            "elapsed_ns": 3167508750,
+            "encode_ns": 3130047373,
             "encode_calls": 100,
             "top_k": [
               [
@@ -11567,43 +11555,40 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              3,
-              4
-            ],
+            "different_query_indices": [],
             "matching_sets": 5,
             "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         }
       ],
       "summary": {
         "baseline": {
-          "mean_ms": 3277.4616334,
-          "median_ms": 3225.3075,
-          "min_ms": 3205.094167,
-          "max_ms": 3491.453375,
-          "p95_ms": 3491.453375,
-          "mean_encoding_ms": 3237.2528358
+          "mean_ms": 3150.4069668,
+          "median_ms": 3155.738917,
+          "min_ms": 3126.7625,
+          "max_ms": 3167.50875,
+          "p95_ms": 3167.50875,
+          "mean_encoding_ms": 3113.1601
         },
         "reporelay": {
-          "mean_ms": 670.4976418,
-          "median_ms": 667.792875,
-          "min_ms": 661.868084,
-          "max_ms": 679.546541,
-          "p95_ms": 679.546541,
-          "mean_encoding_ms": 642.2942176
+          "mean_ms": 702.3111418,
+          "median_ms": 657.97425,
+          "min_ms": 651.291083,
+          "max_ms": 851.524542,
+          "p95_ms": 851.524542,
+          "mean_encoding_ms": 675.2773326
         },
-        "speedup_by_mean": 4.888103147688058,
-        "mean_drop_pct": 79.54216656673923,
-        "p95_drop_pct": 80.53685763453736,
-        "matching_top_k": 15,
+        "speedup_by_mean": 4.485771019844014,
+        "mean_drop_pct": 77.70728832175715,
+        "p95_drop_pct": 73.1169000874899,
+        "matching_top_k": 25,
         "queries_compared": 25,
-        "ordered_top_k_rate": 0.6,
+        "ordered_top_k_rate": 1.0,
         "mean_overlap_at_k": 1.0,
         "matching_displays": 5,
-        "matching_with_hits": 0,
+        "matching_with_hits": 5,
         "display_rate": 1
       }
     },
@@ -11620,8 +11605,8 @@
         "本机 MCP 服务如何限制连接端口和 Host？"
       ],
       "warmup_ns": {
-        "baseline": 5201389709,
-        "reporelay": 690448916
+        "baseline": 5180516417,
+        "reporelay": 684569292
       },
       "rounds": [
         {
@@ -11630,8 +11615,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 5274218334,
-            "encode_ns": 5216012717,
+            "elapsed_ns": 5068991708,
+            "encode_ns": 5010107712,
             "encode_calls": 160,
             "top_k": [
               [
@@ -12673,14 +12658,14 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 698327291,
-            "encode_ns": 657553545,
-            "encode_calls": 20,
+            "elapsed_ns": 683883792,
+            "encode_ns": 643686587,
+            "encode_calls": 27,
             "top_k": [
               [
                 "memory.constraint",
-                "mcp_io.constraint",
                 "jobs.constraint",
+                "mcp_io.constraint",
                 "coding.constraint",
                 "retrieval_store.constraint"
               ],
@@ -12693,24 +12678,24 @@
               ],
               [
                 "retrieval_store.config",
-                "retrieval_store.tests",
-                "retrieval_store.constraint",
                 "retrieval_store.ci",
-                "retrieval_store.review"
+                "retrieval_store.tests",
+                "retrieval_store.review",
+                "retrieval_store.constraint"
               ],
               [
                 "coding.rollback",
                 "jobs.rollback",
-                "context.rollback",
                 "reviewer.rollback",
-                "materials.rollback"
+                "context.rollback",
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
-                "parallel.local",
                 "ranking.tests",
-                "workspace.constraint"
+                "parallel.local",
+                "context.constraint"
               ],
               [
                 "limits.constraint",
@@ -12724,7 +12709,7 @@
                 "console.review",
                 "streaming.review",
                 "memory.boundary",
-                "resources.boundary"
+                "jobs.review"
               ],
               [
                 "mcp_http.constraint",
@@ -12803,15 +12788,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -12838,8 +12823,8 @@
                     "memory.local",
                     "memory.case",
                     "memory.rule",
-                    "memory.config",
                     "memory.symbol",
+                    "memory.config",
                     "memory.ci",
                     "memory.source"
                   ],
@@ -12852,29 +12837,29 @@
                     "memory.ci",
                     "memory.symbol",
                     "memory.boundary",
-                    "memory.tests",
-                    "memory.source",
                     "memory.case",
-                    "memory.rule"
+                    "memory.tests",
+                    "memory.rule",
+                    "memory.source"
                   ],
                   "6": [
                     "memory.boundary",
-                    "memory.rule",
                     "memory.review",
+                    "memory.rule",
                     "memory.symbol",
                     "memory.constraint",
                     "memory.local",
                     "memory.ci",
-                    "memory.tests",
                     "memory.config",
+                    "memory.tests",
                     "memory.source",
                     "memory.rollback",
                     "memory.case"
                   ],
                   "7": [
+                    "memory.local",
                     "memory.ci",
                     "memory.source",
-                    "memory.local",
                     "memory.review",
                     "memory.constraint",
                     "memory.rule",
@@ -12899,9 +12884,9 @@
                     "verification.boundary",
                     "verification.constraint",
                     "verification.config",
-                    "verification.tests",
                     "verification.ci",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -12935,16 +12920,16 @@
                   ],
                   "3": [
                     "verification.rollback",
-                    "verification.source",
                     "verification.constraint",
-                    "verification.ci",
+                    "verification.source",
                     "verification.boundary",
+                    "verification.ci",
                     "verification.review",
                     "verification.tests",
                     "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
@@ -12965,15 +12950,15 @@
                     "verification.rule",
                     "verification.local",
                     "verification.config",
-                    "verification.review",
                     "verification.rollback",
+                    "verification.review",
                     "verification.symbol",
                     "verification.constraint",
                     "verification.boundary",
                     "verification.ci",
                     "verification.tests",
-                    "verification.source",
-                    "verification.case"
+                    "verification.case",
+                    "verification.source"
                   ],
                   "6": [
                     "verification.review",
@@ -12982,12 +12967,12 @@
                     "verification.local",
                     "verification.symbol",
                     "verification.source",
+                    "verification.rule",
                     "verification.config",
                     "verification.ci",
-                    "verification.rule",
                     "verification.rollback",
-                    "verification.tests",
-                    "verification.case"
+                    "verification.case",
+                    "verification.tests"
                   ],
                   "7": [
                     "verification.ci",
@@ -13000,8 +12985,8 @@
                     "verification.symbol",
                     "verification.tests",
                     "verification.config",
-                    "verification.case",
-                    "verification.constraint"
+                    "verification.constraint",
+                    "verification.case"
                   ]
                 }
               },
@@ -13039,10 +13024,10 @@
                   ],
                   "2": [
                     "retrieval_store.config",
-                    "retrieval_store.tests",
-                    "retrieval_store.constraint",
                     "retrieval_store.ci",
+                    "retrieval_store.tests",
                     "retrieval_store.review",
+                    "retrieval_store.constraint",
                     "retrieval_store.source",
                     "retrieval_store.rule",
                     "retrieval_store.boundary",
@@ -13053,8 +13038,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -13072,25 +13057,25 @@
                     "retrieval_store.rollback",
                     "retrieval_store.review",
                     "retrieval_store.config",
-                    "retrieval_store.local",
                     "retrieval_store.boundary",
+                    "retrieval_store.local",
                     "retrieval_store.case",
-                    "retrieval_store.symbol",
                     "retrieval_store.ci",
+                    "retrieval_store.symbol",
                     "retrieval_store.source"
                   ],
                   "5": [
                     "retrieval_store.constraint",
-                    "retrieval_store.local",
                     "retrieval_store.rollback",
+                    "retrieval_store.local",
                     "retrieval_store.config",
                     "retrieval_store.review",
                     "retrieval_store.ci",
                     "retrieval_store.symbol",
                     "retrieval_store.rule",
                     "retrieval_store.tests",
-                    "retrieval_store.source",
                     "retrieval_store.case",
+                    "retrieval_store.source",
                     "retrieval_store.boundary"
                   ],
                   "6": [
@@ -13104,19 +13089,19 @@
                     "retrieval_store.source",
                     "retrieval_store.ci",
                     "retrieval_store.rollback",
-                    "retrieval_store.tests",
-                    "retrieval_store.case"
+                    "retrieval_store.case",
+                    "retrieval_store.tests"
                   ],
                   "7": [
                     "retrieval_store.ci",
-                    "retrieval_store.constraint",
                     "retrieval_store.source",
-                    "retrieval_store.local",
+                    "retrieval_store.constraint",
                     "retrieval_store.review",
+                    "retrieval_store.local",
                     "retrieval_store.rollback",
                     "retrieval_store.tests",
-                    "retrieval_store.case",
                     "retrieval_store.symbol",
+                    "retrieval_store.case",
                     "retrieval_store.rule",
                     "retrieval_store.config",
                     "retrieval_store.boundary"
@@ -13136,9 +13121,9 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
+                    "coding.ci",
                     "coding.tests",
                     "coding.case",
-                    "coding.ci",
                     "coding.source"
                   ],
                   "1": [
@@ -13172,11 +13157,11 @@
                   "3": [
                     "coding.rollback",
                     "coding.constraint",
-                    "coding.review",
                     "coding.boundary",
-                    "coding.ci",
+                    "coding.review",
                     "coding.source",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -13188,9 +13173,9 @@
                     "coding.rule",
                     "coding.rollback",
                     "coding.review",
-                    "coding.config",
                     "coding.constraint",
                     "coding.boundary",
+                    "coding.config",
                     "coding.local",
                     "coding.case",
                     "coding.symbol",
@@ -13202,9 +13187,9 @@
                     "coding.config",
                     "coding.rollback",
                     "coding.review",
+                    "coding.constraint",
                     "coding.symbol",
                     "coding.ci",
-                    "coding.constraint",
                     "coding.boundary",
                     "coding.tests",
                     "coding.case",
@@ -13227,15 +13212,15 @@
                   ],
                   "7": [
                     "coding.ci",
-                    "coding.review",
                     "coding.source",
+                    "coding.review",
                     "coding.local",
-                    "coding.tests",
                     "coding.config",
+                    "coding.tests",
                     "coding.rule",
                     "coding.symbol",
-                    "coding.case",
                     "coding.constraint",
+                    "coding.case",
                     "coding.rollback",
                     "coding.boundary"
                   ]
@@ -13252,8 +13237,8 @@
                     "parallel.boundary",
                     "parallel.constraint",
                     "parallel.config",
-                    "parallel.tests",
                     "parallel.symbol",
+                    "parallel.tests",
                     "parallel.ci",
                     "parallel.case",
                     "parallel.rule",
@@ -13283,20 +13268,20 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
                     "parallel.rollback",
                     "parallel.review",
                     "parallel.boundary",
-                    "parallel.ci",
                     "parallel.symbol",
+                    "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -13319,8 +13304,8 @@
                     "parallel.rule",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.symbol",
                     "parallel.config",
+                    "parallel.symbol",
                     "parallel.review",
                     "parallel.boundary",
                     "parallel.constraint",
@@ -13337,10 +13322,10 @@
                     "parallel.source",
                     "parallel.config",
                     "parallel.ci",
-                    "parallel.tests",
                     "parallel.rollback",
                     "parallel.constraint",
                     "parallel.case",
+                    "parallel.tests",
                     "parallel.rule"
                   ],
                   "7": [
@@ -13351,10 +13336,10 @@
                     "parallel.constraint",
                     "parallel.tests",
                     "parallel.symbol",
-                    "parallel.rollback",
-                    "parallel.case",
                     "parallel.config",
+                    "parallel.rollback",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.boundary"
                   ]
                 }
@@ -13370,8 +13355,8 @@
                     "limits.boundary",
                     "limits.constraint",
                     "limits.config",
-                    "limits.tests",
                     "limits.symbol",
+                    "limits.tests",
                     "limits.ci",
                     "limits.rule",
                     "limits.case",
@@ -13388,14 +13373,14 @@
                     "limits.local",
                     "limits.case",
                     "limits.rule",
-                    "limits.constraint",
-                    "limits.rollback"
+                    "limits.rollback",
+                    "limits.constraint"
                   ],
                   "2": [
                     "limits.config",
                     "limits.boundary",
-                    "limits.symbol",
                     "limits.constraint",
+                    "limits.symbol",
                     "limits.review",
                     "limits.ci",
                     "limits.local",
@@ -13413,8 +13398,8 @@
                     "limits.symbol",
                     "limits.ci",
                     "limits.config",
-                    "limits.constraint",
                     "limits.tests",
+                    "limits.constraint",
                     "limits.local",
                     "limits.case",
                     "limits.rule"
@@ -13463,8 +13448,8 @@
                   ],
                   "7": [
                     "limits.ci",
-                    "limits.source",
                     "limits.local",
+                    "limits.source",
                     "limits.review",
                     "limits.rule",
                     "limits.tests",
@@ -13472,8 +13457,8 @@
                     "limits.constraint",
                     "limits.rollback",
                     "limits.boundary",
-                    "limits.case",
-                    "limits.config"
+                    "limits.config",
+                    "limits.case"
                   ]
                 }
               },
@@ -13500,9 +13485,9 @@
                     "streaming.review",
                     "streaming.symbol",
                     "streaming.boundary",
-                    "streaming.constraint",
                     "streaming.ci",
                     "streaming.config",
+                    "streaming.constraint",
                     "streaming.rule",
                     "streaming.source",
                     "streaming.local",
@@ -13510,8 +13495,8 @@
                     "streaming.rollback"
                   ],
                   "2": [
-                    "streaming.config",
                     "streaming.boundary",
+                    "streaming.config",
                     "streaming.symbol",
                     "streaming.constraint",
                     "streaming.review",
@@ -13526,8 +13511,8 @@
                   "3": [
                     "streaming.rollback",
                     "streaming.boundary",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.symbol",
                     "streaming.ci",
@@ -13544,20 +13529,20 @@
                     "streaming.review",
                     "streaming.constraint",
                     "streaming.boundary",
-                    "streaming.local",
                     "streaming.case",
+                    "streaming.local",
                     "streaming.symbol",
                     "streaming.config",
                     "streaming.ci",
                     "streaming.source"
                   ],
                   "5": [
-                    "streaming.ci",
                     "streaming.rule",
+                    "streaming.ci",
                     "streaming.constraint",
                     "streaming.tests",
-                    "streaming.source",
                     "streaming.config",
+                    "streaming.source",
                     "streaming.review",
                     "streaming.local",
                     "streaming.rollback",
@@ -13571,9 +13556,9 @@
                     "streaming.boundary",
                     "streaming.symbol",
                     "streaming.local",
-                    "streaming.tests",
                     "streaming.config",
                     "streaming.source",
+                    "streaming.tests",
                     "streaming.ci",
                     "streaming.rollback",
                     "streaming.rule",
@@ -13582,8 +13567,8 @@
                   "7": [
                     "streaming.ci",
                     "streaming.local",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.rollback",
                     "streaming.case",
@@ -13607,8 +13592,8 @@
                     "mcp_http.constraint",
                     "mcp_http.config",
                     "mcp_http.symbol",
-                    "mcp_http.tests",
                     "mcp_http.ci",
+                    "mcp_http.tests",
                     "mcp_http.case",
                     "mcp_http.rule",
                     "mcp_http.source"
@@ -13686,8 +13671,8 @@
                   "6": [
                     "mcp_http.boundary",
                     "mcp_http.review",
-                    "mcp_http.symbol",
                     "mcp_http.local",
+                    "mcp_http.symbol",
                     "mcp_http.constraint",
                     "mcp_http.source",
                     "mcp_http.config",
@@ -13716,17 +13701,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              0,
-              2,
-              3,
-              4,
-              6
-            ],
-            "matching_sets": 5,
-            "mean_overlap_at_k": 0.925,
+            "different_query_indices": [],
+            "matching_sets": 8,
+            "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -13735,14 +13714,14 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 686215750,
-            "encode_ns": 645908042,
-            "encode_calls": 20,
+            "elapsed_ns": 730541917,
+            "encode_ns": 689700083,
+            "encode_calls": 27,
             "top_k": [
               [
                 "memory.constraint",
-                "mcp_io.constraint",
                 "jobs.constraint",
+                "mcp_io.constraint",
                 "coding.constraint",
                 "retrieval_store.constraint"
               ],
@@ -13755,24 +13734,24 @@
               ],
               [
                 "retrieval_store.config",
-                "retrieval_store.tests",
-                "retrieval_store.constraint",
                 "retrieval_store.ci",
-                "retrieval_store.review"
+                "retrieval_store.tests",
+                "retrieval_store.review",
+                "retrieval_store.constraint"
               ],
               [
                 "coding.rollback",
                 "jobs.rollback",
-                "context.rollback",
                 "reviewer.rollback",
-                "materials.rollback"
+                "context.rollback",
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
-                "parallel.local",
                 "ranking.tests",
-                "workspace.constraint"
+                "parallel.local",
+                "context.constraint"
               ],
               [
                 "limits.constraint",
@@ -13786,7 +13765,7 @@
                 "console.review",
                 "streaming.review",
                 "memory.boundary",
-                "resources.boundary"
+                "jobs.review"
               ],
               [
                 "mcp_http.constraint",
@@ -13865,15 +13844,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -13900,8 +13879,8 @@
                     "memory.local",
                     "memory.case",
                     "memory.rule",
-                    "memory.config",
                     "memory.symbol",
+                    "memory.config",
                     "memory.ci",
                     "memory.source"
                   ],
@@ -13914,29 +13893,29 @@
                     "memory.ci",
                     "memory.symbol",
                     "memory.boundary",
-                    "memory.tests",
-                    "memory.source",
                     "memory.case",
-                    "memory.rule"
+                    "memory.tests",
+                    "memory.rule",
+                    "memory.source"
                   ],
                   "6": [
                     "memory.boundary",
-                    "memory.rule",
                     "memory.review",
+                    "memory.rule",
                     "memory.symbol",
                     "memory.constraint",
                     "memory.local",
                     "memory.ci",
-                    "memory.tests",
                     "memory.config",
+                    "memory.tests",
                     "memory.source",
                     "memory.rollback",
                     "memory.case"
                   ],
                   "7": [
+                    "memory.local",
                     "memory.ci",
                     "memory.source",
-                    "memory.local",
                     "memory.review",
                     "memory.constraint",
                     "memory.rule",
@@ -13961,9 +13940,9 @@
                     "verification.boundary",
                     "verification.constraint",
                     "verification.config",
-                    "verification.tests",
                     "verification.ci",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -13997,16 +13976,16 @@
                   ],
                   "3": [
                     "verification.rollback",
-                    "verification.source",
                     "verification.constraint",
-                    "verification.ci",
+                    "verification.source",
                     "verification.boundary",
+                    "verification.ci",
                     "verification.review",
                     "verification.tests",
                     "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
@@ -14027,15 +14006,15 @@
                     "verification.rule",
                     "verification.local",
                     "verification.config",
-                    "verification.review",
                     "verification.rollback",
+                    "verification.review",
                     "verification.symbol",
                     "verification.constraint",
                     "verification.boundary",
                     "verification.ci",
                     "verification.tests",
-                    "verification.source",
-                    "verification.case"
+                    "verification.case",
+                    "verification.source"
                   ],
                   "6": [
                     "verification.review",
@@ -14044,12 +14023,12 @@
                     "verification.local",
                     "verification.symbol",
                     "verification.source",
+                    "verification.rule",
                     "verification.config",
                     "verification.ci",
-                    "verification.rule",
                     "verification.rollback",
-                    "verification.tests",
-                    "verification.case"
+                    "verification.case",
+                    "verification.tests"
                   ],
                   "7": [
                     "verification.ci",
@@ -14062,8 +14041,8 @@
                     "verification.symbol",
                     "verification.tests",
                     "verification.config",
-                    "verification.case",
-                    "verification.constraint"
+                    "verification.constraint",
+                    "verification.case"
                   ]
                 }
               },
@@ -14101,10 +14080,10 @@
                   ],
                   "2": [
                     "retrieval_store.config",
-                    "retrieval_store.tests",
-                    "retrieval_store.constraint",
                     "retrieval_store.ci",
+                    "retrieval_store.tests",
                     "retrieval_store.review",
+                    "retrieval_store.constraint",
                     "retrieval_store.source",
                     "retrieval_store.rule",
                     "retrieval_store.boundary",
@@ -14115,8 +14094,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -14134,25 +14113,25 @@
                     "retrieval_store.rollback",
                     "retrieval_store.review",
                     "retrieval_store.config",
-                    "retrieval_store.local",
                     "retrieval_store.boundary",
+                    "retrieval_store.local",
                     "retrieval_store.case",
-                    "retrieval_store.symbol",
                     "retrieval_store.ci",
+                    "retrieval_store.symbol",
                     "retrieval_store.source"
                   ],
                   "5": [
                     "retrieval_store.constraint",
-                    "retrieval_store.local",
                     "retrieval_store.rollback",
+                    "retrieval_store.local",
                     "retrieval_store.config",
                     "retrieval_store.review",
                     "retrieval_store.ci",
                     "retrieval_store.symbol",
                     "retrieval_store.rule",
                     "retrieval_store.tests",
-                    "retrieval_store.source",
                     "retrieval_store.case",
+                    "retrieval_store.source",
                     "retrieval_store.boundary"
                   ],
                   "6": [
@@ -14166,19 +14145,19 @@
                     "retrieval_store.source",
                     "retrieval_store.ci",
                     "retrieval_store.rollback",
-                    "retrieval_store.tests",
-                    "retrieval_store.case"
+                    "retrieval_store.case",
+                    "retrieval_store.tests"
                   ],
                   "7": [
                     "retrieval_store.ci",
-                    "retrieval_store.constraint",
                     "retrieval_store.source",
-                    "retrieval_store.local",
+                    "retrieval_store.constraint",
                     "retrieval_store.review",
+                    "retrieval_store.local",
                     "retrieval_store.rollback",
                     "retrieval_store.tests",
-                    "retrieval_store.case",
                     "retrieval_store.symbol",
+                    "retrieval_store.case",
                     "retrieval_store.rule",
                     "retrieval_store.config",
                     "retrieval_store.boundary"
@@ -14198,9 +14177,9 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
+                    "coding.ci",
                     "coding.tests",
                     "coding.case",
-                    "coding.ci",
                     "coding.source"
                   ],
                   "1": [
@@ -14234,11 +14213,11 @@
                   "3": [
                     "coding.rollback",
                     "coding.constraint",
-                    "coding.review",
                     "coding.boundary",
-                    "coding.ci",
+                    "coding.review",
                     "coding.source",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -14250,9 +14229,9 @@
                     "coding.rule",
                     "coding.rollback",
                     "coding.review",
-                    "coding.config",
                     "coding.constraint",
                     "coding.boundary",
+                    "coding.config",
                     "coding.local",
                     "coding.case",
                     "coding.symbol",
@@ -14264,9 +14243,9 @@
                     "coding.config",
                     "coding.rollback",
                     "coding.review",
+                    "coding.constraint",
                     "coding.symbol",
                     "coding.ci",
-                    "coding.constraint",
                     "coding.boundary",
                     "coding.tests",
                     "coding.case",
@@ -14289,15 +14268,15 @@
                   ],
                   "7": [
                     "coding.ci",
-                    "coding.review",
                     "coding.source",
+                    "coding.review",
                     "coding.local",
-                    "coding.tests",
                     "coding.config",
+                    "coding.tests",
                     "coding.rule",
                     "coding.symbol",
-                    "coding.case",
                     "coding.constraint",
+                    "coding.case",
                     "coding.rollback",
                     "coding.boundary"
                   ]
@@ -14314,8 +14293,8 @@
                     "parallel.boundary",
                     "parallel.constraint",
                     "parallel.config",
-                    "parallel.tests",
                     "parallel.symbol",
+                    "parallel.tests",
                     "parallel.ci",
                     "parallel.case",
                     "parallel.rule",
@@ -14345,20 +14324,20 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
                     "parallel.rollback",
                     "parallel.review",
                     "parallel.boundary",
-                    "parallel.ci",
                     "parallel.symbol",
+                    "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -14381,8 +14360,8 @@
                     "parallel.rule",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.symbol",
                     "parallel.config",
+                    "parallel.symbol",
                     "parallel.review",
                     "parallel.boundary",
                     "parallel.constraint",
@@ -14399,10 +14378,10 @@
                     "parallel.source",
                     "parallel.config",
                     "parallel.ci",
-                    "parallel.tests",
                     "parallel.rollback",
                     "parallel.constraint",
                     "parallel.case",
+                    "parallel.tests",
                     "parallel.rule"
                   ],
                   "7": [
@@ -14413,10 +14392,10 @@
                     "parallel.constraint",
                     "parallel.tests",
                     "parallel.symbol",
-                    "parallel.rollback",
-                    "parallel.case",
                     "parallel.config",
+                    "parallel.rollback",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.boundary"
                   ]
                 }
@@ -14432,8 +14411,8 @@
                     "limits.boundary",
                     "limits.constraint",
                     "limits.config",
-                    "limits.tests",
                     "limits.symbol",
+                    "limits.tests",
                     "limits.ci",
                     "limits.rule",
                     "limits.case",
@@ -14450,14 +14429,14 @@
                     "limits.local",
                     "limits.case",
                     "limits.rule",
-                    "limits.constraint",
-                    "limits.rollback"
+                    "limits.rollback",
+                    "limits.constraint"
                   ],
                   "2": [
                     "limits.config",
                     "limits.boundary",
-                    "limits.symbol",
                     "limits.constraint",
+                    "limits.symbol",
                     "limits.review",
                     "limits.ci",
                     "limits.local",
@@ -14475,8 +14454,8 @@
                     "limits.symbol",
                     "limits.ci",
                     "limits.config",
-                    "limits.constraint",
                     "limits.tests",
+                    "limits.constraint",
                     "limits.local",
                     "limits.case",
                     "limits.rule"
@@ -14525,8 +14504,8 @@
                   ],
                   "7": [
                     "limits.ci",
-                    "limits.source",
                     "limits.local",
+                    "limits.source",
                     "limits.review",
                     "limits.rule",
                     "limits.tests",
@@ -14534,8 +14513,8 @@
                     "limits.constraint",
                     "limits.rollback",
                     "limits.boundary",
-                    "limits.case",
-                    "limits.config"
+                    "limits.config",
+                    "limits.case"
                   ]
                 }
               },
@@ -14562,9 +14541,9 @@
                     "streaming.review",
                     "streaming.symbol",
                     "streaming.boundary",
-                    "streaming.constraint",
                     "streaming.ci",
                     "streaming.config",
+                    "streaming.constraint",
                     "streaming.rule",
                     "streaming.source",
                     "streaming.local",
@@ -14572,8 +14551,8 @@
                     "streaming.rollback"
                   ],
                   "2": [
-                    "streaming.config",
                     "streaming.boundary",
+                    "streaming.config",
                     "streaming.symbol",
                     "streaming.constraint",
                     "streaming.review",
@@ -14588,8 +14567,8 @@
                   "3": [
                     "streaming.rollback",
                     "streaming.boundary",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.symbol",
                     "streaming.ci",
@@ -14606,20 +14585,20 @@
                     "streaming.review",
                     "streaming.constraint",
                     "streaming.boundary",
-                    "streaming.local",
                     "streaming.case",
+                    "streaming.local",
                     "streaming.symbol",
                     "streaming.config",
                     "streaming.ci",
                     "streaming.source"
                   ],
                   "5": [
-                    "streaming.ci",
                     "streaming.rule",
+                    "streaming.ci",
                     "streaming.constraint",
                     "streaming.tests",
-                    "streaming.source",
                     "streaming.config",
+                    "streaming.source",
                     "streaming.review",
                     "streaming.local",
                     "streaming.rollback",
@@ -14633,9 +14612,9 @@
                     "streaming.boundary",
                     "streaming.symbol",
                     "streaming.local",
-                    "streaming.tests",
                     "streaming.config",
                     "streaming.source",
+                    "streaming.tests",
                     "streaming.ci",
                     "streaming.rollback",
                     "streaming.rule",
@@ -14644,8 +14623,8 @@
                   "7": [
                     "streaming.ci",
                     "streaming.local",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.rollback",
                     "streaming.case",
@@ -14669,8 +14648,8 @@
                     "mcp_http.constraint",
                     "mcp_http.config",
                     "mcp_http.symbol",
-                    "mcp_http.tests",
                     "mcp_http.ci",
+                    "mcp_http.tests",
                     "mcp_http.case",
                     "mcp_http.rule",
                     "mcp_http.source"
@@ -14748,8 +14727,8 @@
                   "6": [
                     "mcp_http.boundary",
                     "mcp_http.review",
-                    "mcp_http.symbol",
                     "mcp_http.local",
+                    "mcp_http.symbol",
                     "mcp_http.constraint",
                     "mcp_http.source",
                     "mcp_http.config",
@@ -14778,8 +14757,8 @@
             ]
           },
           "baseline": {
-            "elapsed_ns": 5346167166,
-            "encode_ns": 5284341000,
+            "elapsed_ns": 5107542833,
+            "encode_ns": 5049450707,
             "encode_calls": 160,
             "top_k": [
               [
@@ -15821,17 +15800,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              0,
-              2,
-              3,
-              4,
-              6
-            ],
-            "matching_sets": 5,
-            "mean_overlap_at_k": 0.925,
+            "different_query_indices": [],
+            "matching_sets": 8,
+            "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -15840,8 +15813,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 5238967750,
-            "encode_ns": 5176125293,
+            "elapsed_ns": 5120115417,
+            "encode_ns": 5051217492,
             "encode_calls": 160,
             "top_k": [
               [
@@ -16883,14 +16856,14 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 716651041,
-            "encode_ns": 658793958,
-            "encode_calls": 20,
+            "elapsed_ns": 673036917,
+            "encode_ns": 633631082,
+            "encode_calls": 27,
             "top_k": [
               [
                 "memory.constraint",
-                "mcp_io.constraint",
                 "jobs.constraint",
+                "mcp_io.constraint",
                 "coding.constraint",
                 "retrieval_store.constraint"
               ],
@@ -16903,24 +16876,24 @@
               ],
               [
                 "retrieval_store.config",
-                "retrieval_store.tests",
-                "retrieval_store.constraint",
                 "retrieval_store.ci",
-                "retrieval_store.review"
+                "retrieval_store.tests",
+                "retrieval_store.review",
+                "retrieval_store.constraint"
               ],
               [
                 "coding.rollback",
                 "jobs.rollback",
-                "context.rollback",
                 "reviewer.rollback",
-                "materials.rollback"
+                "context.rollback",
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
-                "parallel.local",
                 "ranking.tests",
-                "workspace.constraint"
+                "parallel.local",
+                "context.constraint"
               ],
               [
                 "limits.constraint",
@@ -16934,7 +16907,7 @@
                 "console.review",
                 "streaming.review",
                 "memory.boundary",
-                "resources.boundary"
+                "jobs.review"
               ],
               [
                 "mcp_http.constraint",
@@ -17013,15 +16986,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -17048,8 +17021,8 @@
                     "memory.local",
                     "memory.case",
                     "memory.rule",
-                    "memory.config",
                     "memory.symbol",
+                    "memory.config",
                     "memory.ci",
                     "memory.source"
                   ],
@@ -17062,29 +17035,29 @@
                     "memory.ci",
                     "memory.symbol",
                     "memory.boundary",
-                    "memory.tests",
-                    "memory.source",
                     "memory.case",
-                    "memory.rule"
+                    "memory.tests",
+                    "memory.rule",
+                    "memory.source"
                   ],
                   "6": [
                     "memory.boundary",
-                    "memory.rule",
                     "memory.review",
+                    "memory.rule",
                     "memory.symbol",
                     "memory.constraint",
                     "memory.local",
                     "memory.ci",
-                    "memory.tests",
                     "memory.config",
+                    "memory.tests",
                     "memory.source",
                     "memory.rollback",
                     "memory.case"
                   ],
                   "7": [
+                    "memory.local",
                     "memory.ci",
                     "memory.source",
-                    "memory.local",
                     "memory.review",
                     "memory.constraint",
                     "memory.rule",
@@ -17109,9 +17082,9 @@
                     "verification.boundary",
                     "verification.constraint",
                     "verification.config",
-                    "verification.tests",
                     "verification.ci",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -17145,16 +17118,16 @@
                   ],
                   "3": [
                     "verification.rollback",
-                    "verification.source",
                     "verification.constraint",
-                    "verification.ci",
+                    "verification.source",
                     "verification.boundary",
+                    "verification.ci",
                     "verification.review",
                     "verification.tests",
                     "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
@@ -17175,15 +17148,15 @@
                     "verification.rule",
                     "verification.local",
                     "verification.config",
-                    "verification.review",
                     "verification.rollback",
+                    "verification.review",
                     "verification.symbol",
                     "verification.constraint",
                     "verification.boundary",
                     "verification.ci",
                     "verification.tests",
-                    "verification.source",
-                    "verification.case"
+                    "verification.case",
+                    "verification.source"
                   ],
                   "6": [
                     "verification.review",
@@ -17192,12 +17165,12 @@
                     "verification.local",
                     "verification.symbol",
                     "verification.source",
+                    "verification.rule",
                     "verification.config",
                     "verification.ci",
-                    "verification.rule",
                     "verification.rollback",
-                    "verification.tests",
-                    "verification.case"
+                    "verification.case",
+                    "verification.tests"
                   ],
                   "7": [
                     "verification.ci",
@@ -17210,8 +17183,8 @@
                     "verification.symbol",
                     "verification.tests",
                     "verification.config",
-                    "verification.case",
-                    "verification.constraint"
+                    "verification.constraint",
+                    "verification.case"
                   ]
                 }
               },
@@ -17249,10 +17222,10 @@
                   ],
                   "2": [
                     "retrieval_store.config",
-                    "retrieval_store.tests",
-                    "retrieval_store.constraint",
                     "retrieval_store.ci",
+                    "retrieval_store.tests",
                     "retrieval_store.review",
+                    "retrieval_store.constraint",
                     "retrieval_store.source",
                     "retrieval_store.rule",
                     "retrieval_store.boundary",
@@ -17263,8 +17236,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -17282,25 +17255,25 @@
                     "retrieval_store.rollback",
                     "retrieval_store.review",
                     "retrieval_store.config",
-                    "retrieval_store.local",
                     "retrieval_store.boundary",
+                    "retrieval_store.local",
                     "retrieval_store.case",
-                    "retrieval_store.symbol",
                     "retrieval_store.ci",
+                    "retrieval_store.symbol",
                     "retrieval_store.source"
                   ],
                   "5": [
                     "retrieval_store.constraint",
-                    "retrieval_store.local",
                     "retrieval_store.rollback",
+                    "retrieval_store.local",
                     "retrieval_store.config",
                     "retrieval_store.review",
                     "retrieval_store.ci",
                     "retrieval_store.symbol",
                     "retrieval_store.rule",
                     "retrieval_store.tests",
-                    "retrieval_store.source",
                     "retrieval_store.case",
+                    "retrieval_store.source",
                     "retrieval_store.boundary"
                   ],
                   "6": [
@@ -17314,19 +17287,19 @@
                     "retrieval_store.source",
                     "retrieval_store.ci",
                     "retrieval_store.rollback",
-                    "retrieval_store.tests",
-                    "retrieval_store.case"
+                    "retrieval_store.case",
+                    "retrieval_store.tests"
                   ],
                   "7": [
                     "retrieval_store.ci",
-                    "retrieval_store.constraint",
                     "retrieval_store.source",
-                    "retrieval_store.local",
+                    "retrieval_store.constraint",
                     "retrieval_store.review",
+                    "retrieval_store.local",
                     "retrieval_store.rollback",
                     "retrieval_store.tests",
-                    "retrieval_store.case",
                     "retrieval_store.symbol",
+                    "retrieval_store.case",
                     "retrieval_store.rule",
                     "retrieval_store.config",
                     "retrieval_store.boundary"
@@ -17346,9 +17319,9 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
+                    "coding.ci",
                     "coding.tests",
                     "coding.case",
-                    "coding.ci",
                     "coding.source"
                   ],
                   "1": [
@@ -17382,11 +17355,11 @@
                   "3": [
                     "coding.rollback",
                     "coding.constraint",
-                    "coding.review",
                     "coding.boundary",
-                    "coding.ci",
+                    "coding.review",
                     "coding.source",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -17398,9 +17371,9 @@
                     "coding.rule",
                     "coding.rollback",
                     "coding.review",
-                    "coding.config",
                     "coding.constraint",
                     "coding.boundary",
+                    "coding.config",
                     "coding.local",
                     "coding.case",
                     "coding.symbol",
@@ -17412,9 +17385,9 @@
                     "coding.config",
                     "coding.rollback",
                     "coding.review",
+                    "coding.constraint",
                     "coding.symbol",
                     "coding.ci",
-                    "coding.constraint",
                     "coding.boundary",
                     "coding.tests",
                     "coding.case",
@@ -17437,15 +17410,15 @@
                   ],
                   "7": [
                     "coding.ci",
-                    "coding.review",
                     "coding.source",
+                    "coding.review",
                     "coding.local",
-                    "coding.tests",
                     "coding.config",
+                    "coding.tests",
                     "coding.rule",
                     "coding.symbol",
-                    "coding.case",
                     "coding.constraint",
+                    "coding.case",
                     "coding.rollback",
                     "coding.boundary"
                   ]
@@ -17462,8 +17435,8 @@
                     "parallel.boundary",
                     "parallel.constraint",
                     "parallel.config",
-                    "parallel.tests",
                     "parallel.symbol",
+                    "parallel.tests",
                     "parallel.ci",
                     "parallel.case",
                     "parallel.rule",
@@ -17493,20 +17466,20 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
                     "parallel.rollback",
                     "parallel.review",
                     "parallel.boundary",
-                    "parallel.ci",
                     "parallel.symbol",
+                    "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -17529,8 +17502,8 @@
                     "parallel.rule",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.symbol",
                     "parallel.config",
+                    "parallel.symbol",
                     "parallel.review",
                     "parallel.boundary",
                     "parallel.constraint",
@@ -17547,10 +17520,10 @@
                     "parallel.source",
                     "parallel.config",
                     "parallel.ci",
-                    "parallel.tests",
                     "parallel.rollback",
                     "parallel.constraint",
                     "parallel.case",
+                    "parallel.tests",
                     "parallel.rule"
                   ],
                   "7": [
@@ -17561,10 +17534,10 @@
                     "parallel.constraint",
                     "parallel.tests",
                     "parallel.symbol",
-                    "parallel.rollback",
-                    "parallel.case",
                     "parallel.config",
+                    "parallel.rollback",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.boundary"
                   ]
                 }
@@ -17580,8 +17553,8 @@
                     "limits.boundary",
                     "limits.constraint",
                     "limits.config",
-                    "limits.tests",
                     "limits.symbol",
+                    "limits.tests",
                     "limits.ci",
                     "limits.rule",
                     "limits.case",
@@ -17598,14 +17571,14 @@
                     "limits.local",
                     "limits.case",
                     "limits.rule",
-                    "limits.constraint",
-                    "limits.rollback"
+                    "limits.rollback",
+                    "limits.constraint"
                   ],
                   "2": [
                     "limits.config",
                     "limits.boundary",
-                    "limits.symbol",
                     "limits.constraint",
+                    "limits.symbol",
                     "limits.review",
                     "limits.ci",
                     "limits.local",
@@ -17623,8 +17596,8 @@
                     "limits.symbol",
                     "limits.ci",
                     "limits.config",
-                    "limits.constraint",
                     "limits.tests",
+                    "limits.constraint",
                     "limits.local",
                     "limits.case",
                     "limits.rule"
@@ -17673,8 +17646,8 @@
                   ],
                   "7": [
                     "limits.ci",
-                    "limits.source",
                     "limits.local",
+                    "limits.source",
                     "limits.review",
                     "limits.rule",
                     "limits.tests",
@@ -17682,8 +17655,8 @@
                     "limits.constraint",
                     "limits.rollback",
                     "limits.boundary",
-                    "limits.case",
-                    "limits.config"
+                    "limits.config",
+                    "limits.case"
                   ]
                 }
               },
@@ -17710,9 +17683,9 @@
                     "streaming.review",
                     "streaming.symbol",
                     "streaming.boundary",
-                    "streaming.constraint",
                     "streaming.ci",
                     "streaming.config",
+                    "streaming.constraint",
                     "streaming.rule",
                     "streaming.source",
                     "streaming.local",
@@ -17720,8 +17693,8 @@
                     "streaming.rollback"
                   ],
                   "2": [
-                    "streaming.config",
                     "streaming.boundary",
+                    "streaming.config",
                     "streaming.symbol",
                     "streaming.constraint",
                     "streaming.review",
@@ -17736,8 +17709,8 @@
                   "3": [
                     "streaming.rollback",
                     "streaming.boundary",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.symbol",
                     "streaming.ci",
@@ -17754,20 +17727,20 @@
                     "streaming.review",
                     "streaming.constraint",
                     "streaming.boundary",
-                    "streaming.local",
                     "streaming.case",
+                    "streaming.local",
                     "streaming.symbol",
                     "streaming.config",
                     "streaming.ci",
                     "streaming.source"
                   ],
                   "5": [
-                    "streaming.ci",
                     "streaming.rule",
+                    "streaming.ci",
                     "streaming.constraint",
                     "streaming.tests",
-                    "streaming.source",
                     "streaming.config",
+                    "streaming.source",
                     "streaming.review",
                     "streaming.local",
                     "streaming.rollback",
@@ -17781,9 +17754,9 @@
                     "streaming.boundary",
                     "streaming.symbol",
                     "streaming.local",
-                    "streaming.tests",
                     "streaming.config",
                     "streaming.source",
+                    "streaming.tests",
                     "streaming.ci",
                     "streaming.rollback",
                     "streaming.rule",
@@ -17792,8 +17765,8 @@
                   "7": [
                     "streaming.ci",
                     "streaming.local",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.rollback",
                     "streaming.case",
@@ -17817,8 +17790,8 @@
                     "mcp_http.constraint",
                     "mcp_http.config",
                     "mcp_http.symbol",
-                    "mcp_http.tests",
                     "mcp_http.ci",
+                    "mcp_http.tests",
                     "mcp_http.case",
                     "mcp_http.rule",
                     "mcp_http.source"
@@ -17896,8 +17869,8 @@
                   "6": [
                     "mcp_http.boundary",
                     "mcp_http.review",
-                    "mcp_http.symbol",
                     "mcp_http.local",
+                    "mcp_http.symbol",
                     "mcp_http.constraint",
                     "mcp_http.source",
                     "mcp_http.config",
@@ -17926,17 +17899,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              0,
-              2,
-              3,
-              4,
-              6
-            ],
-            "matching_sets": 5,
-            "mean_overlap_at_k": 0.925,
+            "different_query_indices": [],
+            "matching_sets": 8,
+            "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -17945,14 +17912,14 @@
             "baseline"
           ],
           "reporelay": {
-            "elapsed_ns": 712999416,
-            "encode_ns": 671271921,
-            "encode_calls": 20,
+            "elapsed_ns": 678274542,
+            "encode_ns": 639025166,
+            "encode_calls": 27,
             "top_k": [
               [
                 "memory.constraint",
-                "mcp_io.constraint",
                 "jobs.constraint",
+                "mcp_io.constraint",
                 "coding.constraint",
                 "retrieval_store.constraint"
               ],
@@ -17965,24 +17932,24 @@
               ],
               [
                 "retrieval_store.config",
-                "retrieval_store.tests",
-                "retrieval_store.constraint",
                 "retrieval_store.ci",
-                "retrieval_store.review"
+                "retrieval_store.tests",
+                "retrieval_store.review",
+                "retrieval_store.constraint"
               ],
               [
                 "coding.rollback",
                 "jobs.rollback",
-                "context.rollback",
                 "reviewer.rollback",
-                "materials.rollback"
+                "context.rollback",
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
-                "parallel.local",
                 "ranking.tests",
-                "workspace.constraint"
+                "parallel.local",
+                "context.constraint"
               ],
               [
                 "limits.constraint",
@@ -17996,7 +17963,7 @@
                 "console.review",
                 "streaming.review",
                 "memory.boundary",
-                "resources.boundary"
+                "jobs.review"
               ],
               [
                 "mcp_http.constraint",
@@ -18075,15 +18042,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -18110,8 +18077,8 @@
                     "memory.local",
                     "memory.case",
                     "memory.rule",
-                    "memory.config",
                     "memory.symbol",
+                    "memory.config",
                     "memory.ci",
                     "memory.source"
                   ],
@@ -18124,29 +18091,29 @@
                     "memory.ci",
                     "memory.symbol",
                     "memory.boundary",
-                    "memory.tests",
-                    "memory.source",
                     "memory.case",
-                    "memory.rule"
+                    "memory.tests",
+                    "memory.rule",
+                    "memory.source"
                   ],
                   "6": [
                     "memory.boundary",
-                    "memory.rule",
                     "memory.review",
+                    "memory.rule",
                     "memory.symbol",
                     "memory.constraint",
                     "memory.local",
                     "memory.ci",
-                    "memory.tests",
                     "memory.config",
+                    "memory.tests",
                     "memory.source",
                     "memory.rollback",
                     "memory.case"
                   ],
                   "7": [
+                    "memory.local",
                     "memory.ci",
                     "memory.source",
-                    "memory.local",
                     "memory.review",
                     "memory.constraint",
                     "memory.rule",
@@ -18171,9 +18138,9 @@
                     "verification.boundary",
                     "verification.constraint",
                     "verification.config",
-                    "verification.tests",
                     "verification.ci",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -18207,16 +18174,16 @@
                   ],
                   "3": [
                     "verification.rollback",
-                    "verification.source",
                     "verification.constraint",
-                    "verification.ci",
+                    "verification.source",
                     "verification.boundary",
+                    "verification.ci",
                     "verification.review",
                     "verification.tests",
                     "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
@@ -18237,15 +18204,15 @@
                     "verification.rule",
                     "verification.local",
                     "verification.config",
-                    "verification.review",
                     "verification.rollback",
+                    "verification.review",
                     "verification.symbol",
                     "verification.constraint",
                     "verification.boundary",
                     "verification.ci",
                     "verification.tests",
-                    "verification.source",
-                    "verification.case"
+                    "verification.case",
+                    "verification.source"
                   ],
                   "6": [
                     "verification.review",
@@ -18254,12 +18221,12 @@
                     "verification.local",
                     "verification.symbol",
                     "verification.source",
+                    "verification.rule",
                     "verification.config",
                     "verification.ci",
-                    "verification.rule",
                     "verification.rollback",
-                    "verification.tests",
-                    "verification.case"
+                    "verification.case",
+                    "verification.tests"
                   ],
                   "7": [
                     "verification.ci",
@@ -18272,8 +18239,8 @@
                     "verification.symbol",
                     "verification.tests",
                     "verification.config",
-                    "verification.case",
-                    "verification.constraint"
+                    "verification.constraint",
+                    "verification.case"
                   ]
                 }
               },
@@ -18311,10 +18278,10 @@
                   ],
                   "2": [
                     "retrieval_store.config",
-                    "retrieval_store.tests",
-                    "retrieval_store.constraint",
                     "retrieval_store.ci",
+                    "retrieval_store.tests",
                     "retrieval_store.review",
+                    "retrieval_store.constraint",
                     "retrieval_store.source",
                     "retrieval_store.rule",
                     "retrieval_store.boundary",
@@ -18325,8 +18292,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -18344,25 +18311,25 @@
                     "retrieval_store.rollback",
                     "retrieval_store.review",
                     "retrieval_store.config",
-                    "retrieval_store.local",
                     "retrieval_store.boundary",
+                    "retrieval_store.local",
                     "retrieval_store.case",
-                    "retrieval_store.symbol",
                     "retrieval_store.ci",
+                    "retrieval_store.symbol",
                     "retrieval_store.source"
                   ],
                   "5": [
                     "retrieval_store.constraint",
-                    "retrieval_store.local",
                     "retrieval_store.rollback",
+                    "retrieval_store.local",
                     "retrieval_store.config",
                     "retrieval_store.review",
                     "retrieval_store.ci",
                     "retrieval_store.symbol",
                     "retrieval_store.rule",
                     "retrieval_store.tests",
-                    "retrieval_store.source",
                     "retrieval_store.case",
+                    "retrieval_store.source",
                     "retrieval_store.boundary"
                   ],
                   "6": [
@@ -18376,19 +18343,19 @@
                     "retrieval_store.source",
                     "retrieval_store.ci",
                     "retrieval_store.rollback",
-                    "retrieval_store.tests",
-                    "retrieval_store.case"
+                    "retrieval_store.case",
+                    "retrieval_store.tests"
                   ],
                   "7": [
                     "retrieval_store.ci",
-                    "retrieval_store.constraint",
                     "retrieval_store.source",
-                    "retrieval_store.local",
+                    "retrieval_store.constraint",
                     "retrieval_store.review",
+                    "retrieval_store.local",
                     "retrieval_store.rollback",
                     "retrieval_store.tests",
-                    "retrieval_store.case",
                     "retrieval_store.symbol",
+                    "retrieval_store.case",
                     "retrieval_store.rule",
                     "retrieval_store.config",
                     "retrieval_store.boundary"
@@ -18408,9 +18375,9 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
+                    "coding.ci",
                     "coding.tests",
                     "coding.case",
-                    "coding.ci",
                     "coding.source"
                   ],
                   "1": [
@@ -18444,11 +18411,11 @@
                   "3": [
                     "coding.rollback",
                     "coding.constraint",
-                    "coding.review",
                     "coding.boundary",
-                    "coding.ci",
+                    "coding.review",
                     "coding.source",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -18460,9 +18427,9 @@
                     "coding.rule",
                     "coding.rollback",
                     "coding.review",
-                    "coding.config",
                     "coding.constraint",
                     "coding.boundary",
+                    "coding.config",
                     "coding.local",
                     "coding.case",
                     "coding.symbol",
@@ -18474,9 +18441,9 @@
                     "coding.config",
                     "coding.rollback",
                     "coding.review",
+                    "coding.constraint",
                     "coding.symbol",
                     "coding.ci",
-                    "coding.constraint",
                     "coding.boundary",
                     "coding.tests",
                     "coding.case",
@@ -18499,15 +18466,15 @@
                   ],
                   "7": [
                     "coding.ci",
-                    "coding.review",
                     "coding.source",
+                    "coding.review",
                     "coding.local",
-                    "coding.tests",
                     "coding.config",
+                    "coding.tests",
                     "coding.rule",
                     "coding.symbol",
-                    "coding.case",
                     "coding.constraint",
+                    "coding.case",
                     "coding.rollback",
                     "coding.boundary"
                   ]
@@ -18524,8 +18491,8 @@
                     "parallel.boundary",
                     "parallel.constraint",
                     "parallel.config",
-                    "parallel.tests",
                     "parallel.symbol",
+                    "parallel.tests",
                     "parallel.ci",
                     "parallel.case",
                     "parallel.rule",
@@ -18555,20 +18522,20 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
                     "parallel.rollback",
                     "parallel.review",
                     "parallel.boundary",
-                    "parallel.ci",
                     "parallel.symbol",
+                    "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -18591,8 +18558,8 @@
                     "parallel.rule",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.symbol",
                     "parallel.config",
+                    "parallel.symbol",
                     "parallel.review",
                     "parallel.boundary",
                     "parallel.constraint",
@@ -18609,10 +18576,10 @@
                     "parallel.source",
                     "parallel.config",
                     "parallel.ci",
-                    "parallel.tests",
                     "parallel.rollback",
                     "parallel.constraint",
                     "parallel.case",
+                    "parallel.tests",
                     "parallel.rule"
                   ],
                   "7": [
@@ -18623,10 +18590,10 @@
                     "parallel.constraint",
                     "parallel.tests",
                     "parallel.symbol",
-                    "parallel.rollback",
-                    "parallel.case",
                     "parallel.config",
+                    "parallel.rollback",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.boundary"
                   ]
                 }
@@ -18642,8 +18609,8 @@
                     "limits.boundary",
                     "limits.constraint",
                     "limits.config",
-                    "limits.tests",
                     "limits.symbol",
+                    "limits.tests",
                     "limits.ci",
                     "limits.rule",
                     "limits.case",
@@ -18660,14 +18627,14 @@
                     "limits.local",
                     "limits.case",
                     "limits.rule",
-                    "limits.constraint",
-                    "limits.rollback"
+                    "limits.rollback",
+                    "limits.constraint"
                   ],
                   "2": [
                     "limits.config",
                     "limits.boundary",
-                    "limits.symbol",
                     "limits.constraint",
+                    "limits.symbol",
                     "limits.review",
                     "limits.ci",
                     "limits.local",
@@ -18685,8 +18652,8 @@
                     "limits.symbol",
                     "limits.ci",
                     "limits.config",
-                    "limits.constraint",
                     "limits.tests",
+                    "limits.constraint",
                     "limits.local",
                     "limits.case",
                     "limits.rule"
@@ -18735,8 +18702,8 @@
                   ],
                   "7": [
                     "limits.ci",
-                    "limits.source",
                     "limits.local",
+                    "limits.source",
                     "limits.review",
                     "limits.rule",
                     "limits.tests",
@@ -18744,8 +18711,8 @@
                     "limits.constraint",
                     "limits.rollback",
                     "limits.boundary",
-                    "limits.case",
-                    "limits.config"
+                    "limits.config",
+                    "limits.case"
                   ]
                 }
               },
@@ -18772,9 +18739,9 @@
                     "streaming.review",
                     "streaming.symbol",
                     "streaming.boundary",
-                    "streaming.constraint",
                     "streaming.ci",
                     "streaming.config",
+                    "streaming.constraint",
                     "streaming.rule",
                     "streaming.source",
                     "streaming.local",
@@ -18782,8 +18749,8 @@
                     "streaming.rollback"
                   ],
                   "2": [
-                    "streaming.config",
                     "streaming.boundary",
+                    "streaming.config",
                     "streaming.symbol",
                     "streaming.constraint",
                     "streaming.review",
@@ -18798,8 +18765,8 @@
                   "3": [
                     "streaming.rollback",
                     "streaming.boundary",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.symbol",
                     "streaming.ci",
@@ -18816,20 +18783,20 @@
                     "streaming.review",
                     "streaming.constraint",
                     "streaming.boundary",
-                    "streaming.local",
                     "streaming.case",
+                    "streaming.local",
                     "streaming.symbol",
                     "streaming.config",
                     "streaming.ci",
                     "streaming.source"
                   ],
                   "5": [
-                    "streaming.ci",
                     "streaming.rule",
+                    "streaming.ci",
                     "streaming.constraint",
                     "streaming.tests",
-                    "streaming.source",
                     "streaming.config",
+                    "streaming.source",
                     "streaming.review",
                     "streaming.local",
                     "streaming.rollback",
@@ -18843,9 +18810,9 @@
                     "streaming.boundary",
                     "streaming.symbol",
                     "streaming.local",
-                    "streaming.tests",
                     "streaming.config",
                     "streaming.source",
+                    "streaming.tests",
                     "streaming.ci",
                     "streaming.rollback",
                     "streaming.rule",
@@ -18854,8 +18821,8 @@
                   "7": [
                     "streaming.ci",
                     "streaming.local",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.rollback",
                     "streaming.case",
@@ -18879,8 +18846,8 @@
                     "mcp_http.constraint",
                     "mcp_http.config",
                     "mcp_http.symbol",
-                    "mcp_http.tests",
                     "mcp_http.ci",
+                    "mcp_http.tests",
                     "mcp_http.case",
                     "mcp_http.rule",
                     "mcp_http.source"
@@ -18958,8 +18925,8 @@
                   "6": [
                     "mcp_http.boundary",
                     "mcp_http.review",
-                    "mcp_http.symbol",
                     "mcp_http.local",
+                    "mcp_http.symbol",
                     "mcp_http.constraint",
                     "mcp_http.source",
                     "mcp_http.config",
@@ -18988,8 +18955,8 @@
             ]
           },
           "baseline": {
-            "elapsed_ns": 6507614041,
-            "encode_ns": 6432001991,
+            "elapsed_ns": 5072141041,
+            "encode_ns": 5015513794,
             "encode_calls": 160,
             "top_k": [
               [
@@ -20031,17 +19998,11 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              0,
-              2,
-              3,
-              4,
-              6
-            ],
-            "matching_sets": 5,
-            "mean_overlap_at_k": 0.925,
+            "different_query_indices": [],
+            "matching_sets": 8,
+            "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         },
         {
@@ -20050,8 +20011,8 @@
             "reporelay"
           ],
           "baseline": {
-            "elapsed_ns": 5264031292,
-            "encode_ns": 5204696594,
+            "elapsed_ns": 5435400625,
+            "encode_ns": 5377258327,
             "encode_calls": 160,
             "top_k": [
               [
@@ -21093,14 +21054,14 @@
             ]
           },
           "reporelay": {
-            "elapsed_ns": 701851333,
-            "encode_ns": 660963207,
-            "encode_calls": 20,
+            "elapsed_ns": 686036708,
+            "encode_ns": 645424915,
+            "encode_calls": 27,
             "top_k": [
               [
                 "memory.constraint",
-                "mcp_io.constraint",
                 "jobs.constraint",
+                "mcp_io.constraint",
                 "coding.constraint",
                 "retrieval_store.constraint"
               ],
@@ -21113,24 +21074,24 @@
               ],
               [
                 "retrieval_store.config",
-                "retrieval_store.tests",
-                "retrieval_store.constraint",
                 "retrieval_store.ci",
-                "retrieval_store.review"
+                "retrieval_store.tests",
+                "retrieval_store.review",
+                "retrieval_store.constraint"
               ],
               [
                 "coding.rollback",
                 "jobs.rollback",
-                "context.rollback",
                 "reviewer.rollback",
-                "materials.rollback"
+                "context.rollback",
+                "materials.constraint"
               ],
               [
                 "parallel.tests",
                 "parallel.constraint",
-                "parallel.local",
                 "ranking.tests",
-                "workspace.constraint"
+                "parallel.local",
+                "context.constraint"
               ],
               [
                 "limits.constraint",
@@ -21144,7 +21105,7 @@
                 "console.review",
                 "streaming.review",
                 "memory.boundary",
-                "resources.boundary"
+                "jobs.review"
               ],
               [
                 "mcp_http.constraint",
@@ -21223,15 +21184,15 @@
                   ],
                   "2": [
                     "memory.boundary",
-                    "memory.config",
                     "memory.constraint",
+                    "memory.config",
                     "memory.symbol",
                     "memory.rollback",
                     "memory.local",
                     "memory.ci",
                     "memory.review",
-                    "memory.case",
                     "memory.rule",
+                    "memory.case",
                     "memory.tests",
                     "memory.source"
                   ],
@@ -21258,8 +21219,8 @@
                     "memory.local",
                     "memory.case",
                     "memory.rule",
-                    "memory.config",
                     "memory.symbol",
+                    "memory.config",
                     "memory.ci",
                     "memory.source"
                   ],
@@ -21272,29 +21233,29 @@
                     "memory.ci",
                     "memory.symbol",
                     "memory.boundary",
-                    "memory.tests",
-                    "memory.source",
                     "memory.case",
-                    "memory.rule"
+                    "memory.tests",
+                    "memory.rule",
+                    "memory.source"
                   ],
                   "6": [
                     "memory.boundary",
-                    "memory.rule",
                     "memory.review",
+                    "memory.rule",
                     "memory.symbol",
                     "memory.constraint",
                     "memory.local",
                     "memory.ci",
-                    "memory.tests",
                     "memory.config",
+                    "memory.tests",
                     "memory.source",
                     "memory.rollback",
                     "memory.case"
                   ],
                   "7": [
+                    "memory.local",
                     "memory.ci",
                     "memory.source",
-                    "memory.local",
                     "memory.review",
                     "memory.constraint",
                     "memory.rule",
@@ -21319,9 +21280,9 @@
                     "verification.boundary",
                     "verification.constraint",
                     "verification.config",
-                    "verification.tests",
                     "verification.ci",
                     "verification.symbol",
+                    "verification.tests",
                     "verification.case",
                     "verification.source"
                   ],
@@ -21355,16 +21316,16 @@
                   ],
                   "3": [
                     "verification.rollback",
-                    "verification.source",
                     "verification.constraint",
-                    "verification.ci",
+                    "verification.source",
                     "verification.boundary",
+                    "verification.ci",
                     "verification.review",
                     "verification.tests",
                     "verification.config",
                     "verification.symbol",
-                    "verification.rule",
                     "verification.local",
+                    "verification.rule",
                     "verification.case"
                   ],
                   "4": [
@@ -21385,15 +21346,15 @@
                     "verification.rule",
                     "verification.local",
                     "verification.config",
-                    "verification.review",
                     "verification.rollback",
+                    "verification.review",
                     "verification.symbol",
                     "verification.constraint",
                     "verification.boundary",
                     "verification.ci",
                     "verification.tests",
-                    "verification.source",
-                    "verification.case"
+                    "verification.case",
+                    "verification.source"
                   ],
                   "6": [
                     "verification.review",
@@ -21402,12 +21363,12 @@
                     "verification.local",
                     "verification.symbol",
                     "verification.source",
+                    "verification.rule",
                     "verification.config",
                     "verification.ci",
-                    "verification.rule",
                     "verification.rollback",
-                    "verification.tests",
-                    "verification.case"
+                    "verification.case",
+                    "verification.tests"
                   ],
                   "7": [
                     "verification.ci",
@@ -21420,8 +21381,8 @@
                     "verification.symbol",
                     "verification.tests",
                     "verification.config",
-                    "verification.case",
-                    "verification.constraint"
+                    "verification.constraint",
+                    "verification.case"
                   ]
                 }
               },
@@ -21459,10 +21420,10 @@
                   ],
                   "2": [
                     "retrieval_store.config",
-                    "retrieval_store.tests",
-                    "retrieval_store.constraint",
                     "retrieval_store.ci",
+                    "retrieval_store.tests",
                     "retrieval_store.review",
+                    "retrieval_store.constraint",
                     "retrieval_store.source",
                     "retrieval_store.rule",
                     "retrieval_store.boundary",
@@ -21473,8 +21434,8 @@
                   ],
                   "3": [
                     "retrieval_store.rollback",
-                    "retrieval_store.boundary",
                     "retrieval_store.review",
+                    "retrieval_store.boundary",
                     "retrieval_store.source",
                     "retrieval_store.symbol",
                     "retrieval_store.ci",
@@ -21492,25 +21453,25 @@
                     "retrieval_store.rollback",
                     "retrieval_store.review",
                     "retrieval_store.config",
-                    "retrieval_store.local",
                     "retrieval_store.boundary",
+                    "retrieval_store.local",
                     "retrieval_store.case",
-                    "retrieval_store.symbol",
                     "retrieval_store.ci",
+                    "retrieval_store.symbol",
                     "retrieval_store.source"
                   ],
                   "5": [
                     "retrieval_store.constraint",
-                    "retrieval_store.local",
                     "retrieval_store.rollback",
+                    "retrieval_store.local",
                     "retrieval_store.config",
                     "retrieval_store.review",
                     "retrieval_store.ci",
                     "retrieval_store.symbol",
                     "retrieval_store.rule",
                     "retrieval_store.tests",
-                    "retrieval_store.source",
                     "retrieval_store.case",
+                    "retrieval_store.source",
                     "retrieval_store.boundary"
                   ],
                   "6": [
@@ -21524,19 +21485,19 @@
                     "retrieval_store.source",
                     "retrieval_store.ci",
                     "retrieval_store.rollback",
-                    "retrieval_store.tests",
-                    "retrieval_store.case"
+                    "retrieval_store.case",
+                    "retrieval_store.tests"
                   ],
                   "7": [
                     "retrieval_store.ci",
-                    "retrieval_store.constraint",
                     "retrieval_store.source",
-                    "retrieval_store.local",
+                    "retrieval_store.constraint",
                     "retrieval_store.review",
+                    "retrieval_store.local",
                     "retrieval_store.rollback",
                     "retrieval_store.tests",
-                    "retrieval_store.case",
                     "retrieval_store.symbol",
+                    "retrieval_store.case",
                     "retrieval_store.rule",
                     "retrieval_store.config",
                     "retrieval_store.boundary"
@@ -21556,9 +21517,9 @@
                     "coding.config",
                     "coding.symbol",
                     "coding.rule",
+                    "coding.ci",
                     "coding.tests",
                     "coding.case",
-                    "coding.ci",
                     "coding.source"
                   ],
                   "1": [
@@ -21592,11 +21553,11 @@
                   "3": [
                     "coding.rollback",
                     "coding.constraint",
-                    "coding.review",
                     "coding.boundary",
-                    "coding.ci",
+                    "coding.review",
                     "coding.source",
                     "coding.symbol",
+                    "coding.ci",
                     "coding.config",
                     "coding.tests",
                     "coding.case",
@@ -21608,9 +21569,9 @@
                     "coding.rule",
                     "coding.rollback",
                     "coding.review",
-                    "coding.config",
                     "coding.constraint",
                     "coding.boundary",
+                    "coding.config",
                     "coding.local",
                     "coding.case",
                     "coding.symbol",
@@ -21622,9 +21583,9 @@
                     "coding.config",
                     "coding.rollback",
                     "coding.review",
+                    "coding.constraint",
                     "coding.symbol",
                     "coding.ci",
-                    "coding.constraint",
                     "coding.boundary",
                     "coding.tests",
                     "coding.case",
@@ -21647,15 +21608,15 @@
                   ],
                   "7": [
                     "coding.ci",
-                    "coding.review",
                     "coding.source",
+                    "coding.review",
                     "coding.local",
-                    "coding.tests",
                     "coding.config",
+                    "coding.tests",
                     "coding.rule",
                     "coding.symbol",
-                    "coding.case",
                     "coding.constraint",
+                    "coding.case",
                     "coding.rollback",
                     "coding.boundary"
                   ]
@@ -21672,8 +21633,8 @@
                     "parallel.boundary",
                     "parallel.constraint",
                     "parallel.config",
-                    "parallel.tests",
                     "parallel.symbol",
+                    "parallel.tests",
                     "parallel.ci",
                     "parallel.case",
                     "parallel.rule",
@@ -21703,20 +21664,20 @@
                     "parallel.tests",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.case",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.source"
                   ],
                   "3": [
                     "parallel.rollback",
                     "parallel.review",
                     "parallel.boundary",
-                    "parallel.ci",
                     "parallel.symbol",
+                    "parallel.ci",
                     "parallel.source",
                     "parallel.config",
-                    "parallel.constraint",
                     "parallel.tests",
+                    "parallel.constraint",
                     "parallel.local",
                     "parallel.case",
                     "parallel.rule"
@@ -21739,8 +21700,8 @@
                     "parallel.rule",
                     "parallel.local",
                     "parallel.rollback",
-                    "parallel.symbol",
                     "parallel.config",
+                    "parallel.symbol",
                     "parallel.review",
                     "parallel.boundary",
                     "parallel.constraint",
@@ -21757,10 +21718,10 @@
                     "parallel.source",
                     "parallel.config",
                     "parallel.ci",
-                    "parallel.tests",
                     "parallel.rollback",
                     "parallel.constraint",
                     "parallel.case",
+                    "parallel.tests",
                     "parallel.rule"
                   ],
                   "7": [
@@ -21771,10 +21732,10 @@
                     "parallel.constraint",
                     "parallel.tests",
                     "parallel.symbol",
-                    "parallel.rollback",
-                    "parallel.case",
                     "parallel.config",
+                    "parallel.rollback",
                     "parallel.rule",
+                    "parallel.case",
                     "parallel.boundary"
                   ]
                 }
@@ -21790,8 +21751,8 @@
                     "limits.boundary",
                     "limits.constraint",
                     "limits.config",
-                    "limits.tests",
                     "limits.symbol",
+                    "limits.tests",
                     "limits.ci",
                     "limits.rule",
                     "limits.case",
@@ -21808,14 +21769,14 @@
                     "limits.local",
                     "limits.case",
                     "limits.rule",
-                    "limits.constraint",
-                    "limits.rollback"
+                    "limits.rollback",
+                    "limits.constraint"
                   ],
                   "2": [
                     "limits.config",
                     "limits.boundary",
-                    "limits.symbol",
                     "limits.constraint",
+                    "limits.symbol",
                     "limits.review",
                     "limits.ci",
                     "limits.local",
@@ -21833,8 +21794,8 @@
                     "limits.symbol",
                     "limits.ci",
                     "limits.config",
-                    "limits.constraint",
                     "limits.tests",
+                    "limits.constraint",
                     "limits.local",
                     "limits.case",
                     "limits.rule"
@@ -21883,8 +21844,8 @@
                   ],
                   "7": [
                     "limits.ci",
-                    "limits.source",
                     "limits.local",
+                    "limits.source",
                     "limits.review",
                     "limits.rule",
                     "limits.tests",
@@ -21892,8 +21853,8 @@
                     "limits.constraint",
                     "limits.rollback",
                     "limits.boundary",
-                    "limits.case",
-                    "limits.config"
+                    "limits.config",
+                    "limits.case"
                   ]
                 }
               },
@@ -21920,9 +21881,9 @@
                     "streaming.review",
                     "streaming.symbol",
                     "streaming.boundary",
-                    "streaming.constraint",
                     "streaming.ci",
                     "streaming.config",
+                    "streaming.constraint",
                     "streaming.rule",
                     "streaming.source",
                     "streaming.local",
@@ -21930,8 +21891,8 @@
                     "streaming.rollback"
                   ],
                   "2": [
-                    "streaming.config",
                     "streaming.boundary",
+                    "streaming.config",
                     "streaming.symbol",
                     "streaming.constraint",
                     "streaming.review",
@@ -21946,8 +21907,8 @@
                   "3": [
                     "streaming.rollback",
                     "streaming.boundary",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.symbol",
                     "streaming.ci",
@@ -21964,20 +21925,20 @@
                     "streaming.review",
                     "streaming.constraint",
                     "streaming.boundary",
-                    "streaming.local",
                     "streaming.case",
+                    "streaming.local",
                     "streaming.symbol",
                     "streaming.config",
                     "streaming.ci",
                     "streaming.source"
                   ],
                   "5": [
-                    "streaming.ci",
                     "streaming.rule",
+                    "streaming.ci",
                     "streaming.constraint",
                     "streaming.tests",
-                    "streaming.source",
                     "streaming.config",
+                    "streaming.source",
                     "streaming.review",
                     "streaming.local",
                     "streaming.rollback",
@@ -21991,9 +21952,9 @@
                     "streaming.boundary",
                     "streaming.symbol",
                     "streaming.local",
-                    "streaming.tests",
                     "streaming.config",
                     "streaming.source",
+                    "streaming.tests",
                     "streaming.ci",
                     "streaming.rollback",
                     "streaming.rule",
@@ -22002,8 +21963,8 @@
                   "7": [
                     "streaming.ci",
                     "streaming.local",
-                    "streaming.source",
                     "streaming.review",
+                    "streaming.source",
                     "streaming.constraint",
                     "streaming.rollback",
                     "streaming.case",
@@ -22027,8 +21988,8 @@
                     "mcp_http.constraint",
                     "mcp_http.config",
                     "mcp_http.symbol",
-                    "mcp_http.tests",
                     "mcp_http.ci",
+                    "mcp_http.tests",
                     "mcp_http.case",
                     "mcp_http.rule",
                     "mcp_http.source"
@@ -22106,8 +22067,8 @@
                   "6": [
                     "mcp_http.boundary",
                     "mcp_http.review",
-                    "mcp_http.symbol",
                     "mcp_http.local",
+                    "mcp_http.symbol",
                     "mcp_http.constraint",
                     "mcp_http.source",
                     "mcp_http.config",
@@ -22136,46 +22097,40 @@
             ]
           },
           "comparison": {
-            "different_query_indices": [
-              0,
-              2,
-              3,
-              4,
-              6
-            ],
-            "matching_sets": 5,
-            "mean_overlap_at_k": 0.925,
+            "different_query_indices": [],
+            "matching_sets": 8,
+            "mean_overlap_at_k": 1.0,
             "same_display": true,
-            "same_display_including_hits": false
+            "same_display_including_hits": true
           }
         }
       ],
       "summary": {
         "baseline": {
-          "mean_ms": 5526.1997166,
-          "median_ms": 5274.218334,
-          "min_ms": 5238.96775,
-          "max_ms": 6507.614041,
-          "p95_ms": 6507.614041,
-          "mean_encoding_ms": 5462.635519
+          "mean_ms": 5160.8383248,
+          "median_ms": 5107.542833,
+          "min_ms": 5068.991708,
+          "max_ms": 5435.400625,
+          "p95_ms": 5435.400625,
+          "mean_encoding_ms": 5100.7096064
         },
         "reporelay": {
-          "mean_ms": 703.2089662,
-          "median_ms": 701.851333,
-          "min_ms": 686.21575,
-          "max_ms": 716.651041,
-          "p95_ms": 716.651041,
-          "mean_encoding_ms": 658.8981346
+          "mean_ms": 690.3547752,
+          "median_ms": 683.883792,
+          "min_ms": 673.036917,
+          "max_ms": 730.541917,
+          "p95_ms": 730.541917,
+          "mean_encoding_ms": 650.2935666
         },
-        "speedup_by_mean": 7.858545584909808,
-        "mean_drop_pct": 87.27499905427504,
-        "p95_drop_pct": 88.98749931257639,
-        "matching_top_k": 15,
+        "speedup_by_mean": 7.475632110033387,
+        "mean_drop_pct": 86.62320476340918,
+        "p95_drop_pct": 86.55955710716357,
+        "matching_top_k": 40,
         "queries_compared": 40,
-        "ordered_top_k_rate": 0.375,
-        "mean_overlap_at_k": 0.925,
+        "ordered_top_k_rate": 1.0,
+        "mean_overlap_at_k": 1.0,
         "matching_displays": 5,
-        "matching_with_hits": 0,
+        "matching_with_hits": 5,
         "display_rate": 1
       }
     }

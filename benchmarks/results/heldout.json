@@ -1,0 +1,849 @@
+{
+  "fixture_sha256": "05853084148502b4f8421bbef63763d0044cd2bdf32ece106b70600890be8a15",
+  "model": {
+    "id": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781"
+  },
+  "summary": {
+    "bm25": {
+      "all": {
+        "hits": 12,
+        "total": 15
+      },
+      "dependent": {
+        "hits": 7,
+        "total": 9
+      },
+      "shared": {
+        "hits": 2,
+        "total": 2
+      },
+      "single": {
+        "hits": 5,
+        "total": 6
+      },
+      "tight": {
+        "hits": 3,
+        "total": 3
+      },
+      "missed": [
+        "cache-low",
+        "license-chain",
+        "license-classifier"
+      ],
+      "violations": []
+    },
+    "bge": {
+      "all": {
+        "hits": 12,
+        "total": 15
+      },
+      "dependent": {
+        "hits": 7,
+        "total": 9
+      },
+      "shared": {
+        "hits": 2,
+        "total": 2
+      },
+      "single": {
+        "hits": 5,
+        "total": 6
+      },
+      "tight": {
+        "hits": 3,
+        "total": 3
+      },
+      "missed": [
+        "cache-low",
+        "license-chain",
+        "license-scm"
+      ],
+      "violations": []
+    }
+  },
+  "cases": [
+    {
+      "id": "cache-clean",
+      "kind": "dependent",
+      "query": "修订后应该怎么清理 uv 缓存，会影响哪一部分？",
+      "limit": 2,
+      "budget": 70,
+      "roots": [
+        "c2"
+      ],
+      "must": [
+        "c2",
+        "c3"
+      ],
+      "why": "命令和全局作用域缺一不可，旧命令不可代替修订结果。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 37,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c2",
+            "c3"
+          ],
+          "chars": 37,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c2",
+            "c3"
+          ],
+          "chars": 37,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "cache-low",
+      "kind": "dependent",
+      "query": "最低版本策略的示例中，Flask 的输入限制是什么，最终锁定的 click 是哪个版本？",
+      "limit": 3,
+      "budget": 100,
+      "roots": [
+        "c9"
+      ],
+      "must": [
+        "c7",
+        "c9"
+      ],
+      "why": "取最低兼容版本时 click 的值必须结合示例输入核对。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 92,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c8",
+            "c7",
+            "c3"
+          ],
+          "chars": 98,
+          "missing": [
+            "c9"
+          ],
+          "complete": false,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c8",
+            "c7",
+            "c3"
+          ],
+          "chars": 98,
+          "missing": [
+            "c9"
+          ],
+          "complete": false,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "cache-compare",
+      "kind": "shared",
+      "query": "同一个 requirements.in 用默认和 lowest 编译，Flask 和 click 分别锁定到哪里？附原始要求。",
+      "limit": 3,
+      "budget": 165,
+      "roots": [
+        "c8",
+        "c9"
+      ],
+      "must": [
+        "c7",
+        "c8",
+        "c9"
+      ],
+      "why": "两个不同输出依赖同一份输入，不能把 lowest-direct 当成示例输出。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 142,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c9",
+            "c7",
+            "c8"
+          ],
+          "chars": 142,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c9",
+            "c7",
+            "c8"
+          ],
+          "chars": 142,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "cache-old",
+      "kind": "single",
+      "query": "旧版 README 是怎样写清除全局缓存的命令的？",
+      "limit": 2,
+      "budget": 70,
+      "roots": [
+        "c1"
+      ],
+      "must": [
+        "c1"
+      ],
+      "why": "问题只查修订前原文，当前清理命令无法替代。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 31,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c1",
+            "c3"
+          ],
+          "chars": 43,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c1",
+            "c3"
+          ],
+          "chars": 43,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "cache-package",
+      "kind": "single",
+      "query": "只想重新校验一个 Flask 包的缓存，具体参数怎么写？",
+      "limit": 2,
+      "budget": 100,
+      "roots": [
+        "c5"
+      ],
+      "must": [
+        "c5"
+      ],
+      "why": "只涉及单个依赖，全部刷新、重装和全局清理均不满足。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 57,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c4",
+            "c5"
+          ],
+          "chars": 97,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c4",
+            "c5"
+          ],
+          "chars": 97,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "cache-tight",
+      "kind": "tight",
+      "query": "给出默认锁文件里 Flask 的版本和它在输入文件中的版本约束。",
+      "limit": 2,
+      "budget": 65,
+      "roots": [
+        "c8"
+      ],
+      "must": [
+        "c7",
+        "c8"
+      ],
+      "why": "只放得下锁定结果或输入，禁止孤立交付默认编译输出。",
+      "panel": "cache",
+      "source": "markdown-01",
+      "target_chars": 86,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "c10"
+          ],
+          "chars": 42,
+          "missing": [
+            "c7",
+            "c8"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "c6",
+            "c3"
+          ],
+          "chars": 52,
+          "missing": [
+            "c7",
+            "c8"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-current",
+      "kind": "dependent",
+      "query": "调整后的 test_argcomplete 在 Python 3.11 走哪个编码 API，依据哪项条件？",
+      "limit": 2,
+      "budget": 105,
+      "roots": [
+        "a3"
+      ],
+      "must": [
+        "a2",
+        "a3"
+      ],
+      "why": "分界条件和成立分支共同解释 3.11 的行为。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 87,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a2",
+            "a3"
+          ],
+          "chars": 87,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a2",
+            "a3"
+          ],
+          "chars": 87,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-files",
+      "kind": "dependent",
+      "query": "要重放文件名补全，开关怎么设置、准备哪个输入、断言里哪项是目录？",
+      "limit": 3,
+      "budget": 145,
+      "roots": [
+        "a10"
+      ],
+      "must": [
+        "a6",
+        "a9",
+        "a10"
+      ],
+      "why": "环境、输入与输出共同定义文件名补全测试，选项补全是另一组。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 130,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a9",
+            "a10",
+            "a6"
+          ],
+          "chars": 130,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a9",
+            "a10",
+            "a6"
+          ],
+          "chars": 130,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-both",
+      "kind": "shared",
+      "query": "对照选项补全和文件名补全，两次分别输入什么、期待哪些结果，共用的开启变量是什么？",
+      "limit": 5,
+      "budget": 230,
+      "roots": [
+        "a8",
+        "a10"
+      ],
+      "must": [
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "a10"
+      ],
+      "why": "两次测试各自有不同输入、输出，共享一个补全开关。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 205,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a7",
+            "a9",
+            "a10",
+            "a6",
+            "a8"
+          ],
+          "chars": 205,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a7",
+            "a10",
+            "a9",
+            "a6",
+            "a8"
+          ],
+          "chars": 205,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-old",
+      "kind": "single",
+      "query": "改为比较 Python 版本之前，获取编码失败时捕获什么异常，回退到哪个函数？",
+      "limit": 2,
+      "budget": 115,
+      "roots": [
+        "a1"
+      ],
+      "must": [
+        "a1"
+      ],
+      "why": "原 try/except 摘要同时记载异常类型和回退函数。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 101,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a1"
+          ],
+          "chars": 101,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a1"
+          ],
+          "chars": 101,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-skip",
+      "kind": "single",
+      "query": "补全子进程退出码 255 会被 pytest 视作何种跳过原因？",
+      "limit": 3,
+      "budget": 135,
+      "roots": [
+        "a11"
+      ],
+      "must": [
+        "a11"
+      ],
+      "why": "返回码 255 与 bash 本身不可用是不同条件。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 36,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a11",
+            "a7",
+            "a5"
+          ],
+          "chars": 104,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a11",
+            "a7",
+            "a5"
+          ],
+          "chars": 104,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "completion-tight",
+      "kind": "tight",
+      "query": "复现 --fu 自动补全需要哪个环境变量、哪条 COMP_LINE，预期两行是什么？",
+      "limit": 2,
+      "budget": 160,
+      "roots": [
+        "a8"
+      ],
+      "must": [
+        "a6",
+        "a7",
+        "a8"
+      ],
+      "why": "正文能放下，条数上限却无法同时覆盖开关、输入和断言。",
+      "panel": "completion",
+      "source": "python-06",
+      "target_chars": 114,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "a7",
+            "a9"
+          ],
+          "chars": 80,
+          "missing": [
+            "a6",
+            "a8"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "a7",
+            "a9"
+          ],
+          "chars": 80,
+          "missing": [
+            "a6",
+            "a8"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-migrate",
+      "kind": "dependent",
+      "query": "把 MIT 改成新 license 写法时，字段值和配套的 setuptools 下限各是多少？",
+      "limit": 2,
+      "budget": 80,
+      "roots": [
+        "l5"
+      ],
+      "must": [
+        "l4",
+        "l5"
+      ],
+      "why": "新版声明应配同一份快照的 setuptools 下限。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 48,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l5",
+            "l4"
+          ],
+          "chars": 48,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l4",
+            "l5"
+          ],
+          "chars": 48,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-before",
+      "kind": "dependent",
+      "query": "请复原迁移之前的 license 内联表及当时构建所用 setuptools 最低版本。",
+      "limit": 2,
+      "budget": 90,
+      "roots": [
+        "l2"
+      ],
+      "must": [
+        "l1",
+        "l2"
+      ],
+      "why": "要求旧表和旧下限，不能拼成跨版本组合。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 70,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l2",
+            "l1"
+          ],
+          "chars": 70,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l1",
+            "l2"
+          ],
+          "chars": 70,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-chain",
+      "kind": "dependent",
+      "query": "交接新版 license-files 文件清单，附上许可证写法和同步调整的构建依赖下限。",
+      "limit": 3,
+      "budget": 100,
+      "roots": [
+        "l6"
+      ],
+      "must": [
+        "l4",
+        "l5",
+        "l6"
+      ],
+      "why": "文件清单依赖新版声明，新版声明还需要同次变更后的 setuptools 要求。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 79,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l7",
+            "l5",
+            "l4"
+          ],
+          "chars": 84,
+          "missing": [
+            "l6"
+          ],
+          "complete": false,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l7",
+            "l5",
+            "l4"
+          ],
+          "chars": 84,
+          "missing": [
+            "l6"
+          ],
+          "complete": false,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-classifier",
+      "kind": "single",
+      "query": "原来 classifiers 中与 MIT 相关的整条分类字符串是什么？",
+      "limit": 2,
+      "budget": 90,
+      "roots": [
+        "l3"
+      ],
+      "must": [
+        "l3"
+      ],
+      "why": "旧版分类字符串独立于 license 字段的两种写法。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 56,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l5",
+            "l4"
+          ],
+          "chars": 48,
+          "missing": [
+            "l3"
+          ],
+          "complete": false,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l3",
+            "l9"
+          ],
+          "chars": 84,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-scm",
+      "kind": "single",
+      "query": "这里的 setuptools-scm 带哪个 extra，版本至少多高？",
+      "limit": 2,
+      "budget": 85,
+      "roots": [
+        "l7"
+      ],
+      "must": [
+        "l7"
+      ],
+      "why": "setuptools-scm 与 setuptools 是两个独立依赖。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 36,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l7",
+            "l8"
+          ],
+          "chars": 76,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l4",
+            "l8"
+          ],
+          "chars": 66,
+          "missing": [
+            "l7"
+          ],
+          "complete": false,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "license-tight",
+      "kind": "tight",
+      "query": "请将新版 license 声明与本次提交规定的构建工具下限一起列出。",
+      "limit": 2,
+      "budget": 42,
+      "roots": [
+        "l5"
+      ],
+      "must": [
+        "l4",
+        "l5"
+      ],
+      "why": "两条各自都能放下，合计超过本题字符上限，不能孤立给出新声明。",
+      "panel": "license",
+      "source": "toml-08",
+      "target_chars": 48,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "l1"
+          ],
+          "chars": 35,
+          "missing": [
+            "l4",
+            "l5"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "l1"
+          ],
+          "chars": 35,
+          "missing": [
+            "l4",
+            "l5"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    }
+  ]
+}

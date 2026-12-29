@@ -41,7 +41,13 @@ def _semantic(encoder, vectors, docs):
         mon.free_tool_id(tool)
 
     # Diagnostic magnitudes only. Ordering always comes from _local and rrf.
-    cosines = np.concatenate([vectors @ batch.T for batch in batches], axis=1)
+    cosines = np.concatenate(
+        [
+            np.concatenate([vectors[i : i + 1] @ batch.T for i in range(len(vectors))])
+            for batch in batches
+        ],
+        axis=1,
+    )
     fingerprint = hashlib.sha256(np.concatenate(batches).tobytes()).hexdigest()
     return orders, cosines, fingerprint
 
@@ -125,7 +131,7 @@ def run(reference=None):
             _compare(q, docs, vectors, single, batch, i, out["top_k"]) for i, q in enumerate(qs)
         ]
         comparisons = {}
-        for arm, name in (("baseline", "single"), ("reporelay", "batch")):
+        for arm, name in (("baseline", "single"), ("reporelay", "single")):
             comparisons[arm + "_matches"] = sum(
                 d[name + "_top_k"] == pair[arm]["top_k"][i]
                 for pair in load["rounds"]
@@ -149,11 +155,11 @@ def run(reference=None):
 def report(data):
     k = data["top_k"]
     lines = [
-        "### 实验 2 的独立诊断 · 哪些名次发生变化？",
+        "### 实验 2 的反事实检查 · 如果仍将问题拼批会怎样？",
         "",
-        "固定候选、文档批次、余弦矩阵形状和 BM25。两侧都只编码一遍文档，逐字节核对文档向量摘要。只改变问题的编码方式，一侧逐条编码后组成矩阵，另一侧直接拼批编码。本诊断不纳入计时。",
+        "固定候选、文档批次、逐行点积形状与 BM25。两侧都只编码一遍文档，逐字节核对文档向量摘要。对照问题单独编码与假设重新开启问题拼批。最后两列检验单独编码能否复现本轮主表的两种路径。本诊断不纳入计时。",
         "",
-        f"| 问数 | 问题向量变化 | Top-{k} 次序变化 | Top-{k} 集合变化 | 单编复现逐问 | 拼批复现批量 |",
+        f"| 问数 | 问题向量变化 | Top-{k} 次序变化 | Top-{k} 集合变化 | 单编复现逐问 | 单编复现文档复用 |",
         "| ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     example = None
@@ -176,7 +182,7 @@ def report(data):
         lo, hi = (d["details"][key]["fused_ranks"] for key in (a, b))
         lines += [
             "",
-            f"例如 {n} 问中的“{d['query']}”发生跨界换位。`{a}` 从第 {lo[0]} 名变为第 {lo[1]} 名，"
+            f"例如 {n} 问中的“{d['query']}”在反事实拼批时发生跨界换位。`{a}` 从第 {lo[0]} 名变为第 {lo[1]} 名，"
             f"`{b}` 从第 {hi[0]} 名变为第 {hi[1]} 名。两条记录的余弦相似度之差（前者减后者）"
             f"由 {ag:+.6f} 变为 {bg:+.6f}。名次来自 RRF 融合，不能仅从余弦差计算。",
         ]

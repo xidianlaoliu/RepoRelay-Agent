@@ -1,0 +1,1036 @@
+{
+  "fixture_sha256": "87fe242a79703018730f6d9fb011fbc3bdad048ecba7d7865d0c472e0b60dccd",
+  "model": {
+    "id": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781"
+  },
+  "summary": {
+    "bm25": {
+      "all": {
+        "hits": 21,
+        "total": 21
+      },
+      "dependent": {
+        "hits": 12,
+        "total": 12
+      },
+      "shared": {
+        "hits": 3,
+        "total": 3
+      },
+      "single": {
+        "hits": 9,
+        "total": 9
+      },
+      "tight": {
+        "hits": 3,
+        "total": 3
+      },
+      "missed": [],
+      "violations": []
+    },
+    "bge": {
+      "all": {
+        "hits": 21,
+        "total": 21
+      },
+      "dependent": {
+        "hits": 12,
+        "total": 12
+      },
+      "shared": {
+        "hits": 3,
+        "total": 3
+      },
+      "single": {
+        "hits": 9,
+        "total": 9
+      },
+      "tight": {
+        "hits": 3,
+        "total": 3
+      },
+      "missed": [],
+      "violations": []
+    }
+  },
+  "cases": [
+    {
+      "id": "uv-install",
+      "kind": "dependent",
+      "query": "给我 Windows 的 uv 独立安装命令和运行它的终端。",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "windows_install"
+      ],
+      "must": [
+        "windows_install",
+        "windows_terminal"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 89,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "windows_install",
+            "windows_terminal"
+          ],
+          "chars": 89,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "windows_install",
+            "windows_terminal"
+          ],
+          "chars": 89,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-activate",
+      "kind": "dependent",
+      "query": "Windows 装好 uv 后怎么创建并激活虚拟环境？",
+      "limit": 2,
+      "budget": 100,
+      "roots": [
+        "windows_activate"
+      ],
+      "must": [
+        "windows_activate",
+        "create"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 79,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "windows_activate",
+            "create"
+          ],
+          "chars": 79,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "create",
+            "windows_activate"
+          ],
+          "chars": 79,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-shell",
+      "kind": "dependent",
+      "query": "在 Linux 上从新建环境到 source 激活，分别敲什么？",
+      "limit": 3,
+      "budget": 90,
+      "roots": [
+        "unix_activate"
+      ],
+      "must": [
+        "unix_activate",
+        "create"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 82,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "unix_activate",
+            "create"
+          ],
+          "chars": 82,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "unix_activate",
+            "create"
+          ],
+          "chars": 82,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-both",
+      "kind": "shared",
+      "query": "请列出 uv venv 创建步骤和 Windows、Linux 两种激活命令。",
+      "limit": 3,
+      "budget": 155,
+      "roots": [
+        "windows_activate",
+        "unix_activate"
+      ],
+      "must": [
+        "windows_activate",
+        "unix_activate",
+        "create"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 130,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "unix_activate",
+            "create",
+            "windows_activate"
+          ],
+          "chars": 130,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "create",
+            "unix_activate",
+            "windows_activate"
+          ],
+          "chars": 130,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-history",
+      "kind": "single",
+      "query": "旧版 Windows 安装提示原文写了什么？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "windows_history"
+      ],
+      "must": [
+        "windows_history"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 35,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "windows_history",
+            "windows_terminal"
+          ],
+          "chars": 65,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "windows_history",
+            "windows_terminal"
+          ],
+          "chars": 65,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-edit",
+      "kind": "single",
+      "query": "我已有虚拟环境，本地项目可编辑安装是哪条命令？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "editable"
+      ],
+      "must": [
+        "editable"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 40,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "editable",
+            "create"
+          ],
+          "chars": 71,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "editable",
+            "create"
+          ],
+          "chars": 71,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-terminal",
+      "kind": "single",
+      "query": "Windows 独立安装示例指定了哪个终端？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "windows_terminal"
+      ],
+      "must": [
+        "windows_terminal"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 30,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "windows_terminal",
+            "windows_history"
+          ],
+          "chars": 65,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "windows_terminal",
+            "windows_install"
+          ],
+          "chars": 89,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "uv-tight",
+      "kind": "tight",
+      "query": "给我 Windows 的 uv 独立安装命令和运行它的终端。",
+      "limit": 2,
+      "budget": 70,
+      "roots": [
+        "windows_install"
+      ],
+      "must": [
+        "windows_install",
+        "windows_terminal"
+      ],
+      "panel": "uv",
+      "source": "markdown-00",
+      "target_chars": 89,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "windows_history",
+            "windows_terminal"
+          ],
+          "chars": 65,
+          "missing": [
+            "windows_install"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "unix_install",
+            "windows_terminal"
+          ],
+          "chars": 64,
+          "missing": [
+            "windows_install"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-default",
+      "kind": "dependent",
+      "query": "怎么构造 parser 并复现新版 test_custom_prog 的默认程序名断言？",
+      "limit": 2,
+      "budget": 120,
+      "roots": [
+        "default_prog"
+      ],
+      "must": [
+        "default_prog",
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 111,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "default_prog",
+            "parser_fixture"
+          ],
+          "chars": 111,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "default_prog",
+            "parser_fixture"
+          ],
+          "chars": 111,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-custom",
+      "kind": "dependent",
+      "query": "复现 test_custom_prog 从初始化到自定义程序名覆盖的完整断言。",
+      "limit": 3,
+      "budget": 190,
+      "roots": [
+        "set_prog"
+      ],
+      "must": [
+        "set_prog",
+        "default_prog",
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 169,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "set_prog",
+            "default_prog",
+            "parser_fixture"
+          ],
+          "chars": 169,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "default_prog",
+            "parser_fixture",
+            "set_prog"
+          ],
+          "chars": 169,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-file",
+      "kind": "dependent",
+      "query": "如何建 parser 并复现从 tests.txt 读取测试路径的断言？",
+      "limit": 3,
+      "budget": 130,
+      "roots": [
+        "parse_file"
+      ],
+      "must": [
+        "parse_file",
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 118,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "parse_file",
+            "parser_fixture"
+          ],
+          "chars": 118,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "parse_file",
+            "parser_fixture"
+          ],
+          "chars": 118,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-both",
+      "kind": "shared",
+      "query": "一起复现 test_group_ordering 和默认程序名断言，附上公共 fixture。",
+      "limit": 3,
+      "budget": 185,
+      "roots": [
+        "group_order",
+        "default_prog"
+      ],
+      "must": [
+        "group_order",
+        "default_prog",
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 162,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "default_prog",
+            "parser_fixture",
+            "group_order"
+          ],
+          "chars": 162,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "default_prog",
+            "parser_fixture",
+            "group_order"
+          ],
+          "chars": 162,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-history",
+      "kind": "single",
+      "query": "旧版 test_custom_prog 里，默认程序名是如何从 sys.argv 得出的？",
+      "limit": 2,
+      "budget": 130,
+      "roots": [
+        "old_prog"
+      ],
+      "must": [
+        "old_prog"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 60,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "old_prog",
+            "argument_dest"
+          ],
+          "chars": 113,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "old_prog",
+            "argument_dest"
+          ],
+          "chars": 113,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-help",
+      "kind": "single",
+      "query": "哪个测试检查默认没有帮助选项，解析 -h 会报什么异常？",
+      "limit": 2,
+      "budget": 130,
+      "roots": [
+        "no_help"
+      ],
+      "must": [
+        "no_help"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 57,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "no_help",
+            "argument_dest"
+          ],
+          "chars": 110,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "no_help",
+            "argument_dest"
+          ],
+          "chars": 110,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-fixture",
+      "kind": "single",
+      "query": "parser fixture 的构造参数是什么？",
+      "limit": 2,
+      "budget": 130,
+      "roots": [
+        "parser_fixture"
+      ],
+      "must": [
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 50,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "parser_fixture",
+            "no_help"
+          ],
+          "chars": 107,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "parser_fixture",
+            "parse_file"
+          ],
+          "chars": 118,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "parser-tight",
+      "kind": "tight",
+      "query": "复现 test_custom_prog 从初始化到自定义程序名覆盖的完整断言。",
+      "limit": 2,
+      "budget": 190,
+      "roots": [
+        "set_prog"
+      ],
+      "must": [
+        "set_prog",
+        "default_prog",
+        "parser_fixture"
+      ],
+      "panel": "parser",
+      "source": "python-00",
+      "target_chars": 169,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "default_prog",
+            "parser_fixture"
+          ],
+          "chars": 111,
+          "missing": [
+            "set_prog"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "default_prog",
+            "parser_fixture"
+          ],
+          "chars": 111,
+          "missing": [
+            "set_prog"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-opts",
+      "kind": "dependent",
+      "query": "迁移到新表后 addopts 怎么写？请同时给出表头。",
+      "limit": 2,
+      "budget": 95,
+      "roots": [
+        "options"
+      ],
+      "must": [
+        "options",
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 71,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "pytest_table",
+            "options"
+          ],
+          "chars": 71,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "pytest_table",
+            "options"
+          ],
+          "chars": 71,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-paths",
+      "kind": "dependent",
+      "query": "新配置里 testpaths 应该写在哪张表，包含哪些目录？",
+      "limit": 2,
+      "budget": 95,
+      "roots": [
+        "test_paths"
+      ],
+      "must": [
+        "test_paths",
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 75,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "pytest_table",
+            "test_paths"
+          ],
+          "chars": 75,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "pytest_table",
+            "test_paths"
+          ],
+          "chars": 75,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-files",
+      "kind": "dependent",
+      "query": "要沿用 pytest 的文件收集规则，给出 python_files 模式和新版表名。",
+      "limit": 3,
+      "budget": 100,
+      "roots": [
+        "file_patterns"
+      ],
+      "must": [
+        "file_patterns",
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 90,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "file_patterns",
+            "pytest_table"
+          ],
+          "chars": 90,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "file_patterns",
+            "pytest_table"
+          ],
+          "chars": 90,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-both",
+      "kind": "shared",
+      "query": "一起迁移 addopts 和 testpaths，告诉我新表头和两项的值。",
+      "limit": 3,
+      "budget": 125,
+      "roots": [
+        "options",
+        "test_paths"
+      ],
+      "must": [
+        "options",
+        "test_paths",
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 114,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "pytest_table",
+            "options",
+            "test_paths"
+          ],
+          "chars": 114,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "pytest_table",
+            "options",
+            "test_paths"
+          ],
+          "chars": 114,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-history",
+      "kind": "single",
+      "query": "旧版 addopts 字符串里有哪些参数？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "old_options"
+      ],
+      "must": [
+        "old_options"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 38,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "old_options",
+            "old_table"
+          ],
+          "chars": 80,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "old_options",
+            "old_table"
+          ],
+          "chars": 80,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-python",
+      "kind": "single",
+      "query": "项目本身最低支持的 Python 版本是多少？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "python_version"
+      ],
+      "must": [
+        "python_version"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 41,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "python_version",
+            "ruff"
+          ],
+          "chars": 88,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "python_version",
+            "ruff"
+          ],
+          "chars": 88,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-header",
+      "kind": "single",
+      "query": "迁移后的 pytest 配置表头叫什么？",
+      "limit": 2,
+      "budget": 110,
+      "roots": [
+        "pytest_table"
+      ],
+      "must": [
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 32,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "pytest_table",
+            "old_table"
+          ],
+          "chars": 74,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "pytest_table",
+            "old_table"
+          ],
+          "chars": 74,
+          "missing": [],
+          "complete": true,
+          "violations": []
+        }
+      }
+    },
+    {
+      "id": "config-tight",
+      "kind": "tight",
+      "query": "迁移到新表后 addopts 怎么写？请同时给出表头。",
+      "limit": 2,
+      "budget": 55,
+      "roots": [
+        "options"
+      ],
+      "must": [
+        "options",
+        "pytest_table"
+      ],
+      "panel": "config",
+      "source": "toml-00",
+      "target_chars": 71,
+      "explicit_matches": true,
+      "result": {
+        "bm25": {
+          "selected": [
+            "pytest_table"
+          ],
+          "chars": 32,
+          "missing": [
+            "options"
+          ],
+          "complete": null,
+          "violations": []
+        },
+        "bge": {
+          "selected": [
+            "pytest_table"
+          ],
+          "chars": 32,
+          "missing": [
+            "options"
+          ],
+          "complete": null,
+          "violations": []
+        }
+      }
+    }
+  ]
+}

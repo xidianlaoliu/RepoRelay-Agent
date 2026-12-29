@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-labelledby="title desc">
+<title id="title">同一份排序，两个名额</title>
+<desc id="desc">文档预览案例中，日报先占用一个名额，命令与依赖装不下。新版选择已覆盖查询词的完整组合。</desc>
+<style>text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.caps{font-family:"Avenir Next",Arial,sans-serif;letter-spacing:1.75px}.mono{font-family:Menlo,Consolas,monospace}</style>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#076D65" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#53758B" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="1" y="1" width="1078" height="618" rx="18" fill="#F7FAFC" stroke="#D7E2E9" stroke-width="1.6"/>
+<g transform="translate(34 30) scale(1.48)">
+<path d="M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5" fill="none" stroke="#076D65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="84" y="59" text-anchor="start" font-size="33" font-weight="700" fill="#132D42">RepoRelay</text>
+<text x="277" y="59" font-size="28" font-weight="600" text-anchor="start" fill="#132D42"> /  有限预算下的材料选择</text>
+<text x="1040" y="55" font-size="18" font-weight="500" text-anchor="end" fill="#425F73">docs.needs_one</text>
+<rect x="34" y="89" width="1012" height="68" rx="12" fill="#132D42" stroke="#132D42" stroke-width="1.6"/>
+<text x="59" y="131" font-size="23" font-weight="600" text-anchor="start" fill="white">查询  ·  文档预览</text>
+<text x="1020" y="131" font-size="20" font-weight="500" text-anchor="end" fill="#D8EBF3">最多 2 条记忆    /    两种策略共用同一份排序</text>
+<rect x="34" y="182" width="241" height="107" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="52" y="215" font-size="18" font-weight="700" text-anchor="start" fill="#076D65">01</text>
+<text x="52" y="246" font-size="21" font-weight="600" text-anchor="start" fill="#132D42">文档预览日报</text>
+<text x="52" y="273" font-size="17" font-weight="500" text-anchor="start" fill="#425F73">独立记录</text>
+<rect x="291" y="182" width="241" height="107" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="309" y="215" font-size="18" font-weight="700" text-anchor="start" fill="#076D65">02</text>
+<text x="309" y="246" font-size="21" font-weight="600" text-anchor="start" fill="#132D42">mkdocs serve</text>
+<text x="309" y="273" font-size="17" font-weight="500" text-anchor="start" fill="#425F73">命令，依赖第 4 条</text>
+<rect x="548" y="182" width="241" height="107" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="566" y="215" font-size="18" font-weight="700" text-anchor="start" fill="#076D65">03</text>
+<text x="566" y="246" font-size="21" font-weight="600" text-anchor="start" fill="#132D42">仓库变更日志</text>
+<text x="566" y="273" font-size="17" font-weight="500" text-anchor="start" fill="#425F73">独立记录</text>
+<rect x="805" y="182" width="241" height="107" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="823" y="215" font-size="18" font-weight="700" text-anchor="start" fill="#076D65">04</text>
+<text x="823" y="246" font-size="21" font-weight="600" text-anchor="start" fill="#132D42">配置只读示例数据</text>
+<text x="823" y="273" font-size="17" font-weight="500" text-anchor="start" fill="#425F73">必需前提</text>
+<path d="M280 290v43" fill="none" stroke="#53758B" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M800 290v43" fill="none" stroke="#53758B" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="34" y="337" width="493" height="192" rx="12" fill="#EDF3F7" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="58" y="382" font-size="23" font-weight="600" text-anchor="start" fill="#425F73">原策略  ·  按名次依次放入</text>
+<rect x="58" y="402" width="215" height="57" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="165" y="438" font-size="20" font-weight="600" text-anchor="middle" fill="#425F73">01   预览日报</text>
+<rect x="288" y="402" width="215" height="57" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="395" y="438" font-size="20" font-weight="600" text-anchor="middle" fill="#425F73">03   变更日志</text>
+<text x="58" y="498" font-size="19" font-weight="500" text-anchor="start" fill="#132D42">只剩 1 个名额，命令和前提一起被跳过。</text>
+<rect x="553" y="337" width="493" height="192" rx="12" fill="#E4F5F1" stroke="#9FCFC4" stroke-width="1.6"/>
+<text x="577" y="382" font-size="23" font-weight="600" text-anchor="start" fill="#076D65">新策略  ·  先检查替换代价</text>
+<rect x="577" y="402" width="215" height="57" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="684" y="438" font-size="20" font-weight="600" text-anchor="middle" fill="#076D65">02   预览命令</text>
+<rect x="807" y="402" width="215" height="57" rx="12" fill="white" stroke="#CBDCE6" stroke-width="1.6"/>
+<text x="914" y="438" font-size="20" font-weight="600" text-anchor="middle" fill="#076D65">04   只读配置</text>
+<text x="577" y="498" font-size="19" font-weight="500" text-anchor="start" fill="#132D42">替换日报后，查询词仍被覆盖，前提齐备。</text>
+<text x="540" y="580" font-size="21" font-weight="500" text-anchor="middle" fill="#425F73">如果明确查询“文档预览日报”，保留日报。若预算连整组都放不下，禁止只发命令。</text>
+</svg>

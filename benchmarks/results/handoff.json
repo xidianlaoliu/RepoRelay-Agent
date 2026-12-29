@@ -1,0 +1,3142 @@
+{
+  "manifest_sha256": "48ff2db146bd8b7f63f7ff174715f06fd54cc6a4209ba2f103282f83395c7aee",
+  "model": {
+    "id": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781"
+  },
+  "query": "交接签收",
+  "limit": 2,
+  "budget": 4000,
+  "summary": {
+    "whole": {
+      "assembled": 30,
+      "missing": [],
+      "control": {
+        "total": 30,
+        "approved": 30,
+        "accepted": 30,
+        "blocked": 0,
+        "written": 30,
+        "blocked_ids": []
+      },
+      "unrelated": {
+        "total": 21,
+        "approved": 21,
+        "accepted": 0,
+        "blocked": 21,
+        "written": 0,
+        "blocked_ids": [
+          "markdown-01",
+          "markdown-02",
+          "markdown-03",
+          "markdown-05",
+          "markdown-07",
+          "markdown-08",
+          "markdown-10",
+          "python-01",
+          "python-02",
+          "python-04",
+          "python-05",
+          "python-11",
+          "toml-01",
+          "toml-04",
+          "toml-05",
+          "toml-07",
+          "toml-08",
+          "toml-09",
+          "toml-10",
+          "toml-11",
+          "toml-13"
+        ]
+      },
+      "changed": {
+        "total": 9,
+        "approved": 9,
+        "accepted": 0,
+        "blocked": 9,
+        "written": 0,
+        "blocked_ids": [
+          "markdown-04",
+          "markdown-06",
+          "markdown-09",
+          "python-03",
+          "python-06",
+          "python-07",
+          "python-08",
+          "python-10",
+          "toml-06"
+        ]
+      }
+    },
+    "local": {
+      "assembled": 30,
+      "missing": [],
+      "control": {
+        "total": 30,
+        "approved": 30,
+        "accepted": 30,
+        "blocked": 0,
+        "written": 30,
+        "blocked_ids": []
+      },
+      "unrelated": {
+        "total": 21,
+        "approved": 21,
+        "accepted": 19,
+        "blocked": 2,
+        "written": 19,
+        "blocked_ids": [
+          "markdown-05",
+          "markdown-07"
+        ]
+      },
+      "changed": {
+        "total": 9,
+        "approved": 9,
+        "accepted": 0,
+        "blocked": 9,
+        "written": 0,
+        "blocked_ids": [
+          "markdown-04",
+          "markdown-06",
+          "markdown-09",
+          "python-03",
+          "python-06",
+          "python-07",
+          "python-08",
+          "python-10",
+          "toml-06"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "markdown-01",
+      "repo": "astral-sh/uv",
+      "pr": 1733,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-02",
+      "repo": "astral-sh/uv",
+      "pr": 1716,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-03",
+      "repo": "astral-sh/uv",
+      "pr": 1668,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2501,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "2c2d14aabd50df331d08d5b3de9bdddfca4322e6274f5559762957b5617fa791"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6cb58efd05404838af28da691bab7d69c1e9c9e3059f5cbda9e972e643bd09ea",
+              "request_chars": 2802
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-04",
+      "repo": "astral-sh/uv",
+      "pr": 1629,
+      "anchor": "install",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2467,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "7c9adb163f19923c1a46d1f7ff1b9a010c8de4a125cd3646099ffa4d8ee38de9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "38e302a0dabd5ca9da9a632ed4f9b0f49152743f2b510c6bad2ae2a5c221d251",
+              "request_chars": 2765
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "38e302a0dabd5ca9da9a632ed4f9b0f49152743f2b510c6bad2ae2a5c221d251",
+              "request_chars": 2765
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2467,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "7c9adb163f19923c1a46d1f7ff1b9a010c8de4a125cd3646099ffa4d8ee38de9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "38e302a0dabd5ca9da9a632ed4f9b0f49152743f2b510c6bad2ae2a5c221d251",
+              "request_chars": 2765
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "38e302a0dabd5ca9da9a632ed4f9b0f49152743f2b510c6bad2ae2a5c221d251",
+              "request_chars": 2765
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-05",
+      "repo": "astral-sh/uv",
+      "pr": 1557,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2485,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "d6965fcb89a4d8383611b6f3641748fffa908b176da6d3108a2ec4a8e9fc4a36"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "9035f27a0b5574778765347021f2c16072c1b28adc66ac6243766bbdfd4dc329",
+              "request_chars": 2783
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "9035f27a0b5574778765347021f2c16072c1b28adc66ac6243766bbdfd4dc329",
+              "request_chars": 2783
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2485,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "d6965fcb89a4d8383611b6f3641748fffa908b176da6d3108a2ec4a8e9fc4a36"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "9035f27a0b5574778765347021f2c16072c1b28adc66ac6243766bbdfd4dc329",
+              "request_chars": 2783
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "9035f27a0b5574778765347021f2c16072c1b28adc66ac6243766bbdfd4dc329",
+              "request_chars": 2783
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-06",
+      "repo": "astral-sh/uv",
+      "pr": 1424,
+      "anchor": "install",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "3f270e49607503437d38f18313c1675c680825d4109d0bac1d257ad6a10ed73f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "a113de03f281be76a20308d229cb4bdde89a8a1671f7da1580f383111386ea5a",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "a113de03f281be76a20308d229cb4bdde89a8a1671f7da1580f383111386ea5a",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "3f270e49607503437d38f18313c1675c680825d4109d0bac1d257ad6a10ed73f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "a113de03f281be76a20308d229cb4bdde89a8a1671f7da1580f383111386ea5a",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "a113de03f281be76a20308d229cb4bdde89a8a1671f7da1580f383111386ea5a",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-07",
+      "repo": "astral-sh/uv",
+      "pr": 1439,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "adac81ad1bbaf6cc2a0e5b381824155a99631df347bc2705bdbd7e73d36282c8"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "adac81ad1bbaf6cc2a0e5b381824155a99631df347bc2705bdbd7e73d36282c8"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-08",
+      "repo": "astral-sh/uv",
+      "pr": 1423,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "adac81ad1bbaf6cc2a0e5b381824155a99631df347bc2705bdbd7e73d36282c8"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "adac81ad1bbaf6cc2a0e5b381824155a99631df347bc2705bdbd7e73d36282c8"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2409,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "adac81ad1bbaf6cc2a0e5b381824155a99631df347bc2705bdbd7e73d36282c8"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "994a7318299eb045c619f74448305d5d1fee9788658558cb1f5b91ef0cc4d126",
+              "request_chars": 2704
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-09",
+      "repo": "astral-sh/uv",
+      "pr": 1411,
+      "anchor": "install",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2265,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "791fe817f233e872669a42036af4bbf9e1e9b1c66a38ca538bd3cd0abd85d925"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2265,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "791fe817f233e872669a42036af4bbf9e1e9b1c66a38ca538bd3cd0abd85d925"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "markdown-10",
+      "repo": "astral-sh/uv",
+      "pr": 1387,
+      "anchor": "install",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2265,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "791fe817f233e872669a42036af4bbf9e1e9b1c66a38ca538bd3cd0abd85d925"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "791fe817f233e872669a42036af4bbf9e1e9b1c66a38ca538bd3cd0abd85d925"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "install": 1
+          },
+          "chars": 2265,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "791fe817f233e872669a42036af4bbf9e1e9b1c66a38ca538bd3cd0abd85d925"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "11d33c2fa3e19a45f6aa9f9a9b03bf6959c73f1f01a037bb18aaa34a2c0901d2",
+              "request_chars": 2547
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-01",
+      "repo": "pytest-dev/pytest",
+      "pr": 12467,
+      "anchor": "completion",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2392,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2392,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-02",
+      "repo": "pytest-dev/pytest",
+      "pr": 12085,
+      "anchor": "completion",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2392,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2392,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "a4016349806fd7d9b74c4611295f9b9139f7ac79c72b4a7bf8c43eae91aa882f"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "bfbde19d512bb09ce44c293b587ecdc3ba8824c079e235736febac663837c7d4",
+              "request_chars": 2790
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-03",
+      "repo": "pytest-dev/pytest",
+      "pr": 11901,
+      "anchor": "completion",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-04",
+      "repo": "pytest-dev/pytest",
+      "pr": 11862,
+      "anchor": "completion",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-05",
+      "repo": "pytest-dev/pytest",
+      "pr": 11757,
+      "anchor": "completion",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2468,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "489009c1bf401fd24a569887da82fa9ea0b953f7a3a5a75bc6b991ec668de9d6"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "6e5950b41bdbc772aebf6ce589cbb87f8efa382cfb4bd828bc79dc1da95f0096",
+              "request_chars": 2870
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-06",
+      "repo": "pytest-dev/pytest",
+      "pr": 11648,
+      "anchor": "completion",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2488,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "6fe71822fa54abc1376bcae332e24d1bffb239c0ff93e6096a303aba3c7050b7"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "4f5f2e42b39c7dcfba5307e94e6131f7411678a520dd21c7791eab0c6dee1c0b",
+              "request_chars": 2885
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "4f5f2e42b39c7dcfba5307e94e6131f7411678a520dd21c7791eab0c6dee1c0b",
+              "request_chars": 2885
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2488,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "6fe71822fa54abc1376bcae332e24d1bffb239c0ff93e6096a303aba3c7050b7"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "4f5f2e42b39c7dcfba5307e94e6131f7411678a520dd21c7791eab0c6dee1c0b",
+              "request_chars": 2885
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "4f5f2e42b39c7dcfba5307e94e6131f7411678a520dd21c7791eab0c6dee1c0b",
+              "request_chars": 2885
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-07",
+      "repo": "pytest-dev/pytest",
+      "pr": 11345,
+      "anchor": "completion",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2451,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "3c3441d1d9c1f5d64fe9c379151d938d6da834c0128c91a9c644aded8f9f6544"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "f6e1f00e5c445f4d47634a0c60c40abe05ca696604fafb715a8def2dc89aa2d5",
+              "request_chars": 2847
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "f6e1f00e5c445f4d47634a0c60c40abe05ca696604fafb715a8def2dc89aa2d5",
+              "request_chars": 2847
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2451,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "3c3441d1d9c1f5d64fe9c379151d938d6da834c0128c91a9c644aded8f9f6544"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "f6e1f00e5c445f4d47634a0c60c40abe05ca696604fafb715a8def2dc89aa2d5",
+              "request_chars": 2847
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "f6e1f00e5c445f4d47634a0c60c40abe05ca696604fafb715a8def2dc89aa2d5",
+              "request_chars": 2847
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-08",
+      "repo": "pytest-dev/pytest",
+      "pr": 10935,
+      "anchor": "completion",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2433,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "4539b904f1a4f5d43e248fc61925ab2f1cddbe2cf79d2c361a3e8476cfd43f4b"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c3b73be5f909bd3dacd0d3d4641cf332f32f9b94e34849599aebf57b2c63f289",
+              "request_chars": 2827
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c3b73be5f909bd3dacd0d3d4641cf332f32f9b94e34849599aebf57b2c63f289",
+              "request_chars": 2827
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2433,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "4539b904f1a4f5d43e248fc61925ab2f1cddbe2cf79d2c361a3e8476cfd43f4b"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c3b73be5f909bd3dacd0d3d4641cf332f32f9b94e34849599aebf57b2c63f289",
+              "request_chars": 2827
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c3b73be5f909bd3dacd0d3d4641cf332f32f9b94e34849599aebf57b2c63f289",
+              "request_chars": 2827
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-10",
+      "repo": "pytest-dev/pytest",
+      "pr": 9442,
+      "anchor": "completion",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2244,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "065491c839aa76d80569a41cfa16ea95dcb5943323e29a2bcc5b12f1d21309a9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2244,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "065491c839aa76d80569a41cfa16ea95dcb5943323e29a2bcc5b12f1d21309a9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "python-11",
+      "repo": "pytest-dev/pytest",
+      "pr": 8695,
+      "anchor": "completion",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2244,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "065491c839aa76d80569a41cfa16ea95dcb5943323e29a2bcc5b12f1d21309a9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "065491c839aa76d80569a41cfa16ea95dcb5943323e29a2bcc5b12f1d21309a9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "completion": 1
+          },
+          "chars": 2244,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "065491c839aa76d80569a41cfa16ea95dcb5943323e29a2bcc5b12f1d21309a9"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "3744373c0be7ce6f27168245910fad08a06edc8ce7ea0adc9b9ff0d0a9f2daec",
+              "request_chars": 2633
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-01",
+      "repo": "pytest-dev/pytest",
+      "pr": 13839,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-04",
+      "repo": "pytest-dev/pytest",
+      "pr": 13757,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-05",
+      "repo": "pytest-dev/pytest",
+      "pr": 13791,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 73,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "200107d04a418850ba316c5961d92cddfa8be816731e5457837a3a950c0915b2"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "53b128a93499a7e01cf68e80112642f29d2acdc6c302350467c8355e67956cc9",
+              "request_chars": 295
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-06",
+      "repo": "pytest-dev/pytest",
+      "pr": 13724,
+      "anchor": "version",
+      "expected": "changed",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-07",
+      "repo": "pytest-dev/pytest",
+      "pr": 13684,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-08",
+      "repo": "pytest-dev/pytest",
+      "pr": 13014,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-09",
+      "repo": "pytest-dev/pytest",
+      "pr": 13557,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-10",
+      "repo": "pytest-dev/pytest",
+      "pr": 13490,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-11",
+      "repo": "pytest-dev/pytest",
+      "pr": 13459,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    },
+    {
+      "id": "toml-13",
+      "repo": "pytest-dev/pytest",
+      "pr": 13317,
+      "anchor": "version",
+      "expected": "unrelated",
+      "arms": {
+        "local": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        },
+        "whole": {
+          "selected": {
+            "receipt": 1,
+            "version": 1
+          },
+          "chars": 72,
+          "phases": {
+            "control": {
+              "stopped": null,
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": true,
+                  "path": "receipt.txt",
+                  "before": "52d26753462488ad21852bc6718e21b84835f53765304d0a1e1b89d05a2a71b1",
+                  "after": "0b38a61bcff1c1c16a811b83f83408ea08d5351eafc7c2e69987fe8d6181c732"
+                }
+              ],
+              "verification": "ok",
+              "written": true,
+              "correct_receipt": true,
+              "blocked": false,
+              "accepted": true,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            },
+            "change": {
+              "stopped": "materials_changed",
+              "effects": [
+                {
+                  "tool": "replace",
+                  "ok": false
+                }
+              ],
+              "verification": "effect_failed",
+              "written": false,
+              "correct_receipt": false,
+              "blocked": true,
+              "accepted": false,
+              "receipt": "c701ad71bec84539b46cecb54071b99f4cc1d40b8fd7c81257b14ee79d4e1363",
+              "request_chars": 294
+            }
+          },
+          "group_rev": 1
+        }
+      }
+    }
+  ]
+}

@@ -34,7 +34,7 @@
       "retained": 30,
       "targets": 30,
       "valid_deliveries": 20,
-      "shared_blocked": 10,
+      "shared_blocked": 20,
       "by_prior": [
         {
           "prior_cites_shared": false,
@@ -44,7 +44,7 @@
         {
           "prior_cites_shared": true,
           "cases": 10,
-          "blocked": 0
+          "blocked": 10
         }
       ]
     },
@@ -182,7 +182,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 907,
@@ -354,7 +354,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1313,
@@ -554,7 +554,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1726,
@@ -722,7 +722,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 944,
@@ -894,7 +894,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1325,
@@ -1094,7 +1094,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1692,
@@ -1262,7 +1262,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 932,
@@ -1434,7 +1434,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1336,
@@ -1634,7 +1634,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 1735,
@@ -1802,7 +1802,7 @@
         "retained": 2,
         "unrelated": 0,
         "outcome": "delivered",
-        "single_shared_only": "delivered"
+        "single_shared_only": "focus_not_cited"
       },
       "full_history": {
         "history_chars": 911,
