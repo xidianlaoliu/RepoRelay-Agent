@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import DummyHistory, InMemoryHistory
 
+from .audit import AuditError
 from .limits import Stopped
 from .privacy import encode, require_safe
 from .privacy import visible as _visible
@@ -113,6 +114,8 @@ async def repl(
             print_output("已取消输入。")
         except ProviderError as exc:
             print_output(f"本轮模型请求失败（{_visible(str(exc))}）")
+        except AuditError:
+            raise
         except Stopped as exc:
             print_output(f"本轮已停止（{_visible(str(exc))}）")
         except TimeoutError:

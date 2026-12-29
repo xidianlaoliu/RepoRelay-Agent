@@ -5,7 +5,7 @@ import asyncio
 import os
 import sqlite3
 import sys
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from functools import partial
 from importlib.metadata import version
 from pathlib import Path
@@ -14,6 +14,7 @@ from typing import NoReturn
 from pydantic import ValidationError
 
 from . import console, credentials, memory_cli
+from .audit import Audit
 from .briefing import Briefing, Topic, export
 from .coding import Assistant
 from .demo import tour
@@ -59,6 +60,9 @@ def parser():
     top.add_argument("--version", action="version", version="%(prog)s " + version("reporelay"))
     top.add_argument("--root", type=Path, default=Path.cwd(), help="工作区根目录")
     top.add_argument("--state", type=Path, help="独立私有数据目录，默认遵循 XDG_STATE_HOME")
+    top.add_argument(
+        "--audit", action="store_true", help="在项目私有状态目录追加操作元数据，不保留正文"
+    )
     top.add_argument("--profile", default="dev")
     top.add_argument("--env", default="local")
     top.add_argument("--semantic", type=Path, help="可信 ONNX 目录，默认只在本机做词法检索")
@@ -180,9 +184,17 @@ def parser():
     return top
 
 
+def _emit(args, event, **fields):
+    if args.audit_log:
+        args.audit_log.emit(dict(event=event, **fields))
+
+
 def _run(args):
     def event(row):
-        print(encode(row), file=sys.stderr, flush=True)
+        if args.audit_log:
+            args.audit_log.emit(row)
+        if args.trace:
+            print(encode(row), file=sys.stderr, flush=True)
 
     return Run(
         Limits(
@@ -194,7 +206,7 @@ def _run(args):
             args.output,
             args.tokens,
         ),
-        event if args.trace else None,
+        event if args.trace or args.audit_log else None,
     )
 
 
@@ -210,35 +222,51 @@ async def _online(args):
             print("模型连接关闭失败，操作可能已成功，请检查回执。", file=sys.stderr)
 
 
-async def _approval(detail):
-    if not await console.approve(detail):
+async def _approval(args, name, detail):
+    allowed = await console.approve(detail)
+    _emit(args, "approval", name=name, ok=allowed)
+    if not allowed:
         raise Stopped("approval_denied")
 
 
+@contextmanager
+def _effect(args, name):
+    _emit(args, "effect_start", name=name)
+    outcome = {"ok": True}
+    try:
+        yield outcome
+    except BaseException:
+        outcome["ok"] = False
+        raise
+    finally:
+        _emit(args, "effect_end", name=name, ok=outcome["ok"])
+
+
 @asynccontextmanager
-async def _channel(argv, http=None):
+async def _channel(args, argv, http=None):
+    if http is None and argv is None:
+        yield None
+        return
+    from .mcp_io import remote, remote_http, validate_http_url
+
     if http is not None:
         if argv:
             raise ValueError("MCP 只能选择一种连接方式")
-        from .mcp_io import remote_http, validate_http_url
-
         endpoint = validate_http_url(http)
-        await _approval("连接本机 MCP HTTP 服务并提供该服务的独立口令\n" + endpoint)
-        async with remote_http(endpoint) as channel:
+        await _approval(
+            args, "mcp_start", "连接本机 MCP HTTP 服务并提供该服务的独立口令\n" + endpoint
+        )
+        connection = remote_http(endpoint)
+    else:
+        if argv and argv[0] == "--":
+            argv = argv[1:]
+        if not argv:
+            raise ValueError("请提供可信 MCP 服务的绝对路径和启动参数")
+        await _approval(args, "mcp_start", "启动本机 MCP 进程（非沙箱）\n" + encode(argv))
+        connection = remote(argv)
+    with _effect(args, "mcp_start"):
+        async with connection as channel:
             yield channel
-        return
-    if argv is None:
-        yield None
-        return
-    from .mcp_io import remote
-
-    if argv and argv[0] == "--":
-        argv = argv[1:]
-    if not argv:
-        raise ValueError("请提供可信 MCP 服务的绝对路径和启动参数")
-    await _approval("启动本机 MCP 进程（非沙箱）\n" + encode(argv))
-    async with remote(argv) as channel:
-        yield channel
 
 
 async def _chat(project, args, pinned):
@@ -246,7 +274,7 @@ async def _chat(project, args, pinned):
         raise ValueError("指定交接组时请使用无会话的单次 chat 问题")
     if (args.mcp is not None or args.mcp_http is not None) and not args.write:
         raise ValueError("MCP 工具需要 --write 及逐次人工确认")
-    async with _channel(args.mcp, args.mcp_http) as channel:
+    async with _channel(args, args.mcp, args.mcp_http) as channel:
 
         async def submit(question, session):
             run = _run(args)
@@ -387,25 +415,35 @@ async def _ops(project, args):
     w = project.workspace
     match args.command:
         case "shell":
-            await _approval("执行本机命令（非沙箱）\n" + encode(args.script))
-            return await w.run(args.script, args.timeout)
+            await _approval(args, "shell", "执行本机命令（非沙箱）\n" + encode(args.script))
+            with _effect(args, "shell") as outcome:
+                output = await w.run(args.script, args.timeout)
+                outcome["ok"] = output.startswith("exit=0\n")
+                return output
         case "edit":
             patch = w.prepare(args.path, args.before, args.after)
             if not args.apply:
                 return patch.diff
-            await _approval("批准文件修改\n" + patch.diff)
-            return w.apply(patch)
+            await _approval(args, "edit", "批准文件修改\n" + patch.diff)
+            with _effect(args, "edit"):
+                return w.apply(patch)
         case "undo":
             identifier(args.ticket)
-            await _approval("恢复这次编辑，若当时是新建文件将删除该文件\n" + args.ticket)
-            return w.restore(args.ticket)
+            await _approval(
+                args, "undo", "恢复这次编辑，若当时是新建文件将删除该文件\n" + args.ticket
+            )
+            with _effect(args, "undo"):
+                return w.restore(args.ticket)
         case "mcp":
-            async with _channel(args.argv, args.http) as channel:
+            async with _channel(args, args.argv, args.http) as channel:
                 if not args.invoke:
                     return await channel.list_tools()
                 parameters = arguments(args.args)
-                await _approval("调用外部工具\n" + encode([args.invoke, parameters]))
-                return await channel.invoke(args.invoke, parameters)
+                await _approval(
+                    args, "mcp_invoke", "调用外部工具\n" + encode([args.invoke, parameters])
+                )
+                with _effect(args, "mcp_invoke"):
+                    return await channel.invoke(args.invoke, parameters)
         case _:
             return await _agent(project, args)
 
@@ -426,6 +464,38 @@ def dispatch(args):
         postgres=args.pgvector,
         redis=args.redis,
     )
+    args.audit_log = Audit(p.folder, args.command) if args.audit else None
+    _emit(args, "command_start")
+    status = "failed"
+    try:
+        result = _dispatch_project(p, args)
+        status = "ok"
+        if args.command == "shell" and not result.startswith("exit=0\n"):
+            status = "failed"
+        if isinstance(result, dict) and result.get("status") in (
+            "partial",
+            "abstained",
+            "missing",
+            "expired",
+            "stale",
+            "dropped",
+        ):
+            status = result["status"]
+        return result
+    except (KeyboardInterrupt, EOFError, asyncio.CancelledError):
+        status = "cancelled"
+        raise
+    except TimeoutError:
+        status = "timeout"
+        raise
+    except Stopped as exc:
+        status = "denied" if str(exc) == "approval_denied" else "stopped"
+        raise
+    finally:
+        _emit(args, "command_end", status=status)
+
+
+def _dispatch_project(p, args):
     if hasattr(args, "memory_action"):
         with p.evidence.batch():
             return args.memory_action(args, p.book, p.evidence)

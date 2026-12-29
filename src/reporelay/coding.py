@@ -4,6 +4,7 @@ import asyncio
 import json
 import shlex
 from collections.abc import Awaitable, Callable
+from contextlib import contextmanager
 from hashlib import sha256
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -299,57 +300,64 @@ class Assistant:
 
         # Only host code creates verification evidence. Register an attempt after approval,
         # before starting I/O, so an interrupted operation never looks successful.
-        def begin():
+        @contextmanager
+        def effect():
+            self.run.log("effect_start", name=action.name)
             record = {"tool": action.name, "ok": False}
             if effects is not None:
                 effects.append(record)
-            return record
+            try:
+                self.run.remaining()
+                recheck()
+                self.run.remaining()
+                yield record
+            finally:
+                self.run.log("effect_end", name=action.name, ok=record["ok"])
 
         match action.name:
             case "consult":
                 return await self.chat(args["question"], role="research")
             case "replace":
                 patch = w.prepare(**args)
-                await self._consent("修改文件\n" + patch.diff, recheck)
-                record = begin()
-                receipt = w.apply(patch)
-                record.update(
-                    path=patch.path,
-                    before=sha256(patch.old.text.encode()).hexdigest() if patch.old else None,
-                    after=sha256(patch.new.encode()).hexdigest(),
-                    ok=True,
-                )
+                await self._consent(action.name, "修改文件\n" + patch.diff)
+                with effect() as record:
+                    receipt = w.apply(patch)
+                    record.update(
+                        path=patch.path,
+                        before=sha256(patch.old.text.encode()).hexdigest() if patch.old else None,
+                        after=sha256(patch.new.encode()).hexdigest(),
+                        ok=True,
+                    )
                 return receipt
             case "shell":
                 await self._consent(
+                    action.name,
                     "执行 Shell（非沙箱）\n" + shlex.join(["/bin/sh", "-c", args["command"]]),
-                    recheck,
                 )
-                record = begin()
-                receipt = await w.run(**args)
-                # The host writes the exit code on the first line, before untrusted output.
-                code = int(receipt.partition("\n")[0].removeprefix("exit="))
-                record.update(
-                    exit_code=code,
-                    command_sha256=sha256(args["command"].encode()).hexdigest(),
-                    ok=code == 0,
-                )
+                with effect() as record:
+                    receipt = await w.run(**args)
+                    # The host writes the exit code on the first line, before untrusted output.
+                    code = int(receipt.partition("\n")[0].removeprefix("exit="))
+                    record.update(
+                        exit_code=code,
+                        command_sha256=sha256(args["command"].encode()).hexdigest(),
+                        ok=code == 0,
+                    )
                 return receipt
             case "remote":
                 if not any(t["name"] == args["name"] for t in await self.channel.list_tools()):
                     raise ValueError("未知的外部工具")
-                await self._consent("调用外部 MCP 工具\n" + encode(args), recheck)
-                record = begin()
-                receipt = await self.channel.invoke(**args)
-                record["ok"] = True
+                await self._consent(action.name, "调用外部 MCP 工具\n" + encode(args))
+                with effect() as record:
+                    receipt = await self.channel.invoke(**args)
+                    record["ok"] = True
                 return receipt
             case _:
                 return self._read(action.name, args, ctx)
 
-    async def _consent(self, detail: str, recheck: Callable[[], None]):
+    async def _consent(self, name: str, detail: str):
         require_safe(detail)
-        if self.approve is None or not await self.approve(detail):
+        allowed = self.approve is not None and await self.approve(detail)
+        self.run.log("approval", name=name, ok=allowed)
+        if not allowed:
             raise Stopped("approval_denied")
-        self.run.remaining()
-        recheck()
-        self.run.remaining()
