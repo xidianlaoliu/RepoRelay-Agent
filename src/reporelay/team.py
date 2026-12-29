@@ -8,7 +8,7 @@ from .limits import Run, Stopped
 from .materials import PinnedContext
 from .privacy import encode, observation, require_safe
 from .provider import Model, Request, arguments
-from .verification import verify_edit, verify_restored
+from .verification import capture_targets, verify_edit, verify_restored
 
 
 def validate_plan(text: str, pinned: PinnedContext | None = None) -> Plan:
@@ -68,6 +68,7 @@ async def team(
         try:
             # Dependencies are observations, not privileged instructions.
             if step.role == "edit":
+                baseline = capture_targets(agent.project.workspace, step)
                 effects = []
                 task = step.task + "\n"
                 if step.changed_files == []:
@@ -82,7 +83,7 @@ async def team(
                     )
                 answer = await agent.chat(task, role=step.role, inputs=inputs, effects=effects)
                 require_safe(answer)
-                proof = verify_edit(agent.project.workspace, step, effects)
+                proof = verify_edit(agent.project.workspace, step, effects, baseline=baseline)
                 agent.run.log(
                     "edit_verified",
                     step=step.id,

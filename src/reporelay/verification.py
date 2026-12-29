@@ -29,7 +29,26 @@ def _verify_files(workspace: Workspace, files: dict[str, str]) -> None:
             raise Stopped("edit_changed")
 
 
-def verify_edit(workspace: Workspace, step: Step, effects: list[dict]) -> EditEvidence:
+def capture_targets(workspace: Workspace, step: Step) -> dict[str, str | None]:
+    """An approved shell call can modify a target before the first replace."""
+    baseline = {}
+    for path in step.changed_files or ():
+        try:
+            baseline[path] = sha256(workspace.source(path)).hexdigest()
+        except FileNotFoundError:
+            baseline[path] = None
+        except (OSError, ValueError):
+            raise Stopped("edit_unreadable") from None
+    return baseline
+
+
+def verify_edit(
+    workspace: Workspace,
+    step: Step,
+    effects: list[dict],
+    *,
+    baseline: dict[str, str | None] | None = None,
+) -> EditEvidence:
     """Accept only observable net changes and any explicitly required final command."""
     if not effects:
         raise Stopped("no_edit_effect")
@@ -51,6 +70,8 @@ def verify_edit(workspace: Workspace, step: Step, effects: list[dict]) -> EditEv
             raise Stopped("edit_changed")
         before.setdefault(path, effect["before"])
         after[path] = effect["after"]
+    if baseline and any(k in before and before[k] != digest for k, digest in baseline.items()):
+        raise Stopped("edit_changed")
     last = effects[-1]
     proof = EditEvidence(
         files={path: digest for path, digest in after.items() if before[path] != digest},

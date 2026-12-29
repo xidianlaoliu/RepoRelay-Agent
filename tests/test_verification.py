@@ -257,3 +257,30 @@ def test_cli_reports_step_verification(project, monkeypatch, capsys):
     assert output["steps"]["edit"]["verification"]["files"] == {
         "demo.txt": sha256(b"new").hexdigest()
     }
+
+
+def test_review_time_drift_prevents_finished(project):
+    class LateChange(Script):
+        async def generate(self, request, cap):
+            if len(self.requests) == 2:
+                (project.workspace.root / "demo.txt").write_text("outside edit")
+            return await super().generate(request, cap)
+
+    agent = Assistant(
+        project,
+        LateChange(PATCH, "complete", "looks good"),
+        Run(),
+        approve=AsyncMock(return_value=True),
+    )
+    with pytest.raises(Stopped, match="edit_changed"):
+        asyncio.run(team(agent, plan()))
+
+
+def test_shell_cannot_fake_net_change_to_declared_target(project):
+    shell = Action("cmd", "shell", {"command": "printf temporary > demo.txt"})
+    restore = Action(
+        "restore", "replace", {"path": "demo.txt", "before": "temporary", "after": "old"}
+    )
+    result = execute(project, plan(changed_files=["demo.txt"]), shell, restore, "done")
+    assert "edit_changed" in result["edit"].error
+    assert project.workspace.source("demo.txt") == b"old"

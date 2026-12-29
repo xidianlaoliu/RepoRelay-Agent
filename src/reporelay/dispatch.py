@@ -241,5 +241,9 @@ async def run_plan(
                     tasks = [group.create_task(execute(s)) for s in batch]
                 for task in tasks:
                     task.result()  # propagate self-cancellation too
+        # A later review or another process may have changed a previously checked file.
+        # Validate in execution order, before converting to declaration order for output.
+        if check_restored and all(row.status == "ok" for row in results.values()):
+            check_restored(plan, results)
         _save(checkpoint, plan, results)
         return {s.id: results[s.id] for s in plan.steps}
