@@ -1,0 +1,1836 @@
+{
+  "fixture": "data/continuation_cases.json",
+  "sha256": "4525c77d4d66fff9c6b475b62ba2492818bbdc95ad298520b889bf9c4ed86b7e",
+  "seed": 20261229,
+  "source": "人工设计的受控研发交接场景，非公开榜单或用户数据。每组的根键与组名相同，全部依赖 shared 列出的事实。",
+  "summary": {
+    "cases": 20,
+    "multi_shared_blocked": 20,
+    "baseline": {
+      "mixed_cases": 20,
+      "unrelated": 38,
+      "references": 87,
+      "retained": 30,
+      "targets": 30,
+      "valid_deliveries": 20,
+      "shared_blocked": 0,
+      "by_prior": [
+        {
+          "prior_cites_shared": false,
+          "cases": 10,
+          "blocked": 0
+        },
+        {
+          "prior_cites_shared": true,
+          "cases": 10,
+          "blocked": 0
+        }
+      ]
+    },
+    "relay": {
+      "mixed_cases": 0,
+      "unrelated": 0,
+      "references": 30,
+      "retained": 30,
+      "targets": 30,
+      "valid_deliveries": 20,
+      "shared_blocked": 10,
+      "by_prior": [
+        {
+          "prior_cites_shared": false,
+          "cases": 10,
+          "blocked": 10
+        },
+        {
+          "prior_cites_shared": true,
+          "cases": 10,
+          "blocked": 0
+        }
+      ]
+    },
+    "full_history": {
+      "mixed_cases": 20,
+      "references": 87,
+      "records": 116,
+      "history_chars": 25468,
+      "added_input_chars": 25428,
+      "unrelated": 38,
+      "retained": 30,
+      "targets": 30
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "part": 2,
+      "groups": [
+        "matrix",
+        "local"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "matrix",
+            "matrix"
+          ],
+          [
+            "local",
+            "local"
+          ]
+        ],
+        "first_choices": [
+          "local",
+          "matrix"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "local",
+            "local"
+          ]
+        ],
+        "first_choices": [
+          "local"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 895,
+        "added_input_chars": 893,
+        "input_chars": 991,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "matrix",
+            "matrix"
+          ],
+          [
+            "local",
+            "local"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C02",
+      "part": 2,
+      "groups": [
+        "matrix",
+        "local"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "matrix",
+            "matrix"
+          ],
+          [
+            "matrix",
+            "common"
+          ],
+          [
+            "local",
+            "local"
+          ],
+          [
+            "local",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "local",
+          "matrix"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "local",
+            "local"
+          ],
+          [
+            "local",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "local"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 907,
+        "added_input_chars": 905,
+        "input_chars": 1003,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "matrix",
+            "matrix"
+          ],
+          [
+            "matrix",
+            "common"
+          ],
+          [
+            "local",
+            "local"
+          ],
+          [
+            "local",
+            "common"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C03",
+      "part": 1,
+      "groups": [
+        "compare",
+        "plan",
+        "rollback"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ],
+          [
+            "plan",
+            "plan"
+          ],
+          [
+            "rollback",
+            "rollback"
+          ]
+        ],
+        "first_choices": [
+          "rollback",
+          "plan",
+          "compare"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ]
+        ],
+        "first_choices": [
+          "compare"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1295,
+        "added_input_chars": 1293,
+        "input_chars": 1392,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ],
+          [
+            "plan",
+            "plan"
+          ],
+          [
+            "rollback",
+            "rollback"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C04",
+      "part": 1,
+      "groups": [
+        "compare",
+        "plan",
+        "rollback"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ],
+          [
+            "compare",
+            "common"
+          ],
+          [
+            "plan",
+            "plan"
+          ],
+          [
+            "plan",
+            "common"
+          ],
+          [
+            "rollback",
+            "rollback"
+          ],
+          [
+            "rollback",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "rollback",
+          "plan",
+          "compare"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ],
+          [
+            "compare",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "compare"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1313,
+        "added_input_chars": 1311,
+        "input_chars": 1410,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "compare",
+            "compare"
+          ],
+          [
+            "compare",
+            "common"
+          ],
+          [
+            "plan",
+            "plan"
+          ],
+          [
+            "plan",
+            "common"
+          ],
+          [
+            "rollback",
+            "rollback"
+          ],
+          [
+            "rollback",
+            "common"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C05",
+      "part": 3,
+      "groups": [
+        "expire",
+        "fallback",
+        "warm",
+        "inspect"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "expire",
+            "expire"
+          ],
+          [
+            "fallback",
+            "fallback"
+          ],
+          [
+            "warm",
+            "warm"
+          ],
+          [
+            "inspect",
+            "inspect"
+          ]
+        ],
+        "first_choices": [
+          "inspect",
+          "warm",
+          "fallback",
+          "expire"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "warm",
+            "warm"
+          ]
+        ],
+        "first_choices": [
+          "warm"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1702,
+        "added_input_chars": 1700,
+        "input_chars": 1798,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "expire",
+            "expire"
+          ],
+          [
+            "fallback",
+            "fallback"
+          ],
+          [
+            "warm",
+            "warm"
+          ],
+          [
+            "inspect",
+            "inspect"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C06",
+      "part": 3,
+      "groups": [
+        "expire",
+        "fallback",
+        "warm",
+        "inspect"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "expire",
+            "expire"
+          ],
+          [
+            "expire",
+            "common"
+          ],
+          [
+            "fallback",
+            "fallback"
+          ],
+          [
+            "fallback",
+            "common"
+          ],
+          [
+            "warm",
+            "warm"
+          ],
+          [
+            "warm",
+            "common"
+          ],
+          [
+            "inspect",
+            "inspect"
+          ],
+          [
+            "inspect",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "inspect",
+          "warm",
+          "fallback",
+          "expire"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "warm",
+            "warm"
+          ],
+          [
+            "warm",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "warm"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1726,
+        "added_input_chars": 1724,
+        "input_chars": 1822,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "expire",
+            "expire"
+          ],
+          [
+            "expire",
+            "common"
+          ],
+          [
+            "fallback",
+            "fallback"
+          ],
+          [
+            "fallback",
+            "common"
+          ],
+          [
+            "warm",
+            "warm"
+          ],
+          [
+            "warm",
+            "common"
+          ],
+          [
+            "inspect",
+            "inspect"
+          ],
+          [
+            "inspect",
+            "common"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C07",
+      "part": 2,
+      "groups": [
+        "install",
+        "wheel"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "install",
+            "install"
+          ],
+          [
+            "wheel",
+            "wheel"
+          ]
+        ],
+        "first_choices": [
+          "wheel",
+          "install"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "wheel",
+            "wheel"
+          ]
+        ],
+        "first_choices": [
+          "wheel"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 932,
+        "added_input_chars": 930,
+        "input_chars": 1032,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "install",
+            "install"
+          ],
+          [
+            "wheel",
+            "wheel"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C08",
+      "part": 2,
+      "groups": [
+        "install",
+        "wheel"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "install",
+            "install"
+          ],
+          [
+            "install",
+            "common"
+          ],
+          [
+            "wheel",
+            "wheel"
+          ],
+          [
+            "wheel",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "wheel",
+          "install"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "wheel",
+            "wheel"
+          ],
+          [
+            "wheel",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "wheel"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 944,
+        "added_input_chars": 942,
+        "input_chars": 1044,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "install",
+            "install"
+          ],
+          [
+            "install",
+            "common"
+          ],
+          [
+            "wheel",
+            "wheel"
+          ],
+          [
+            "wheel",
+            "common"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C09",
+      "part": 3,
+      "groups": [
+        "list",
+        "compat",
+        "cancel"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "list",
+            "list"
+          ],
+          [
+            "compat",
+            "compat"
+          ],
+          [
+            "cancel",
+            "cancel"
+          ]
+        ],
+        "first_choices": [
+          "cancel",
+          "compat",
+          "list"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "cancel",
+            "cancel"
+          ]
+        ],
+        "first_choices": [
+          "cancel"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1307,
+        "added_input_chars": 1305,
+        "input_chars": 1403,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "list",
+            "list"
+          ],
+          [
+            "compat",
+            "compat"
+          ],
+          [
+            "cancel",
+            "cancel"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C10",
+      "part": 3,
+      "groups": [
+        "list",
+        "compat",
+        "cancel"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "list",
+            "list"
+          ],
+          [
+            "list",
+            "common"
+          ],
+          [
+            "compat",
+            "compat"
+          ],
+          [
+            "compat",
+            "common"
+          ],
+          [
+            "cancel",
+            "cancel"
+          ],
+          [
+            "cancel",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "cancel",
+          "compat",
+          "list"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "cancel",
+            "cancel"
+          ],
+          [
+            "cancel",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "cancel"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1325,
+        "added_input_chars": 1323,
+        "input_chars": 1421,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "list",
+            "list"
+          ],
+          [
+            "list",
+            "common"
+          ],
+          [
+            "compat",
+            "compat"
+          ],
+          [
+            "compat",
+            "common"
+          ],
+          [
+            "cancel",
+            "cancel"
+          ],
+          [
+            "cancel",
+            "common"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C11",
+      "part": 3,
+      "groups": [
+        "retry",
+        "renew",
+        "lease",
+        "audit"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "retry",
+            "retry"
+          ],
+          [
+            "renew",
+            "renew"
+          ],
+          [
+            "lease",
+            "lease"
+          ],
+          [
+            "audit",
+            "audit"
+          ]
+        ],
+        "first_choices": [
+          "audit",
+          "lease",
+          "renew",
+          "retry"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "lease",
+            "lease"
+          ]
+        ],
+        "first_choices": [
+          "lease"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1668,
+        "added_input_chars": 1666,
+        "input_chars": 1764,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "retry",
+            "retry"
+          ],
+          [
+            "renew",
+            "renew"
+          ],
+          [
+            "lease",
+            "lease"
+          ],
+          [
+            "audit",
+            "audit"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C12",
+      "part": 3,
+      "groups": [
+        "retry",
+        "renew",
+        "lease",
+        "audit"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "retry",
+            "retry"
+          ],
+          [
+            "retry",
+            "common"
+          ],
+          [
+            "renew",
+            "renew"
+          ],
+          [
+            "renew",
+            "common"
+          ],
+          [
+            "lease",
+            "lease"
+          ],
+          [
+            "lease",
+            "common"
+          ],
+          [
+            "audit",
+            "audit"
+          ],
+          [
+            "audit",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "audit",
+          "lease",
+          "renew",
+          "retry"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "lease",
+            "lease"
+          ],
+          [
+            "lease",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "lease"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1692,
+        "added_input_chars": 1690,
+        "input_chars": 1788,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "retry",
+            "retry"
+          ],
+          [
+            "retry",
+            "common"
+          ],
+          [
+            "renew",
+            "renew"
+          ],
+          [
+            "renew",
+            "common"
+          ],
+          [
+            "lease",
+            "lease"
+          ],
+          [
+            "lease",
+            "common"
+          ],
+          [
+            "audit",
+            "audit"
+          ],
+          [
+            "audit",
+            "common"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C13",
+      "part": 2,
+      "groups": [
+        "build",
+        "links"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "build",
+            "build"
+          ],
+          [
+            "links",
+            "links"
+          ]
+        ],
+        "first_choices": [
+          "links",
+          "build"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "links",
+            "links"
+          ]
+        ],
+        "first_choices": [
+          "links"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 920,
+        "added_input_chars": 918,
+        "input_chars": 1016,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "build",
+            "build"
+          ],
+          [
+            "links",
+            "links"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C14",
+      "part": 2,
+      "groups": [
+        "build",
+        "links"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "build",
+            "build"
+          ],
+          [
+            "build",
+            "common"
+          ],
+          [
+            "links",
+            "links"
+          ],
+          [
+            "links",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "links",
+          "build"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "links",
+            "links"
+          ],
+          [
+            "links",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "links"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 932,
+        "added_input_chars": 930,
+        "input_chars": 1028,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "build",
+            "build"
+          ],
+          [
+            "build",
+            "common"
+          ],
+          [
+            "links",
+            "links"
+          ],
+          [
+            "links",
+            "common"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C15",
+      "part": 3,
+      "groups": [
+        "rerank",
+        "lexical",
+        "fusion"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "rerank",
+            "rerank"
+          ],
+          [
+            "lexical",
+            "lexical"
+          ],
+          [
+            "fusion",
+            "fusion"
+          ]
+        ],
+        "first_choices": [
+          "fusion",
+          "lexical",
+          "rerank"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "fusion",
+            "fusion"
+          ]
+        ],
+        "first_choices": [
+          "fusion"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1318,
+        "added_input_chars": 1316,
+        "input_chars": 1414,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "rerank",
+            "rerank"
+          ],
+          [
+            "lexical",
+            "lexical"
+          ],
+          [
+            "fusion",
+            "fusion"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C16",
+      "part": 3,
+      "groups": [
+        "rerank",
+        "lexical",
+        "fusion"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "rerank",
+            "rerank"
+          ],
+          [
+            "rerank",
+            "common"
+          ],
+          [
+            "lexical",
+            "lexical"
+          ],
+          [
+            "lexical",
+            "common"
+          ],
+          [
+            "fusion",
+            "fusion"
+          ],
+          [
+            "fusion",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "fusion",
+          "lexical",
+          "rerank"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 2,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "fusion",
+            "fusion"
+          ],
+          [
+            "fusion",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "fusion"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1336,
+        "added_input_chars": 1334,
+        "input_chars": 1432,
+        "records": 6,
+        "mapped_refs": [
+          [
+            "rerank",
+            "rerank"
+          ],
+          [
+            "rerank",
+            "common"
+          ],
+          [
+            "lexical",
+            "lexical"
+          ],
+          [
+            "lexical",
+            "common"
+          ],
+          [
+            "fusion",
+            "fusion"
+          ],
+          [
+            "fusion",
+            "common"
+          ]
+        ],
+        "unrelated": 2,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C17",
+      "part": 4,
+      "groups": [
+        "export",
+        "limit",
+        "validate",
+        "emit"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "export",
+            "export"
+          ],
+          [
+            "limit",
+            "limit"
+          ],
+          [
+            "validate",
+            "validate"
+          ],
+          [
+            "emit",
+            "emit"
+          ]
+        ],
+        "first_choices": [
+          "emit",
+          "validate",
+          "limit",
+          "export"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "emit",
+            "emit"
+          ]
+        ],
+        "first_choices": [
+          "emit"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 1711,
+        "added_input_chars": 1709,
+        "input_chars": 1807,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "export",
+            "export"
+          ],
+          [
+            "limit",
+            "limit"
+          ],
+          [
+            "validate",
+            "validate"
+          ],
+          [
+            "emit",
+            "emit"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C18",
+      "part": 4,
+      "groups": [
+        "export",
+        "limit",
+        "validate",
+        "emit"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "export",
+            "export"
+          ],
+          [
+            "export",
+            "common"
+          ],
+          [
+            "limit",
+            "limit"
+          ],
+          [
+            "limit",
+            "common"
+          ],
+          [
+            "validate",
+            "validate"
+          ],
+          [
+            "validate",
+            "common"
+          ],
+          [
+            "emit",
+            "emit"
+          ],
+          [
+            "emit",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "emit",
+          "validate",
+          "limit",
+          "export"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 3,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "emit",
+            "emit"
+          ],
+          [
+            "emit",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "emit"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 1735,
+        "added_input_chars": 1733,
+        "input_chars": 1831,
+        "records": 8,
+        "mapped_refs": [
+          [
+            "export",
+            "export"
+          ],
+          [
+            "export",
+            "common"
+          ],
+          [
+            "limit",
+            "limit"
+          ],
+          [
+            "limit",
+            "common"
+          ],
+          [
+            "validate",
+            "validate"
+          ],
+          [
+            "validate",
+            "common"
+          ],
+          [
+            "emit",
+            "emit"
+          ],
+          [
+            "emit",
+            "common"
+          ]
+        ],
+        "unrelated": 3,
+        "targets": 2,
+        "retained": 2
+      }
+    },
+    {
+      "id": "C19",
+      "part": 1,
+      "groups": [
+        "read",
+        "mcp"
+      ],
+      "prior_cites_shared": false,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ],
+          [
+            "mcp",
+            "mcp"
+          ]
+        ],
+        "first_choices": [
+          "mcp",
+          "read"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ]
+        ],
+        "first_choices": [
+          "read"
+        ],
+        "targets": 1,
+        "retained": 1,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "focus_not_cited"
+      },
+      "full_history": {
+        "history_chars": 899,
+        "added_input_chars": 897,
+        "input_chars": 995,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ],
+          [
+            "mcp",
+            "mcp"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 1,
+        "retained": 1
+      }
+    },
+    {
+      "id": "C20",
+      "part": 1,
+      "groups": [
+        "read",
+        "mcp"
+      ],
+      "prior_cites_shared": true,
+      "multi_shared_only": "shared_only",
+      "baseline": {
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ],
+          [
+            "read",
+            "common"
+          ],
+          [
+            "mcp",
+            "mcp"
+          ],
+          [
+            "mcp",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "mcp",
+          "read"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 1,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "relay": {
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ],
+          [
+            "read",
+            "common"
+          ]
+        ],
+        "first_choices": [
+          "read"
+        ],
+        "targets": 2,
+        "retained": 2,
+        "unrelated": 0,
+        "outcome": "delivered",
+        "single_shared_only": "delivered"
+      },
+      "full_history": {
+        "history_chars": 911,
+        "added_input_chars": 909,
+        "input_chars": 1007,
+        "records": 4,
+        "mapped_refs": [
+          [
+            "read",
+            "read"
+          ],
+          [
+            "read",
+            "common"
+          ],
+          [
+            "mcp",
+            "mcp"
+          ],
+          [
+            "mcp",
+            "common"
+          ]
+        ],
+        "unrelated": 1,
+        "targets": 2,
+        "retained": 2
+      }
+    }
+  ]
+}

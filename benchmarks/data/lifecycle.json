@@ -1,0 +1,1797 @@
+[
+  {
+    "id": "pytest.override_active",
+    "kind": "override_active",
+    "at": 9,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "override",
+        "run",
+        "pytest 回归测试：python -m pytest -x",
+        10
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@2"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.expiry_boundary",
+    "kind": "expiry_boundary",
+    "at": 10,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "override",
+        "run",
+        "pytest 回归测试：python -m pytest -x",
+        10
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.restore",
+    "kind": "restore",
+    "at": 11,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "override",
+        "run",
+        "pytest 回归测试：python -m pytest -x",
+        10
+      ],
+      [
+        "restore",
+        "run",
+        1
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@3"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.requires_drop",
+    "kind": "requires_drop",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "setup",
+        "先切到隔离的测试数据库"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "drop",
+        "setup"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.requires_revised",
+    "kind": "requires_revised",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "setup",
+        "先切到隔离的测试数据库"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "setup",
+        "先设置 TEST_DB_URL 指向临时库"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.excludes",
+    "kind": "excludes",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "other",
+        "禁止在应用启动时运行迁移"
+      ],
+      [
+        "edge",
+        "run",
+        "other",
+        "excludes"
+      ],
+      [
+        "publish",
+        "run"
+      ],
+      [
+        "publish",
+        "other"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run",
+        "other"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.needs_one",
+    "kind": "needs_one",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "setup",
+        "先切到隔离的测试数据库"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "旧版工具常见问题"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.needs_two",
+    "kind": "needs_two",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "setup",
+        "先切到隔离的测试数据库"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "base",
+        "启动本机数据库"
+      ],
+      [
+        "edge",
+        "setup",
+        "base",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "旧版工具常见问题"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 3,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1",
+        "base@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "pytest.missing_edge",
+    "kind": "missing_edge",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "missing endpoint"
+    }
+  },
+  {
+    "id": "pytest.cycle",
+    "kind": "cycle",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "pytest 回归测试：python -m pytest -q"
+      ],
+      [
+        "put",
+        "setup",
+        "先切到隔离的测试数据库"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "edge",
+        "setup",
+        "run",
+        "requires"
+      ]
+    ],
+    "query": "pytest 回归测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "dependency cycle"
+    }
+  },
+  {
+    "id": "ruff.override_active",
+    "kind": "override_active",
+    "at": 9,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "override",
+        "run",
+        "Ruff 代码检查：ruff check src --select F",
+        10
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@2"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.expiry_boundary",
+    "kind": "expiry_boundary",
+    "at": 10,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "override",
+        "run",
+        "Ruff 代码检查：ruff check src --select F",
+        10
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.restore",
+    "kind": "restore",
+    "at": 11,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "override",
+        "run",
+        "Ruff 代码检查：ruff check src --select F",
+        10
+      ],
+      [
+        "restore",
+        "run",
+        1
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@3"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.requires_drop",
+    "kind": "requires_drop",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "setup",
+        "先按锁文件同步开发依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "drop",
+        "setup"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.requires_revised",
+    "kind": "requires_revised",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "setup",
+        "先按锁文件同步开发依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "setup",
+        "先安装固定版本的 ruff"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.excludes",
+    "kind": "excludes",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "other",
+        "禁止在此阶段修改文件"
+      ],
+      [
+        "edge",
+        "run",
+        "other",
+        "excludes"
+      ],
+      [
+        "publish",
+        "run"
+      ],
+      [
+        "publish",
+        "other"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run",
+        "other"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.needs_one",
+    "kind": "needs_one",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "setup",
+        "先按锁文件同步开发依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "Ruff 代码检查 的历史构建记录"
+      ],
+      [
+        "put",
+        "archive",
+        "旧版工具常见问题"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.needs_two",
+    "kind": "needs_two",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "setup",
+        "先按锁文件同步开发依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "base",
+        "先确认 Python 版本"
+      ],
+      [
+        "edge",
+        "setup",
+        "base",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "Ruff 代码检查 的历史构建记录"
+      ],
+      [
+        "put",
+        "archive",
+        "旧版工具常见问题"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 3,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1",
+        "base@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "ruff.missing_edge",
+    "kind": "missing_edge",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "missing endpoint"
+    }
+  },
+  {
+    "id": "ruff.cycle",
+    "kind": "cycle",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Ruff 代码检查：ruff check src"
+      ],
+      [
+        "put",
+        "setup",
+        "先按锁文件同步开发依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "edge",
+        "setup",
+        "run",
+        "requires"
+      ]
+    ],
+    "query": "Ruff 代码检查",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "dependency cycle"
+    }
+  },
+  {
+    "id": "docs.override_active",
+    "kind": "override_active",
+    "at": 9,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "override",
+        "run",
+        "文档预览：mkdocs build --strict",
+        10
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@2"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.expiry_boundary",
+    "kind": "expiry_boundary",
+    "at": 10,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "override",
+        "run",
+        "文档预览：mkdocs build --strict",
+        10
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.restore",
+    "kind": "restore",
+    "at": 11,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "override",
+        "run",
+        "文档预览：mkdocs build --strict",
+        10
+      ],
+      [
+        "restore",
+        "run",
+        1
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@3"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.requires_drop",
+    "kind": "requires_drop",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "setup",
+        "先配置只读示例数据"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "drop",
+        "setup"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.requires_revised",
+    "kind": "requires_revised",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "setup",
+        "先配置只读示例数据"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "setup",
+        "先清除使用真实账号的示例"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.excludes",
+    "kind": "excludes",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "other",
+        "禁止启动任何常驻监听"
+      ],
+      [
+        "edge",
+        "run",
+        "other",
+        "excludes"
+      ],
+      [
+        "publish",
+        "run"
+      ],
+      [
+        "publish",
+        "other"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run",
+        "other"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.needs_one",
+    "kind": "needs_one",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "setup",
+        "先配置只读示例数据"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "文档预览 日报"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.needs_two",
+    "kind": "needs_two",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "setup",
+        "先配置只读示例数据"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "base",
+        "切换到本地的开发配置"
+      ],
+      [
+        "edge",
+        "setup",
+        "base",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "文档预览 日报"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 3,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1",
+        "base@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "docs.missing_edge",
+    "kind": "missing_edge",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "missing endpoint"
+    }
+  },
+  {
+    "id": "docs.cycle",
+    "kind": "cycle",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "文档预览：mkdocs serve"
+      ],
+      [
+        "put",
+        "setup",
+        "先配置只读示例数据"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "edge",
+        "setup",
+        "run",
+        "requires"
+      ]
+    ],
+    "query": "文档预览",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "dependency cycle"
+    }
+  },
+  {
+    "id": "wheel.override_active",
+    "kind": "override_active",
+    "at": 9,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "override",
+        "run",
+        "Python 离线打包：uv build --offline --wheel",
+        10
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@2"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.expiry_boundary",
+    "kind": "expiry_boundary",
+    "at": 10,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "override",
+        "run",
+        "Python 离线打包：uv build --offline --wheel",
+        10
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.restore",
+    "kind": "restore",
+    "at": 11,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "override",
+        "run",
+        "Python 离线打包：uv build --offline --wheel",
+        10
+      ],
+      [
+        "restore",
+        "run",
+        1
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@3"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.requires_drop",
+    "kind": "requires_drop",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "setup",
+        "先校验供应商提供的离线依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "drop",
+        "setup"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.requires_revised",
+    "kind": "requires_revised",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "setup",
+        "先校验供应商提供的离线依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "setup",
+        "先核实构建后端版本"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.excludes",
+    "kind": "excludes",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "other",
+        "禁止写入发行目录"
+      ],
+      [
+        "edge",
+        "run",
+        "other",
+        "excludes"
+      ],
+      [
+        "publish",
+        "run"
+      ],
+      [
+        "publish",
+        "other"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run",
+        "other"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.needs_one",
+    "kind": "needs_one",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "setup",
+        "先校验供应商提供的离线依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "Python 离线打包 的历史构建记录"
+      ],
+      [
+        "put",
+        "archive",
+        "Python 离线打包 日报"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.needs_two",
+    "kind": "needs_two",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "setup",
+        "先校验供应商提供的离线依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "base",
+        "校验锁文件来源"
+      ],
+      [
+        "edge",
+        "setup",
+        "base",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "Python 离线打包 的历史构建记录"
+      ],
+      [
+        "put",
+        "archive",
+        "Python 离线打包 日报"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 3,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1",
+        "base@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "wheel.missing_edge",
+    "kind": "missing_edge",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "missing endpoint"
+    }
+  },
+  {
+    "id": "wheel.cycle",
+    "kind": "cycle",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Python 离线打包：uv build --wheel"
+      ],
+      [
+        "put",
+        "setup",
+        "先校验供应商提供的离线依赖"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "edge",
+        "setup",
+        "run",
+        "requires"
+      ]
+    ],
+    "query": "Python 离线打包",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "dependency cycle"
+    }
+  },
+  {
+    "id": "redis.override_active",
+    "kind": "override_active",
+    "at": 9,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "override",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis -x",
+        10
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@2"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.expiry_boundary",
+    "kind": "expiry_boundary",
+    "at": 10,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "override",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis -x",
+        10
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.restore",
+    "kind": "restore",
+    "at": 11,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "override",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis -x",
+        10
+      ],
+      [
+        "restore",
+        "run",
+        1
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@3"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.requires_drop",
+    "kind": "requires_drop",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "setup",
+        "先启动临时实例"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "drop",
+        "setup"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.requires_revised",
+    "kind": "requires_revised",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "setup",
+        "先启动临时实例"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "setup",
+        "使用独立且可销毁的本机实例"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.excludes",
+    "kind": "excludes",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "other",
+        "禁止本次任务连接缓存服务"
+      ],
+      [
+        "edge",
+        "run",
+        "other",
+        "excludes"
+      ],
+      [
+        "publish",
+        "run"
+      ],
+      [
+        "publish",
+        "other"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [
+        "run",
+        "other"
+      ],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.needs_one",
+    "kind": "needs_one",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "setup",
+        "先启动临时实例"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "Redis 集成测试 日报"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.needs_two",
+    "kind": "needs_two",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "setup",
+        "先启动临时实例"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "put",
+        "base",
+        "分配隔离端口"
+      ],
+      [
+        "edge",
+        "setup",
+        "base",
+        "requires"
+      ],
+      [
+        "put",
+        "note",
+        "仓库作者和变更日志"
+      ],
+      [
+        "put",
+        "archive",
+        "Redis 集成测试 日报"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 3,
+    "expect": {
+      "must": [
+        "run@1",
+        "setup@1",
+        "base@1"
+      ],
+      "forbidden_together": [],
+      "edge_error": null
+    }
+  },
+  {
+    "id": "redis.missing_edge",
+    "kind": "missing_edge",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "missing endpoint"
+    }
+  },
+  {
+    "id": "redis.cycle",
+    "kind": "cycle",
+    "at": 3,
+    "events": [
+      [
+        "put",
+        "run",
+        "Redis 集成测试：pytest tests/integration/redis"
+      ],
+      [
+        "put",
+        "setup",
+        "先启动临时实例"
+      ],
+      [
+        "edge",
+        "run",
+        "setup",
+        "requires"
+      ],
+      [
+        "edge",
+        "setup",
+        "run",
+        "requires"
+      ]
+    ],
+    "query": "Redis 集成测试",
+    "limit": 2,
+    "expect": {
+      "must": [],
+      "forbidden_together": [],
+      "edge_error": "dependency cycle"
+    }
+  }
+]

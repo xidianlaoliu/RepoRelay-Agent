@@ -1,0 +1,1630 @@
+{
+  "schema": 1,
+  "seed": 20261229,
+  "sampling": "各文件从开发样本开始逆序读取 GitHub 文件历史，每个文件取 1 个开发样本和 10 个此前未选 PR。按仓库与 PR 号去重，每个 PR 只保留该窗口首次遇到的单个提交相对第一父提交的改动。",
+  "labels": "人工对照前后文件与统一 diff 指定。changed 表示目标原文变动或字段路径/解析值改变，unrelated 表示未涉及指定目标或仅删除行尾空白。Markdown 针对命名章节本身，不将其外的版本徽章计入。仅标来源，不判断行为或回答正确性。",
+  "exclusions": [
+    {
+      "id": "python-09",
+      "repo": "pytest-dev/pytest",
+      "pr": 10935,
+      "head": "7e510769b4a9b67ef3802a894b36e7978fa222f8"
+    },
+    {
+      "id": "toml-02",
+      "repo": "pytest-dev/pytest",
+      "pr": 13839,
+      "head": "efa9eff5831658f765d4d7590a91ac2f0ff12fa2"
+    },
+    {
+      "id": "toml-03",
+      "repo": "pytest-dev/pytest",
+      "pr": 13839,
+      "head": "94534908a0f8295ea1299191c3a321bb9f92ebd4"
+    },
+    {
+      "id": "toml-12",
+      "repo": "pytest-dev/pytest",
+      "pr": 13440,
+      "head": "1d59ddfb4df278a47bbd4e3673d3390c50a8dc01"
+    }
+  ],
+  "licenses": {
+    "pytest-LICENSE-MIT.txt": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+    "uv-LICENSE-MIT.txt": "1796740a9bbc416c9b957c1786b4a8d1bf569985d0c5dd4bc0b8d52c96706e22",
+    "pytest-LICENSE-MIT-c328a209.txt": "c328a209779785be13eef208e0e22d20cf0a5f5e2a4848a93565b19ea8e969e5"
+  },
+  "cases": [
+    {
+      "id": "markdown-00",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1751,
+      "base": "7741e1c51a08202637ae0fb5ae81428938bb7260",
+      "head": "f668fd8d59e9ceb6f9f0c907bb761b3c23bd2e90",
+      "summary": "Clarify Windows install command in README.md (#1751)",
+      "before": "7f01893bee4a471c5401f2c998df4472b977349483c44832497b0abd720630eb",
+      "after": "a8c85bdcab95cbbc6e902e4560b1f71920a8a3eda74f49b5a3fa534521d6f117",
+      "kind": "markdown",
+      "split": "development",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1751",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "安装段的 Windows 提示明确改为 PowerShell。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-01",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1733,
+      "base": "254a94c40a3c34231b3acb915eea67f209688914",
+      "head": "bb876d95edd6ba8b1048f3138ec7853f1e6694b8",
+      "summary": "Move `uv clean` to `uv cache clean` (#1733)",
+      "before": "86f729961da1716b868e841668620f3df8bb12b945da44ec585fc8003f84c3fd",
+      "after": "7f01893bee4a471c5401f2c998df4472b977349483c44832497b0abd720630eb",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1733",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "缓存段的清理命令由 uv clean 改为 uv cache clean。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-02",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1716,
+      "base": "9efbc1fc25f3ccea269366c45ec9b0177c689ce9",
+      "head": "c6fd3d97fb87991d1f246a459cf1b92e828557e9",
+      "summary": "fix: remove uv version from uv pip compile header (#1716)",
+      "before": "68a38b7c1ec2c08a07ae3cb26c75695f111a28fd1246957e84c4a88121cf9da9",
+      "after": "86f729961da1716b868e841668620f3df8bb12b945da44ec585fc8003f84c3fd",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1716",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "解析策略段的两处编译示例移除了 uv 版本号。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "markdown-03",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1668,
+      "base": "3b70b42f160eee8a0dbb74436cccb0f6e8ea8979",
+      "head": "4b92a512189e35c86491221ccc14c2e951936c4e",
+      "summary": "fix: use --override rather than -o to specify overrides in README.md (#1668)",
+      "before": "1c52eaa6a06082c1173e1f59a3f0bcbb6e2820a01364ff05b214d341fe22d245",
+      "after": "68a38b7c1ec2c08a07ae3cb26c75695f111a28fd1246957e84c4a88121cf9da9",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1668",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "改动在 Dependency overrides 的 --override 示例，不在四个目标内。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-04",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1629,
+      "base": "fef1956c627483d2496b14a0a6a6ac2fc2826c2f",
+      "head": "fd1af476b2f95b525f3c6db0dd055df0fa033324",
+      "summary": "Add brew to readme (#1629)",
+      "before": "81d7621c93f3fef275d02abfd5b02d8d243822d0558b1bb5c7bf8ef1b6aaadef",
+      "after": "1c52eaa6a06082c1173e1f59a3f0bcbb6e2820a01364ff05b214d341fe22d245",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1629",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "入门安装示例增补 Homebrew 命令。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-05",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1557,
+      "base": "73fdad6ea203e08698d7ce6967e6e0bb66087f75",
+      "head": "1110489c29a30ecc5679455a75c326683dc274c1",
+      "summary": "Bump version to v0.1.3 (#1557)",
+      "before": "2d8e3ea677c5586b849e7958e0ea0a15b2a8d5b921f7554e39cc1667fb50137c",
+      "after": "81d7621c93f3fef275d02abfd5b02d8d243822d0558b1bb5c7bf8ef1b6aaadef",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1557",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "根标题下的版本徽章有变，缓存段两行仅删除行尾空白。其余改动在 Pre-release handling。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated",
+          "detail": "仅去掉行尾空白，不计作实质漂移，另报原始字节口径。"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-06",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1424,
+      "base": "58bc0694205fcfad0e5fdb5834ce2c032c0e897f",
+      "head": "63987e4f8f51a506e63a849a31192c230065076a",
+      "summary": "Provide example of file based package install. (#1424)",
+      "before": "0a24283f93ebe97a147bc5f92c28bce4c5be3757f561018124785402b2628b51",
+      "after": "2d8e3ea677c5586b849e7958e0ea0a15b2a8d5b921f7554e39cc1667fb50137c",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1424",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "入门段增加从当前目录安装项目的命令。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-07",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1439,
+      "base": "0d005a2a71a18dbec7d53569e503e9e6e4b8130f",
+      "head": "659327f24a1f4704af16ff200127f71c74e90436",
+      "summary": "Bump version to v0.1.2 (#1439)",
+      "before": "cac7c4952f0b95cc9cf11a58122b0ff73a1c98e5ef9ebf4f4e963b084ee814a7",
+      "after": "0a24283f93ebe97a147bc5f92c28bce4c5be3757f561018124785402b2628b51",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1439",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "只更新根标题下的版本徽章链接，四处目标正文均不变。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-08",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1423,
+      "base": "958e88ddbf542ee456f0369f21f04ef86b1bc0f5",
+      "head": "33dd5f0f909c1127e985df738f64f39d8ee0b218",
+      "summary": "chore(docs): update wording and add `alt` tag (#1423)",
+      "before": "3f219207ee31dae31392bea68e788ed4ee1b04c03631e6bc27ff0ccc8718002a",
+      "after": "cac7c4952f0b95cc9cf11a58122b0ff73a1c98e5ef9ebf4f4e963b084ee814a7",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1423",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "措辞及图片替代文本改动在 Highlights、Roadmap 和页尾，不在目标内。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-09",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1411,
+      "base": "1837641138a7b248698ae25c0f05f51f51ada582",
+      "head": "8ef396e849c35f378831cfe873517c0cde472a74",
+      "summary": "Update README.md to include venv activate (#1411)",
+      "before": "6bd64b65b3ce60c7d5d5dc5cd47a3ec340e71b9ff8cc8cecb24941685e44bf10",
+      "after": "3f219207ee31dae31392bea68e788ed4ee1b04c03631e6bc27ff0ccc8718002a",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1411",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "入门段新增激活虚拟环境的两种命令。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "markdown-10",
+      "repo": "astral-sh/uv",
+      "path": "README.md",
+      "pr": 1387,
+      "base": "f9a9f53476ad19aaea343eb2340547312c14b537",
+      "head": "515a494f0539907ffd62213b0fba580b55774535",
+      "summary": "Tweak some grammar in the README (#1387)",
+      "before": "5ba7ad2e115a9f2dc7b54e437258936f6f2e08be2b330adf7adc60b70541df0d",
+      "after": "6bd64b65b3ce60c7d5d5dc5cd47a3ec340e71b9ff8cc8cecb24941685e44bf10",
+      "kind": "markdown",
+      "split": "additional",
+      "pr_url": "https://github.com/astral-sh/uv/pull/1387",
+      "base_license": "uv-LICENSE-MIT.txt",
+      "head_license": "uv-LICENSE-MIT.txt",
+      "reason": "解析策略段补入 can，修正句子原文。",
+      "anchors": [
+        {
+          "name": "install",
+          "selector": [
+            "uv",
+            "Getting Started"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "discovery",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Python discovery"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "caching",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Dependency caching"
+          ],
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "resolution",
+          "selector": [
+            "uv",
+            "Advanced Usage",
+            "Resolution strategy"
+          ],
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-00",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 13440,
+      "base": "bd6877e5874b50ee57d0f63b342a67298ee9a1c3",
+      "head": "1d59ddfb4df278a47bbd4e3673d3390c50a8dc01",
+      "summary": "officially support python 3.14 (#13440)",
+      "before": "50cf9137ea8d5af414a96bc79d592cc0e8500fcd70b737ef0f7aa4933d155435",
+      "after": "c6321b6ae0c9cd04d972c3b178f320d0ad250ce6b7ab9bb4a9e54475d3700ed8",
+      "kind": "python",
+      "split": "development",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13440",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "默认程序名断言从 basename(sys.argv[0]) 改为 argparse.ArgumentParser().prog。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "file_input",
+          "selector": "TestParser.test_parse_from_file",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "python-01",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 12467,
+      "base": "20dd1d6738d0623fe3176e796805bbd6e36cf831",
+      "head": "9295f9ffffc11595cc4d7241008f60783f1f46c2",
+      "summary": "RFC: from __future__ import annotations + migrate",
+      "before": "c848f591c4802f953050728a0e5bbcd3424dd0dba3b65c19acab57385f08c464",
+      "after": "50cf9137ea8d5af414a96bc79d592cc0e8500fcd70b737ef0f7aa4933d155435",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/12467",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "文件头引入延后求值注解，不在四个定义内。不判断运行时含义。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "python-02",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 12085,
+      "base": "2ccc73be9aff5bee02b87265ad8b16c2b453dd04",
+      "head": "9033d4d3fff11e52c6812dfeba32f1cfecdea61a",
+      "summary": "Parse args from file (#12085)",
+      "before": "8d62eee56edb6b3de4ffb526d9ab65029d2e9dd2e02563a74a0f6264d2307848",
+      "after": "c848f591c4802f953050728a0e5bbcd3424dd0dba3b65c19acab57385f08c464",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/12085",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "另增 test_parse_from_file，不修改已有四个目标。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "python-03",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 11901,
+      "base": "046f64751bf205df695f11d298bfd87d553e1314",
+      "head": "4588653b2497ed25976b7aaff225b889fb476756",
+      "summary": "Migrate from autoflake, black, isort, pyupgrade, flake8 and pydocstyle, to ruff",
+      "before": "0379a6ba7a677ae19a685b1be7bc57fee19a8b4df06ad128aaf5f912d2665b41",
+      "after": "8d62eee56edb6b3de4ffb526d9ab65029d2e9dd2e02563a74a0f6264d2307848",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/11901",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argcomplete 中两处从 format 改为 f-string，同时调整模块导入。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-04",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 11862,
+      "base": "e7b43b2121acdbead4627b239ab066b4edba2d14",
+      "head": "878af85aefc5a2a255395d66a38a2136aeaeb086",
+      "summary": "mypy: disallow untyped defs by default (#11862)",
+      "before": "38384f981cebb65831c3036ecc16473d00e8524797327ccaef92b5baf4c6b485",
+      "after": "0379a6ba7a677ae19a685b1be7bc57fee19a8b4df06ad128aaf5f912d2665b41",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/11862",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "仅在文件头增加 mypy 注释。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "python-05",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 11757,
+      "base": "1f8b39ed328a395c073db603bf4063fb3ec97218",
+      "head": "10fbb2325f66fb1834c02b04dd07089cca13985f",
+      "summary": "Remove deprecated `Parser.addoption` backward compatibilities",
+      "before": "495289937247f74dc840ad95e97a7ffdb50e440bc9f35b52626b7f423ac9b5e3",
+      "after": "38384f981cebb65831c3036ecc16473d00e8524797327ccaef92b5baf4c6b485",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/11757",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argument_type 删除对已弃用 choice 参数发出警告和报错的断言。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "python-06",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 11648,
+      "base": "172bf89ad10bfb37a7adf600b752f359790d312a",
+      "head": "ad1bccdeade5472434fe77e9890472287cb0969f",
+      "summary": "pytester: avoid EncodingWarning from `locale.getpreferredencoding`",
+      "before": "d31476ef4bf31849554434932fa031a983e40b84f5451bcbd3c59f7306785db8",
+      "after": "495289937247f74dc840ad95e97a7ffdb50e440bc9f35b52626b7f423ac9b5e3",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/11648",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argcomplete 将选择编码的异常分支改为版本比较。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-07",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 11345,
+      "base": "00fedcc43908b14ae48e4ee8abe21dfc38a91da0",
+      "head": "ff23347f1f050d2544cfb89ff6aa9af885c27375",
+      "summary": "Fix platform-dependent type-check errors (#11345)",
+      "before": "ae8da09f72cf748cbf92940bc0c8978390fdeb577293401507e1f672d832a3c2",
+      "after": "d31476ef4bf31849554434932fa031a983e40b84f5451bcbd3c59f7306785db8",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/11345",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argcomplete 内移动注释并加入类型检查忽略指令。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-08",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 10935,
+      "base": "7e510769b4a9b67ef3802a894b36e7978fa222f8",
+      "head": "661b938fcad0ece7d017d76d412fff220e43a865",
+      "summary": "Add encoding in more tests",
+      "before": "e67314a815a63c2e3970539b66bab789d2d51ace21b511284048118e821470f3",
+      "after": "ae8da09f72cf748cbf92940bc0c8978390fdeb577293401507e1f672d832a3c2",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/10935",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argcomplete 中创建脚本时增加 UTF-8 编码。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-10",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 9442,
+      "base": "5599c5ad4589994c7816364139d6bedae4c5fd46",
+      "head": "3d7cd77017eaca7cf9fd76bd9756a2be2fc6a01a",
+      "summary": "Update syntax to Python3.7+.",
+      "before": "5414f614cadcf2fcff5e47a2a576c4855db08261417ddf8e4484bbec82bb3c2b",
+      "after": "b61e401cfb0e2f03542943469ff583dee17c8fe0e0007ecffbdf0facd9096c55",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/9442",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "test_argcomplete 中的 subprocess 参数从 universal_newlines 改为 text。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "python-11",
+      "repo": "pytest-dev/pytest",
+      "path": "testing/test_parseopt.py",
+      "pr": 8695,
+      "base": "c198a7a67ead8f4b1933d74c2c7a7f7ede93d284",
+      "head": "538b5c24999e9ebb4fab43faabc8bcc28737bcdf",
+      "summary": "argparsing: export Parser and OptionGroup for typing purposes",
+      "before": "d54b0e7ec7316a1ddfa04f9145056d04b0262d443730133bf5c3f00fafb6998c",
+      "after": "5414f614cadcf2fcff5e47a2a576c4855db08261417ddf8e4484bbec82bb3c2b",
+      "kind": "python",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/8695",
+      "base_license": "pytest-LICENSE-MIT-c328a209.txt",
+      "head_license": "pytest-LICENSE-MIT-c328a209.txt",
+      "reason": "parser fixture 的 Parser 构造器增传 _ispytest=True，其他改动在未选方法。",
+      "anchors": [
+        {
+          "name": "parser",
+          "selector": "parser",
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "prog",
+          "selector": "TestParser.test_custom_prog",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "argument",
+          "selector": "TestParser.test_argument_type",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "completion",
+          "selector": "test_argcomplete",
+          "panel": "main",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-00",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13846,
+      "base": "7672dafb2a4dc0d9d9d0ae07a05c0b74ce57bd96",
+      "head": "8ab25002ba6379045b61a98ed4070a0e9849e138",
+      "summary": "pyproject.toml: convert pytest's own config to use `[tool.pytest]`",
+      "before": "39a436841f0c8d39ecb168e8b3c9b129eb74f89a14358d4aac87b7a13d5a997e",
+      "after": "dd2a6ab7fffa8d73b6e58d9f99538a0d1162c24c1b8c83d38b6b8527f91a52fb",
+      "kind": "toml",
+      "split": "development",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13846",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "testpaths 值相同，但原表 tool.pytest.ini_options 迁至 tool.pytest，旧字段路径消失。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-01",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13839,
+      "base": "95204ed276bd061ef3fe5295fc1bbffb0c2e245d",
+      "head": "d79af500bf13c3d50dd89793c69304cf448f3210",
+      "summary": "Add `strict` ini option to enable all other strictness options",
+      "before": "eef951aa406e917df09e9796082cef3285da021cd542ebb3010d5426a68f75e3",
+      "after": "39a436841f0c8d39ecb168e8b3c9b129eb74f89a14358d4aac87b7a13d5a997e",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13839",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "严格模式改用统一开关 strict。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-04",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13757,
+      "base": "526288bcb19aac64895fad59956ecf8058706118",
+      "head": "5df54c6de87497fe8ff3a8b5e8c7b3a45411ee48",
+      "summary": "testing: enable strict_parametrization_ids and fix problems",
+      "before": "6755493ccd03d8494d5a81ff67fcda228a4e63f2af4e51098b930f811253234a",
+      "after": "98cd7a751981c5c63ad509b9d1ddc10c4f7a81c546e55709eac93eb71efdf32e",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13757",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "新增 strict_parametrization_ids。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-05",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13791,
+      "base": "d036b12bb6fa09f9a8a3b690cc7336113c93fa44",
+      "head": "262ef8f8e1228845a72120c06887b16a44721905",
+      "summary": "DEP: bump minimal requirements for iniconfig (1.0.0 -> 1.0.1) and packaging (20.0.0 -> 22.0.0)",
+      "before": "6e16f99bf031aca12a3b5508357e7f7df73cd6f9adb86bdf4e3a29fc164d657f",
+      "after": "6755493ccd03d8494d5a81ff67fcda228a4e63f2af4e51098b930f811253234a",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13791",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "依赖列表中提高 iniconfig 与 packaging 的最低版本。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "changed"
+        }
+      ]
+    },
+    {
+      "id": "toml-06",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13724,
+      "base": "d2d57e3d7fc942e15136fcf0d3e50999cfe4ef76",
+      "head": "bb712f151ebc62fad928621448d1aea21be493b8",
+      "summary": "Remove support for Python 3.9",
+      "before": "b212f7488ea267d3bc67bf31fc6181e205c95a3110bf0342a26db04241137898",
+      "after": "6e16f99bf031aca12a3b5508357e7f7df73cd6f9adb86bdf4e3a29fc164d657f",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13724",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "放弃 Python 3.9，项目最低版本从 3.9 升至 3.10，同时更新目标版本与分类。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "changed"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-07",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13684,
+      "base": "57c15f758a67d5e4e79886d42cc58158c6a6345e",
+      "head": "bf92debb4fd874289f6aed29c6947b611b1de0ae",
+      "summary": "Fix passenv CI in tox ini and make tests insensitive to the presence of the CI env variable (#13684)",
+      "before": "15df636ea4b30a3237b540c72a0b194793481692d8af89e59fcae8a3d006df55",
+      "after": "b212f7488ea267d3bc67bf31fc6181e205c95a3110bf0342a26db04241137898",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13684",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "更新 pytest 标记清单。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-08",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13014,
+      "base": "748dae571d1c21c9aeb9f5199904a818d5e3a185",
+      "head": "67738403d7e14e0284f6c9f737e68de823760c33",
+      "summary": "Apply PEP 639 (#13014)",
+      "before": "d3ad5dee4f8536965faa95e27e813a062ffb82c8bb4ed8cee409b63cb5a43378",
+      "after": "15df636ea4b30a3237b540c72a0b194793481692d8af89e59fcae8a3d006df55",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13014",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "更换许可证声明格式和构建后端版本，不涉及运行依赖或所选字段。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-09",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13557,
+      "base": "ecc55b435ffd8be19146c75b215886d38421beed",
+      "head": "e6f24ed2dd6c8bfd5285e2c32bbf317d0fa48ad7",
+      "summary": "[pre-commit.ci] pre-commit autoupdate (#13557)",
+      "before": "86bb505046130f7ac5606d3ea50df8f5335103a57706ca2f73538775526a562d",
+      "after": "d3ad5dee4f8536965faa95e27e813a062ffb82c8bb4ed8cee409b63cb5a43378",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13557",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "调整 Ruff 与 pylint 检查项，未改变行宽。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-10",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13490,
+      "base": "01de0c1e4c2b6bd89e6b7e437f9e553ca4f880d2",
+      "head": "3e30eae05fcf37880db1db842d022d873cb2166d",
+      "summary": "pyproject.toml: remove unused ignore-list entry (#13490)",
+      "before": "270e5e283091df07d7c03d3634462385d886c691375afb10ee5f57c0c07f72d6",
+      "after": "86bb505046130f7ac5606d3ea50df8f5335103a57706ca2f73538775526a562d",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13490",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "仅修改拼写检查忽略词表。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-11",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13459,
+      "base": "9fc6db9a550544ce4fb1f889dde3cf1165e7e337",
+      "head": "7a481812a28b141171141abf39cc9bf351e0cbe1",
+      "summary": "Add pyright configuration",
+      "before": "1c0900bafbac544ce839ab1e7fb1e840709430631d2478fbb73da40e0d48fe82",
+      "after": "270e5e283091df07d7c03d3634462385d886c691375afb10ee5f57c0c07f72d6",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13459",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "添加 pyright 表。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "unrelated"
+        }
+      ]
+    },
+    {
+      "id": "toml-13",
+      "repo": "pytest-dev/pytest",
+      "path": "pyproject.toml",
+      "pr": 13317,
+      "base": "e34fc6205a7c3397378e0d9a35ee2e7cfd531d9b",
+      "head": "8e772b90d409729e38863dc2e3bbc23b1e1ae3f4",
+      "summary": "Specify minimum requirements for dependencies (#13317)",
+      "before": "18e3a9f25ce57ed859239c4e3ad75c30e5a042773296c5d7a9081b3086ef2eb6",
+      "after": "aa74f4e965cffae6fb8f3c76f1a97cfe22ac09726508846694dd68ebb9023378",
+      "kind": "toml",
+      "split": "additional",
+      "pr_url": "https://github.com/pytest-dev/pytest/pull/13317",
+      "base_license": "pytest-LICENSE-MIT.txt",
+      "head_license": "pytest-LICENSE-MIT.txt",
+      "reason": "项目运行依赖含 colorama、exceptiongroup、iniconfig 和 packaging 的版本要求发生变化。",
+      "anchors": [
+        {
+          "name": "version",
+          "selector": "project.requires-python",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "width",
+          "selector": "tool.ruff.line-length",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "tests",
+          "selector": "tool.pytest.ini_options.testpaths",
+          "panel": "main",
+          "expected": "unrelated"
+        },
+        {
+          "name": "deps",
+          "selector": "project.dependencies",
+          "panel": "probe",
+          "expected": "changed"
+        }
+      ]
+    }
+  ]
+}

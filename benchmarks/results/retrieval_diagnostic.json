@@ -1,0 +1,2127 @@
+{
+  "fixture_sha256": "c36819afa0733cc4f546652a503fe0a6115cf7ed0368544eeb75cfab0bd7c5c5",
+  "model": {
+    "id": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "sha256": {
+      "model.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    "config": {
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "passage_prefix": "",
+      "max_tokens": 512,
+      "batch_size": 16,
+      "pooling": "cls"
+    }
+  },
+  "top_k": 5,
+  "document_order": [
+    "audit.review",
+    "audit.rollback",
+    "audit.ci",
+    "audit.local",
+    "audit.boundary",
+    "audit.case",
+    "audit.tests",
+    "audit.constraint",
+    "audit.rule",
+    "audit.config",
+    "audit.symbol",
+    "audit.source",
+    "briefing.review",
+    "briefing.rollback",
+    "briefing.ci",
+    "briefing.local",
+    "briefing.boundary",
+    "briefing.case",
+    "briefing.tests",
+    "briefing.constraint",
+    "briefing.rule",
+    "briefing.config",
+    "briefing.symbol",
+    "briefing.source",
+    "coding.review",
+    "coding.rollback",
+    "coding.ci",
+    "coding.local",
+    "coding.boundary",
+    "coding.case",
+    "coding.tests",
+    "coding.constraint",
+    "coding.rule",
+    "coding.config",
+    "coding.symbol",
+    "coding.source",
+    "console.review",
+    "console.rollback",
+    "console.ci",
+    "console.local",
+    "console.boundary",
+    "console.case",
+    "console.tests",
+    "console.constraint",
+    "console.rule",
+    "console.config",
+    "console.symbol",
+    "console.source",
+    "context.review",
+    "context.rollback",
+    "context.ci",
+    "context.local",
+    "context.boundary",
+    "context.case",
+    "context.tests",
+    "context.constraint",
+    "context.rule",
+    "context.config",
+    "context.symbol",
+    "context.source",
+    "dispatch.review",
+    "dispatch.rollback",
+    "dispatch.ci",
+    "dispatch.local",
+    "dispatch.boundary",
+    "dispatch.case",
+    "dispatch.tests",
+    "dispatch.constraint",
+    "dispatch.rule",
+    "dispatch.config",
+    "dispatch.symbol",
+    "dispatch.source",
+    "evidence.review",
+    "evidence.rollback",
+    "evidence.ci",
+    "evidence.local",
+    "evidence.boundary",
+    "evidence.case",
+    "evidence.tests",
+    "evidence.constraint",
+    "evidence.rule",
+    "evidence.config",
+    "evidence.symbol",
+    "evidence.source",
+    "jobs.review",
+    "jobs.rollback",
+    "jobs.ci",
+    "jobs.local",
+    "jobs.boundary",
+    "jobs.case",
+    "jobs.tests",
+    "jobs.constraint",
+    "jobs.rule",
+    "jobs.config",
+    "jobs.symbol",
+    "jobs.source",
+    "limits.review",
+    "limits.rollback",
+    "limits.ci",
+    "limits.local",
+    "limits.boundary",
+    "limits.case",
+    "limits.tests",
+    "limits.constraint",
+    "limits.rule",
+    "limits.config",
+    "limits.symbol",
+    "limits.source",
+    "materials.review",
+    "materials.rollback",
+    "materials.ci",
+    "materials.local",
+    "materials.boundary",
+    "materials.case",
+    "materials.tests",
+    "materials.constraint",
+    "materials.rule",
+    "materials.config",
+    "materials.symbol",
+    "materials.source",
+    "mcp_http.review",
+    "mcp_http.rollback",
+    "mcp_http.ci",
+    "mcp_http.local",
+    "mcp_http.boundary",
+    "mcp_http.case",
+    "mcp_http.tests",
+    "mcp_http.constraint",
+    "mcp_http.rule",
+    "mcp_http.config",
+    "mcp_http.symbol",
+    "mcp_http.source",
+    "mcp_io.review",
+    "mcp_io.rollback",
+    "mcp_io.ci",
+    "mcp_io.local",
+    "mcp_io.boundary",
+    "mcp_io.case",
+    "mcp_io.tests",
+    "mcp_io.constraint",
+    "mcp_io.rule",
+    "mcp_io.config",
+    "mcp_io.symbol",
+    "mcp_io.source",
+    "memory.review",
+    "memory.rollback",
+    "memory.ci",
+    "memory.local",
+    "memory.boundary",
+    "memory.case",
+    "memory.tests",
+    "memory.constraint",
+    "memory.rule",
+    "memory.config",
+    "memory.symbol",
+    "memory.source",
+    "memory_cli.review",
+    "memory_cli.rollback",
+    "memory_cli.ci",
+    "memory_cli.local",
+    "memory_cli.boundary",
+    "memory_cli.case",
+    "memory_cli.tests",
+    "memory_cli.constraint",
+    "memory_cli.rule",
+    "memory_cli.config",
+    "memory_cli.symbol",
+    "memory_cli.source",
+    "parallel.review",
+    "parallel.rollback",
+    "parallel.ci",
+    "parallel.local",
+    "parallel.boundary",
+    "parallel.case",
+    "parallel.tests",
+    "parallel.constraint",
+    "parallel.rule",
+    "parallel.config",
+    "parallel.symbol",
+    "parallel.source",
+    "provider.review",
+    "provider.rollback",
+    "provider.ci",
+    "provider.local",
+    "provider.boundary",
+    "provider.case",
+    "provider.tests",
+    "provider.constraint",
+    "provider.rule",
+    "provider.config",
+    "provider.symbol",
+    "provider.source",
+    "ranking.review",
+    "ranking.rollback",
+    "ranking.ci",
+    "ranking.local",
+    "ranking.boundary",
+    "ranking.case",
+    "ranking.tests",
+    "ranking.constraint",
+    "ranking.rule",
+    "ranking.config",
+    "ranking.symbol",
+    "ranking.source",
+    "resources.review",
+    "resources.rollback",
+    "resources.ci",
+    "resources.local",
+    "resources.boundary",
+    "resources.case",
+    "resources.tests",
+    "resources.constraint",
+    "resources.rule",
+    "resources.config",
+    "resources.symbol",
+    "resources.source",
+    "retrieval_store.review",
+    "retrieval_store.rollback",
+    "retrieval_store.ci",
+    "retrieval_store.local",
+    "retrieval_store.boundary",
+    "retrieval_store.case",
+    "retrieval_store.tests",
+    "retrieval_store.constraint",
+    "retrieval_store.rule",
+    "retrieval_store.config",
+    "retrieval_store.symbol",
+    "retrieval_store.source",
+    "reviewer.review",
+    "reviewer.rollback",
+    "reviewer.ci",
+    "reviewer.local",
+    "reviewer.boundary",
+    "reviewer.case",
+    "reviewer.tests",
+    "reviewer.constraint",
+    "reviewer.rule",
+    "reviewer.config",
+    "reviewer.symbol",
+    "reviewer.source",
+    "runtime_http.review",
+    "runtime_http.rollback",
+    "runtime_http.ci",
+    "runtime_http.local",
+    "runtime_http.boundary",
+    "runtime_http.case",
+    "runtime_http.tests",
+    "runtime_http.constraint",
+    "runtime_http.rule",
+    "runtime_http.config",
+    "runtime_http.symbol",
+    "runtime_http.source",
+    "skills.review",
+    "skills.rollback",
+    "skills.ci",
+    "skills.local",
+    "skills.boundary",
+    "skills.case",
+    "skills.tests",
+    "skills.constraint",
+    "skills.rule",
+    "skills.config",
+    "skills.symbol",
+    "skills.source",
+    "streaming.review",
+    "streaming.rollback",
+    "streaming.ci",
+    "streaming.local",
+    "streaming.boundary",
+    "streaming.case",
+    "streaming.tests",
+    "streaming.constraint",
+    "streaming.rule",
+    "streaming.config",
+    "streaming.symbol",
+    "streaming.source",
+    "verification.review",
+    "verification.rollback",
+    "verification.ci",
+    "verification.local",
+    "verification.boundary",
+    "verification.case",
+    "verification.tests",
+    "verification.constraint",
+    "verification.rule",
+    "verification.config",
+    "verification.symbol",
+    "verification.source",
+    "workspace.review",
+    "workspace.rollback",
+    "workspace.ci",
+    "workspace.local",
+    "workspace.boundary",
+    "workspace.case",
+    "workspace.tests",
+    "workspace.constraint",
+    "workspace.rule",
+    "workspace.config",
+    "workspace.symbol",
+    "workspace.source"
+  ],
+  "loads": [
+    {
+      "count": 3,
+      "document_vectors_sha256": "bbf5bfedd0fcd0242917388b650ee66802486160cd0626f729eb48aec1abc660",
+      "query_vector_changes": 3,
+      "order_changes": 0,
+      "set_changes": 0,
+      "main_comparisons_per_arm": 15,
+      "baseline_matches": 15,
+      "reporelay_matches": 15,
+      "details": [
+        {
+          "query": "临时覆盖规则到期时如何恢复旧内容？",
+          "single_top_k": [
+            "memory.constraint",
+            "jobs.constraint",
+            "mcp_io.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "memory.constraint",
+            "jobs.constraint",
+            "mcp_io.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "query_vector_l2_delta": 0.10425516963005066,
+          "max_absolute_cosine_delta": 0.013119339942932129,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "memory.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6618335843086243,
+                0.6651938557624817
+              ]
+            },
+            "jobs.constraint": {
+              "lexical_rank": 6,
+              "semantic_ranks": [
+                8,
+                9
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5369354486465454,
+                0.5419363975524902
+              ]
+            },
+            "mcp_io.constraint": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                15,
+                17
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.5231822729110718,
+                0.5270113348960876
+              ]
+            },
+            "coding.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                16,
+                15
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.5208518505096436,
+                0.527999997138977
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                14,
+                13
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.5249799489974976,
+                0.5326396822929382
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "pytest 怎么验证编辑后的文件和检查命令？",
+          "single_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "batch_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "query_vector_l2_delta": 0.08799079805612564,
+          "max_absolute_cosine_delta": 0.009360164403915405,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "verification.tests": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6937503814697266,
+                0.6950350999832153
+              ]
+            },
+            "workspace.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                2,
+                4
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6547526121139526,
+                0.6506853103637695
+              ]
+            },
+            "verification.constraint": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                9,
+                9
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.6342050433158875,
+                0.6344945430755615
+              ]
+            },
+            "verification.config": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                7,
+                7
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.6406478881835938,
+                0.6378705501556396
+              ]
+            },
+            "jobs.tests": {
+              "lexical_rank": 11,
+              "semantic_ranks": [
+                5,
+                8
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6416418552398682,
+                0.6378127336502075
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "Redis 排名缓存失效后还能查到结果吗？",
+          "single_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.ci",
+            "retrieval_store.tests",
+            "retrieval_store.review",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.ci",
+            "retrieval_store.tests",
+            "retrieval_store.review",
+            "retrieval_store.constraint"
+          ],
+          "query_vector_l2_delta": 0.10755618661642075,
+          "max_absolute_cosine_delta": 0.01677188277244568,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "retrieval_store.config": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6460866332054138,
+                0.6551758050918579
+              ]
+            },
+            "retrieval_store.ci": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                3,
+                3
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.636037290096283,
+                0.6400302052497864
+              ]
+            },
+            "retrieval_store.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                6,
+                6
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.5726063251495361,
+                0.5812214612960815
+              ]
+            },
+            "retrieval_store.review": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.6487296223640442,
+                0.6602365970611572
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                4,
+                4
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6319988965988159,
+                0.6347678303718567
+              ]
+            }
+          },
+          "swaps": []
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "document_vectors_sha256": "bbf5bfedd0fcd0242917388b650ee66802486160cd0626f729eb48aec1abc660",
+      "query_vector_changes": 5,
+      "order_changes": 2,
+      "set_changes": 0,
+      "main_comparisons_per_arm": 25,
+      "baseline_matches": 25,
+      "reporelay_matches": 25,
+      "details": [
+        {
+          "query": "临时覆盖规则到期时如何恢复旧内容？",
+          "single_top_k": [
+            "memory.constraint",
+            "jobs.constraint",
+            "mcp_io.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "memory.constraint",
+            "jobs.constraint",
+            "mcp_io.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "query_vector_l2_delta": 0.10575951635837555,
+          "max_absolute_cosine_delta": 0.010191649198532104,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "memory.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6618332266807556,
+                0.6650744676589966
+              ]
+            },
+            "jobs.constraint": {
+              "lexical_rank": 6,
+              "semantic_ranks": [
+                8,
+                8
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5369356274604797,
+                0.5371911525726318
+              ]
+            },
+            "mcp_io.constraint": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                15,
+                14
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.5231820940971375,
+                0.5232827663421631
+              ]
+            },
+            "coding.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                16,
+                17
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.5208514928817749,
+                0.5191475749015808
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                14,
+                16
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.524979829788208,
+                0.5210174322128296
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "pytest 怎么验证编辑后的文件和检查命令？",
+          "single_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "batch_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "query_vector_l2_delta": 0.0934060737490654,
+          "max_absolute_cosine_delta": 0.01452481746673584,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "verification.tests": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6937509775161743,
+                0.6930946111679077
+              ]
+            },
+            "workspace.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6547526121139526,
+                0.6497156023979187
+              ]
+            },
+            "verification.constraint": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                9,
+                9
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.6342053413391113,
+                0.6302406191825867
+              ]
+            },
+            "verification.config": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                7,
+                6
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.6406483054161072,
+                0.6360255479812622
+              ]
+            },
+            "jobs.tests": {
+              "lexical_rank": 11,
+              "semantic_ranks": [
+                5,
+                7
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6416420340538025,
+                0.6337620615959167
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "Redis 排名缓存失效后还能查到结果吗？",
+          "single_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.ci",
+            "retrieval_store.tests",
+            "retrieval_store.review",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.ci",
+            "retrieval_store.tests",
+            "retrieval_store.review",
+            "retrieval_store.constraint"
+          ],
+          "query_vector_l2_delta": 0.10216621309518814,
+          "max_absolute_cosine_delta": 0.011464744806289673,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "retrieval_store.config": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6460866928100586,
+                0.6492909789085388
+              ]
+            },
+            "retrieval_store.ci": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                3,
+                3
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6360376477241516,
+                0.6361677050590515
+              ]
+            },
+            "retrieval_store.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                6,
+                6
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.5726062059402466,
+                0.5743529200553894
+              ]
+            },
+            "retrieval_store.review": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.6487298011779785,
+                0.6496821045875549
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                4,
+                4
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6319990754127502,
+                0.6323870420455933
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "Markdown 章节之外的改动是否影响来源校验？",
+          "single_top_k": [
+            "coding.rollback",
+            "jobs.rollback",
+            "reviewer.rollback",
+            "context.rollback",
+            "materials.constraint"
+          ],
+          "batch_top_k": [
+            "coding.rollback",
+            "jobs.rollback",
+            "context.rollback",
+            "materials.constraint",
+            "reviewer.rollback"
+          ],
+          "query_vector_l2_delta": 0.10651280730962753,
+          "max_absolute_cosine_delta": 0.017676442861557007,
+          "top_k_order_equal": false,
+          "top_k_set_equal": true,
+          "details": {
+            "coding.rollback": {
+              "lexical_rank": 16,
+              "semantic_ranks": [
+                7,
+                6
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.49943050742149353,
+                0.4953121542930603
+              ]
+            },
+            "jobs.rollback": {
+              "lexical_rank": 21,
+              "semantic_ranks": [
+                5,
+                4
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5029998421669006,
+                0.4988872706890106
+              ]
+            },
+            "reviewer.rollback": {
+              "lexical_rank": 28,
+              "semantic_ranks": [
+                3,
+                5
+              ],
+              "fused_ranks": [
+                3,
+                5
+              ],
+              "cosines": [
+                0.5084169507026672,
+                0.49856892228126526
+              ]
+            },
+            "context.rollback": {
+              "lexical_rank": 18,
+              "semantic_ranks": [
+                10,
+                8
+              ],
+              "fused_ranks": [
+                4,
+                3
+              ],
+              "cosines": [
+                0.4980519711971283,
+                0.4949018657207489
+              ]
+            },
+            "materials.constraint": {
+              "lexical_rank": 13,
+              "semantic_ranks": [
+                16,
+                13
+              ],
+              "fused_ranks": [
+                5,
+                4
+              ],
+              "cosines": [
+                0.49345964193344116,
+                0.4914689362049103
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "reviewer.rollback",
+                "context.rollback"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.01036497950553894,
+                0.0036670565605163574
+              ]
+            },
+            {
+              "pair": [
+                "reviewer.rollback",
+                "materials.constraint"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.014957308769226074,
+                0.0070999860763549805
+              ]
+            }
+          ]
+        },
+        {
+          "query": "run_reads 并行读取怎样保证回执顺序？",
+          "single_top_k": [
+            "parallel.tests",
+            "parallel.constraint",
+            "ranking.tests",
+            "parallel.local",
+            "context.constraint"
+          ],
+          "batch_top_k": [
+            "parallel.tests",
+            "parallel.constraint",
+            "ranking.tests",
+            "context.constraint",
+            "parallel.local"
+          ],
+          "query_vector_l2_delta": 0.09751391410827637,
+          "max_absolute_cosine_delta": 0.013158142566680908,
+          "top_k_order_equal": false,
+          "top_k_set_equal": true,
+          "details": {
+            "parallel.tests": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6962563991546631,
+                0.6928654313087463
+              ]
+            },
+            "parallel.constraint": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                9,
+                7
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6479948163032532,
+                0.648308277130127
+              ]
+            },
+            "ranking.tests": {
+              "lexical_rank": 12,
+              "semantic_ranks": [
+                11,
+                10
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.6450620889663696,
+                0.6448964476585388
+              ]
+            },
+            "parallel.local": {
+              "lexical_rank": 20,
+              "semantic_ranks": [
+                6,
+                9
+              ],
+              "fused_ranks": [
+                4,
+                5
+              ],
+              "cosines": [
+                0.650726318359375,
+                0.6455479860305786
+              ]
+            },
+            "context.constraint": {
+              "lexical_rank": 7,
+              "semantic_ranks": [
+                20,
+                18
+              ],
+              "fused_ranks": [
+                5,
+                4
+              ],
+              "cosines": [
+                0.6330633163452148,
+                0.6345762610435486
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "parallel.local",
+                "context.constraint"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.017663002014160156,
+                0.01097172498703003
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "count": 8,
+      "document_vectors_sha256": "bbf5bfedd0fcd0242917388b650ee66802486160cd0626f729eb48aec1abc660",
+      "query_vector_changes": 8,
+      "order_changes": 5,
+      "set_changes": 3,
+      "main_comparisons_per_arm": 40,
+      "baseline_matches": 40,
+      "reporelay_matches": 40,
+      "details": [
+        {
+          "query": "临时覆盖规则到期时如何恢复旧内容？",
+          "single_top_k": [
+            "memory.constraint",
+            "jobs.constraint",
+            "mcp_io.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "memory.constraint",
+            "mcp_io.constraint",
+            "jobs.constraint",
+            "coding.constraint",
+            "retrieval_store.constraint"
+          ],
+          "query_vector_l2_delta": 0.12199430167675018,
+          "max_absolute_cosine_delta": 0.019429683685302734,
+          "top_k_order_equal": false,
+          "top_k_set_equal": true,
+          "details": {
+            "memory.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6618332266807556,
+                0.6500958800315857
+              ]
+            },
+            "jobs.constraint": {
+              "lexical_rank": 6,
+              "semantic_ranks": [
+                8,
+                11
+              ],
+              "fused_ranks": [
+                2,
+                3
+              ],
+              "cosines": [
+                0.5369356274604797,
+                0.5316280722618103
+              ]
+            },
+            "mcp_io.constraint": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                15,
+                14
+              ],
+              "fused_ranks": [
+                3,
+                2
+              ],
+              "cosines": [
+                0.5231820940971375,
+                0.5217837691307068
+              ]
+            },
+            "coding.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                16,
+                18
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.5208514928817749,
+                0.5137826800346375
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                14,
+                20
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.524979829788208,
+                0.512980043888092
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "jobs.constraint",
+                "mcp_io.constraint"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.013753533363342285,
+                0.009844303131103516
+              ]
+            }
+          ]
+        },
+        {
+          "query": "pytest 怎么验证编辑后的文件和检查命令？",
+          "single_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "batch_top_k": [
+            "verification.tests",
+            "workspace.tests",
+            "verification.constraint",
+            "verification.config",
+            "jobs.tests"
+          ],
+          "query_vector_l2_delta": 0.11278945207595825,
+          "max_absolute_cosine_delta": 0.014756560325622559,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "verification.tests": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6937509775161743,
+                0.690545380115509
+              ]
+            },
+            "workspace.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6547526121139526,
+                0.6490554809570312
+              ]
+            },
+            "verification.constraint": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                9,
+                8
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.6342053413391113,
+                0.6309226751327515
+              ]
+            },
+            "verification.config": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                7,
+                6
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.6406483054161072,
+                0.6324849128723145
+              ]
+            },
+            "jobs.tests": {
+              "lexical_rank": 11,
+              "semantic_ranks": [
+                5,
+                7
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6416420340538025,
+                0.6324039101600647
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "Redis 排名缓存失效后还能查到结果吗？",
+          "single_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.ci",
+            "retrieval_store.tests",
+            "retrieval_store.review",
+            "retrieval_store.constraint"
+          ],
+          "batch_top_k": [
+            "retrieval_store.config",
+            "retrieval_store.tests",
+            "retrieval_store.constraint",
+            "retrieval_store.ci",
+            "retrieval_store.review"
+          ],
+          "query_vector_l2_delta": 0.11871086061000824,
+          "max_absolute_cosine_delta": 0.009767204523086548,
+          "top_k_order_equal": false,
+          "top_k_set_equal": true,
+          "details": {
+            "retrieval_store.config": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                2,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6460866928100586,
+                0.6470506191253662
+              ]
+            },
+            "retrieval_store.ci": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                3,
+                4
+              ],
+              "fused_ranks": [
+                2,
+                4
+              ],
+              "cosines": [
+                0.6360376477241516,
+                0.6317468285560608
+              ]
+            },
+            "retrieval_store.tests": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                6,
+                6
+              ],
+              "fused_ranks": [
+                3,
+                2
+              ],
+              "cosines": [
+                0.5726062059402466,
+                0.5685960650444031
+              ]
+            },
+            "retrieval_store.review": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                1,
+                2
+              ],
+              "fused_ranks": [
+                4,
+                5
+              ],
+              "cosines": [
+                0.6487298011779785,
+                0.6462982892990112
+              ]
+            },
+            "retrieval_store.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                4,
+                3
+              ],
+              "fused_ranks": [
+                5,
+                3
+              ],
+              "cosines": [
+                0.6319990754127502,
+                0.6337004899978638
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "retrieval_store.ci",
+                "retrieval_store.tests"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.06343144178390503,
+                0.06315076351165771
+              ]
+            },
+            {
+              "pair": [
+                "retrieval_store.ci",
+                "retrieval_store.constraint"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.004038572311401367,
+                -0.0019536614418029785
+              ]
+            },
+            {
+              "pair": [
+                "retrieval_store.review",
+                "retrieval_store.constraint"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.01673072576522827,
+                0.012597799301147461
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Markdown 章节之外的改动是否影响来源校验？",
+          "single_top_k": [
+            "coding.rollback",
+            "jobs.rollback",
+            "reviewer.rollback",
+            "context.rollback",
+            "materials.constraint"
+          ],
+          "batch_top_k": [
+            "coding.rollback",
+            "jobs.rollback",
+            "context.rollback",
+            "reviewer.rollback",
+            "materials.rollback"
+          ],
+          "query_vector_l2_delta": 0.12500795722007751,
+          "max_absolute_cosine_delta": 0.019126832485198975,
+          "top_k_order_equal": false,
+          "top_k_set_equal": false,
+          "details": {
+            "coding.rollback": {
+              "lexical_rank": 16,
+              "semantic_ranks": [
+                7,
+                4
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.49943050742149353,
+                0.5038047432899475
+              ]
+            },
+            "jobs.rollback": {
+              "lexical_rank": 21,
+              "semantic_ranks": [
+                5,
+                2
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5029998421669006,
+                0.5064006447792053
+              ]
+            },
+            "reviewer.rollback": {
+              "lexical_rank": 28,
+              "semantic_ranks": [
+                3,
+                3
+              ],
+              "fused_ranks": [
+                3,
+                4
+              ],
+              "cosines": [
+                0.5084169507026672,
+                0.5057852864265442
+              ]
+            },
+            "context.rollback": {
+              "lexical_rank": 18,
+              "semantic_ranks": [
+                10,
+                5
+              ],
+              "fused_ranks": [
+                4,
+                3
+              ],
+              "cosines": [
+                0.4980519711971283,
+                0.5034072399139404
+              ]
+            },
+            "materials.constraint": {
+              "lexical_rank": 13,
+              "semantic_ranks": [
+                16,
+                18
+              ],
+              "fused_ranks": [
+                5,
+                6
+              ],
+              "cosines": [
+                0.49345964193344116,
+                0.48862460255622864
+              ]
+            },
+            "materials.rollback": {
+              "lexical_rank": 23,
+              "semantic_ranks": [
+                8,
+                8
+              ],
+              "fused_ranks": [
+                6,
+                5
+              ],
+              "cosines": [
+                0.49913322925567627,
+                0.5009922385215759
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "reviewer.rollback",
+                "context.rollback"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                0.01036497950553894,
+                0.0023780465126037598
+              ]
+            },
+            {
+              "pair": [
+                "materials.constraint",
+                "materials.rollback"
+              ],
+              "crossed_k": true,
+              "cosine_gap_a_minus_b": [
+                -0.005673587322235107,
+                -0.01236763596534729
+              ]
+            }
+          ]
+        },
+        {
+          "query": "run_reads 并行读取怎样保证回执顺序？",
+          "single_top_k": [
+            "parallel.tests",
+            "parallel.constraint",
+            "ranking.tests",
+            "parallel.local",
+            "context.constraint"
+          ],
+          "batch_top_k": [
+            "parallel.tests",
+            "parallel.constraint",
+            "parallel.local",
+            "ranking.tests",
+            "workspace.constraint"
+          ],
+          "query_vector_l2_delta": 0.12791237235069275,
+          "max_absolute_cosine_delta": 0.012696325778961182,
+          "top_k_order_equal": false,
+          "top_k_set_equal": false,
+          "details": {
+            "parallel.tests": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6962563991546631,
+                0.6909834146499634
+              ]
+            },
+            "parallel.constraint": {
+              "lexical_rank": 4,
+              "semantic_ranks": [
+                9,
+                7
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.6479948163032532,
+                0.6489793062210083
+              ]
+            },
+            "ranking.tests": {
+              "lexical_rank": 12,
+              "semantic_ranks": [
+                11,
+                11
+              ],
+              "fused_ranks": [
+                3,
+                4
+              ],
+              "cosines": [
+                0.6450620889663696,
+                0.6446774005889893
+              ]
+            },
+            "parallel.local": {
+              "lexical_rank": 20,
+              "semantic_ranks": [
+                6,
+                4
+              ],
+              "fused_ranks": [
+                4,
+                3
+              ],
+              "cosines": [
+                0.650726318359375,
+                0.6627418398857117
+              ]
+            },
+            "context.constraint": {
+              "lexical_rank": 7,
+              "semantic_ranks": [
+                20,
+                25
+              ],
+              "fused_ranks": [
+                5,
+                6
+              ],
+              "cosines": [
+                0.6330633163452148,
+                0.6238456964492798
+              ]
+            },
+            "workspace.constraint": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                29,
+                23
+              ],
+              "fused_ranks": [
+                8,
+                5
+              ],
+              "cosines": [
+                0.6203039884567261,
+                0.6263265609741211
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "ranking.tests",
+                "parallel.local"
+              ],
+              "crossed_k": false,
+              "cosine_gap_a_minus_b": [
+                -0.005664229393005371,
+                -0.018064439296722412
+              ]
+            },
+            {
+              "pair": [
+                "context.constraint",
+                "workspace.constraint"
+              ],
+              "crossed_k": true,
+              "cosine_gap_a_minus_b": [
+                0.01275932788848877,
+                -0.0024808645248413086
+              ]
+            }
+          ]
+        },
+        {
+          "query": "模型共享词元预算时，在途请求怎么扣减？",
+          "single_top_k": [
+            "limits.constraint",
+            "briefing.constraint",
+            "ranking.constraint",
+            "provider.ci",
+            "limits.ci"
+          ],
+          "batch_top_k": [
+            "limits.constraint",
+            "briefing.constraint",
+            "ranking.constraint",
+            "provider.ci",
+            "limits.ci"
+          ],
+          "query_vector_l2_delta": 0.10581459105014801,
+          "max_absolute_cosine_delta": 0.018869370222091675,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "limits.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.5812576413154602,
+                0.5826544165611267
+              ]
+            },
+            "briefing.constraint": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                3,
+                3
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5699384212493896,
+                0.5647305250167847
+              ]
+            },
+            "ranking.constraint": {
+              "lexical_rank": 8,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.576347827911377,
+                0.5726280808448792
+              ]
+            },
+            "provider.ci": {
+              "lexical_rank": 6,
+              "semantic_ranks": [
+                5,
+                6
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.4864315688610077,
+                0.478646457195282
+              ]
+            },
+            "limits.ci": {
+              "lexical_rank": 14,
+              "semantic_ranks": [
+                9,
+                5
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.48212161660194397,
+                0.4795837700366974
+              ]
+            }
+          },
+          "swaps": []
+        },
+        {
+          "query": "StreamPreview 断流后的会话记录还在吗？",
+          "single_top_k": [
+            "streaming.constraint",
+            "console.review",
+            "streaming.review",
+            "memory.boundary",
+            "jobs.review"
+          ],
+          "batch_top_k": [
+            "streaming.constraint",
+            "console.review",
+            "streaming.review",
+            "memory.boundary",
+            "resources.boundary"
+          ],
+          "query_vector_l2_delta": 0.14179673790931702,
+          "max_absolute_cosine_delta": 0.023108989000320435,
+          "top_k_order_equal": false,
+          "top_k_set_equal": false,
+          "details": {
+            "streaming.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                7,
+                10
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.5327521562576294,
+                0.5324611067771912
+              ]
+            },
+            "console.review": {
+              "lexical_rank": 6,
+              "semantic_ranks": [
+                3,
+                5
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5464479923248291,
+                0.5448029041290283
+              ]
+            },
+            "streaming.review": {
+              "lexical_rank": 11,
+              "semantic_ranks": [
+                1,
+                2
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.5563939213752747,
+                0.5542258620262146
+              ]
+            },
+            "memory.boundary": {
+              "lexical_rank": 27,
+              "semantic_ranks": [
+                2,
+                1
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.5504567623138428,
+                0.5554388761520386
+              ]
+            },
+            "jobs.review": {
+              "lexical_rank": 20,
+              "semantic_ranks": [
+                9,
+                11
+              ],
+              "fused_ranks": [
+                5,
+                6
+              ],
+              "cosines": [
+                0.5301654934883118,
+                0.530482292175293
+              ]
+            },
+            "resources.boundary": {
+              "lexical_rank": 24,
+              "semantic_ranks": [
+                10,
+                8
+              ],
+              "fused_ranks": [
+                7,
+                5
+              ],
+              "cosines": [
+                0.5291328430175781,
+                0.5328399538993835
+              ]
+            }
+          },
+          "swaps": [
+            {
+              "pair": [
+                "jobs.review",
+                "resources.boundary"
+              ],
+              "crossed_k": true,
+              "cosine_gap_a_minus_b": [
+                0.0010326504707336426,
+                -0.002357661724090576
+              ]
+            }
+          ]
+        },
+        {
+          "query": "本机 MCP 服务如何限制连接端口和 Host？",
+          "single_top_k": [
+            "mcp_http.constraint",
+            "mcp_http.source",
+            "mcp_http.ci",
+            "mcp_http.rule",
+            "runtime_http.ci"
+          ],
+          "batch_top_k": [
+            "mcp_http.constraint",
+            "mcp_http.source",
+            "mcp_http.ci",
+            "mcp_http.rule",
+            "runtime_http.ci"
+          ],
+          "query_vector_l2_delta": 0.13335543870925903,
+          "max_absolute_cosine_delta": 0.023172646760940552,
+          "top_k_order_equal": true,
+          "top_k_set_equal": true,
+          "details": {
+            "mcp_http.constraint": {
+              "lexical_rank": 1,
+              "semantic_ranks": [
+                1,
+                1
+              ],
+              "fused_ranks": [
+                1,
+                1
+              ],
+              "cosines": [
+                0.6092650294303894,
+                0.601373553276062
+              ]
+            },
+            "mcp_http.source": {
+              "lexical_rank": 2,
+              "semantic_ranks": [
+                5,
+                5
+              ],
+              "fused_ranks": [
+                2,
+                2
+              ],
+              "cosines": [
+                0.5755525231361389,
+                0.5625086426734924
+              ]
+            },
+            "mcp_http.ci": {
+              "lexical_rank": 5,
+              "semantic_ranks": [
+                3,
+                3
+              ],
+              "fused_ranks": [
+                3,
+                3
+              ],
+              "cosines": [
+                0.6020904183387756,
+                0.593363344669342
+              ]
+            },
+            "mcp_http.rule": {
+              "lexical_rank": 3,
+              "semantic_ranks": [
+                6,
+                6
+              ],
+              "fused_ranks": [
+                4,
+                4
+              ],
+              "cosines": [
+                0.5723058581352234,
+                0.5594027638435364
+              ]
+            },
+            "runtime_http.ci": {
+              "lexical_rank": 9,
+              "semantic_ranks": [
+                2,
+                2
+              ],
+              "fused_ranks": [
+                5,
+                5
+              ],
+              "cosines": [
+                0.6071651577949524,
+                0.6012178063392639
+              ]
+            }
+          },
+          "swaps": []
+        }
+      ]
+    }
+  ]
+}

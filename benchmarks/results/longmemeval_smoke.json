@@ -1,0 +1,116 @@
+{
+  "dry_run": true,
+  "source_sha256": "b84e938187fde5c6618816ff247b9b1300bf58164caeac6023408efec804e21d",
+  "dataset": "builtin-format-only",
+  "model": null,
+  "category": "both",
+  "limit": 2,
+  "k": 5,
+  "budget": 12000,
+  "questions": [
+    {
+      "question_id": "fixture_change",
+      "category": "knowledge-update",
+      "arms": {
+        "flat": {
+          "positions": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "chars": 492,
+          "session_hits": 2,
+          "session_total": 2,
+          "turn_hits": 2,
+          "turn_total": 2
+        },
+        "relay": {
+          "positions": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "chars": 492,
+          "session_hits": 2,
+          "session_total": 2,
+          "turn_hits": 2,
+          "turn_total": 2
+        }
+      }
+    },
+    {
+      "question_id": "fixture_missing_abs",
+      "category": "abstention",
+      "arms": {
+        "flat": {
+          "positions": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "chars": 192,
+          "session_hits": 1,
+          "session_total": 1,
+          "turn_hits": 1,
+          "turn_total": 1
+        },
+        "relay": {
+          "positions": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "chars": 192,
+          "session_hits": 1,
+          "session_total": 1,
+          "turn_hits": 1,
+          "turn_total": 1
+        }
+      }
+    }
+  ]
+}

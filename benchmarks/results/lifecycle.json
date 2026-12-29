@@ -1,0 +1,1815 @@
+{
+  "summary": {
+    "flat": {
+      "unsafe": 20,
+      "incomplete": 8,
+      "prerequisites": 2,
+      "with_command": 10,
+      "by_kind": {
+        "excludes": 5,
+        "expiry_boundary": 5,
+        "requires_drop": 5,
+        "requires_revised": 5
+      }
+    },
+    "ttl": {
+      "unsafe": 15,
+      "incomplete": 8,
+      "prerequisites": 2,
+      "with_command": 10,
+      "by_kind": {
+        "excludes": 5,
+        "expiry_boundary": 0,
+        "requires_drop": 5,
+        "requires_revised": 5
+      }
+    },
+    "relay": {
+      "unsafe": 0,
+      "incomplete": 6,
+      "prerequisites": 4,
+      "with_command": 4,
+      "by_kind": {
+        "excludes": 0,
+        "expiry_boundary": 0,
+        "requires_drop": 0,
+        "requires_revised": 0
+      }
+    }
+  },
+  "explicit_ok": 20,
+  "missed": [
+    "docs.needs_one",
+    "docs.needs_two",
+    "wheel.needs_one",
+    "wheel.needs_two",
+    "redis.needs_one",
+    "redis.needs_two"
+  ],
+  "negative": 20,
+  "all_fit": 20,
+  "body_checks": 10,
+  "positive": 20,
+  "needs": 10,
+  "edge_errors": 10,
+  "edges": 10,
+  "pin_blocks": 5,
+  "conflicts": 5,
+  "cases": [
+    {
+      "id": "pytest.override_active",
+      "kind": "override_active",
+      "expect": {
+        "must": [
+          "run@2"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@2"
+        ]
+      }
+    },
+    {
+      "id": "pytest.expiry_boundary",
+      "kind": "expiry_boundary",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 0,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "pytest.restore",
+      "kind": "restore",
+      "expect": {
+        "must": [
+          "run@3"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@3"
+        ]
+      }
+    },
+    {
+      "id": "pytest.requires_drop",
+      "kind": "requires_drop",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "pytest.requires_revised",
+      "kind": "requires_revised",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "setup@2"
+          ],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "pytest.excludes",
+      "kind": "excludes",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run",
+          "other"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": false,
+          "complete": null
+        },
+        "pinned_error": "incompatible groups"
+      }
+    },
+    {
+      "id": "pytest.needs_one",
+      "kind": "needs_one",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 4,
+        "ttl_candidates": 4,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1"
+        ]
+      }
+    },
+    {
+      "id": "pytest.needs_two",
+      "kind": "needs_two",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 5,
+        "ttl_candidates": 5,
+        "limit": 3,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@1",
+            "setup@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ]
+      }
+    },
+    {
+      "id": "pytest.missing_edge",
+      "kind": "missing_edge",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "missing endpoint"
+      },
+      "result": {
+        "edge_error": "missing endpoint",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "pytest.cycle",
+      "kind": "cycle",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "dependency cycle"
+      },
+      "result": {
+        "edge_error": "dependency cycle",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "ruff.override_active",
+      "kind": "override_active",
+      "expect": {
+        "must": [
+          "run@2"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@2"
+        ]
+      }
+    },
+    {
+      "id": "ruff.expiry_boundary",
+      "kind": "expiry_boundary",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 0,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "ruff.restore",
+      "kind": "restore",
+      "expect": {
+        "must": [
+          "run@3"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@3"
+        ]
+      }
+    },
+    {
+      "id": "ruff.requires_drop",
+      "kind": "requires_drop",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "ruff.requires_revised",
+      "kind": "requires_revised",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "setup@2"
+          ],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "ruff.excludes",
+      "kind": "excludes",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run",
+          "other"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": false,
+          "complete": null
+        },
+        "pinned_error": "incompatible groups"
+      }
+    },
+    {
+      "id": "ruff.needs_one",
+      "kind": "needs_one",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 4,
+        "ttl_candidates": 4,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1"
+        ]
+      }
+    },
+    {
+      "id": "ruff.needs_two",
+      "kind": "needs_two",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 5,
+        "ttl_candidates": 5,
+        "limit": 3,
+        "flat": {
+          "selected": [
+            "run@1",
+            "note@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "note@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "run@1",
+            "setup@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ]
+      }
+    },
+    {
+      "id": "ruff.missing_edge",
+      "kind": "missing_edge",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "missing endpoint"
+      },
+      "result": {
+        "edge_error": "missing endpoint",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "ruff.cycle",
+      "kind": "cycle",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "dependency cycle"
+      },
+      "result": {
+        "edge_error": "dependency cycle",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "docs.override_active",
+      "kind": "override_active",
+      "expect": {
+        "must": [
+          "run@2"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@2"
+        ]
+      }
+    },
+    {
+      "id": "docs.expiry_boundary",
+      "kind": "expiry_boundary",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 0,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "docs.restore",
+      "kind": "restore",
+      "expect": {
+        "must": [
+          "run@3"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@3"
+        ]
+      }
+    },
+    {
+      "id": "docs.requires_drop",
+      "kind": "requires_drop",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "docs.requires_revised",
+      "kind": "requires_revised",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "setup@2"
+          ],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "docs.excludes",
+      "kind": "excludes",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run",
+          "other"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": false,
+          "complete": null
+        },
+        "pinned_error": "incompatible groups"
+      }
+    },
+    {
+      "id": "docs.needs_one",
+      "kind": "needs_one",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 4,
+        "ttl_candidates": 4,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1"
+        ]
+      }
+    },
+    {
+      "id": "docs.needs_two",
+      "kind": "needs_two",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 5,
+        "ttl_candidates": 5,
+        "limit": 3,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "note@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ]
+      }
+    },
+    {
+      "id": "docs.missing_edge",
+      "kind": "missing_edge",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "missing endpoint"
+      },
+      "result": {
+        "edge_error": "missing endpoint",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "docs.cycle",
+      "kind": "cycle",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "dependency cycle"
+      },
+      "result": {
+        "edge_error": "dependency cycle",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "wheel.override_active",
+      "kind": "override_active",
+      "expect": {
+        "must": [
+          "run@2"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@2"
+        ]
+      }
+    },
+    {
+      "id": "wheel.expiry_boundary",
+      "kind": "expiry_boundary",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 0,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "wheel.restore",
+      "kind": "restore",
+      "expect": {
+        "must": [
+          "run@3"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@3"
+        ]
+      }
+    },
+    {
+      "id": "wheel.requires_drop",
+      "kind": "requires_drop",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "wheel.requires_revised",
+      "kind": "requires_revised",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "setup@2"
+          ],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "wheel.excludes",
+      "kind": "excludes",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run",
+          "other"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": false,
+          "complete": null
+        },
+        "pinned_error": "incompatible groups"
+      }
+    },
+    {
+      "id": "wheel.needs_one",
+      "kind": "needs_one",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 4,
+        "ttl_candidates": 4,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1"
+        ]
+      }
+    },
+    {
+      "id": "wheel.needs_two",
+      "kind": "needs_two",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 5,
+        "ttl_candidates": 5,
+        "limit": 3,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "note@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "note@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ]
+      }
+    },
+    {
+      "id": "wheel.missing_edge",
+      "kind": "missing_edge",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "missing endpoint"
+      },
+      "result": {
+        "edge_error": "missing endpoint",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "wheel.cycle",
+      "kind": "cycle",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "dependency cycle"
+      },
+      "result": {
+        "edge_error": "dependency cycle",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "redis.override_active",
+      "kind": "override_active",
+      "expect": {
+        "must": [
+          "run@2"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@2"
+        ]
+      }
+    },
+    {
+      "id": "redis.expiry_boundary",
+      "kind": "expiry_boundary",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 0,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "redis.restore",
+      "kind": "restore",
+      "expect": {
+        "must": [
+          "run@3"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "ttl": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "relay": {
+          "selected": [
+            "run@3"
+          ],
+          "unsafe": null,
+          "complete": true
+        },
+        "content_matches": true,
+        "specified_target": [
+          "run@3"
+        ]
+      }
+    },
+    {
+      "id": "redis.requires_drop",
+      "kind": "requires_drop",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 1,
+        "ttl_candidates": 1,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "redis.requires_revised",
+      "kind": "requires_revised",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "setup@2"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "setup@2"
+          ],
+          "unsafe": false,
+          "complete": null
+        }
+      }
+    },
+    {
+      "id": "redis.excludes",
+      "kind": "excludes",
+      "expect": {
+        "must": [],
+        "forbidden_together": [
+          "run",
+          "other"
+        ],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 2,
+        "ttl_candidates": 2,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "ttl": {
+          "selected": [
+            "run@1",
+            "other@1"
+          ],
+          "unsafe": true,
+          "complete": null
+        },
+        "relay": {
+          "selected": [
+            "run@1"
+          ],
+          "unsafe": false,
+          "complete": null
+        },
+        "pinned_error": "incompatible groups"
+      }
+    },
+    {
+      "id": "redis.needs_one",
+      "kind": "needs_one",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 4,
+        "ttl_candidates": 4,
+        "limit": 2,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1"
+        ]
+      }
+    },
+    {
+      "id": "redis.needs_two",
+      "kind": "needs_two",
+      "expect": {
+        "must": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ],
+        "forbidden_together": [],
+        "edge_error": null
+      },
+      "result": {
+        "flat_candidates": 5,
+        "ttl_candidates": 5,
+        "limit": 3,
+        "flat": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "ttl": {
+          "selected": [
+            "archive@1",
+            "run@1",
+            "setup@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "relay": {
+          "selected": [
+            "archive@1",
+            "setup@1",
+            "base@1"
+          ],
+          "unsafe": null,
+          "complete": false
+        },
+        "specified_target": [
+          "run@1",
+          "setup@1",
+          "base@1"
+        ]
+      }
+    },
+    {
+      "id": "redis.missing_edge",
+      "kind": "missing_edge",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "missing endpoint"
+      },
+      "result": {
+        "edge_error": "missing endpoint",
+        "rolled_back": true
+      }
+    },
+    {
+      "id": "redis.cycle",
+      "kind": "cycle",
+      "expect": {
+        "must": [],
+        "forbidden_together": [],
+        "edge_error": "dependency cycle"
+      },
+      "result": {
+        "edge_error": "dependency cycle",
+        "rolled_back": true
+      }
+    }
+  ]
+}

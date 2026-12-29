@@ -1,0 +1,99 @@
+[
+  {
+    "question_id": "fixture_change",
+    "question_type": "knowledge-update",
+    "question": "Which build system do I use now?",
+    "question_date": "2024/03/12 (Tue) 09:00",
+    "answer": "Hatch",
+    "haystack_dates": [
+      "2024/01/08 (Mon) 09:00",
+      "2024/03/08 (Fri) 09:00",
+      "2024/03/10 (Sun) 09:00"
+    ],
+    "haystack_session_ids": [
+      "answer_old",
+      "answer_new",
+      "other"
+    ],
+    "answer_session_ids": [
+      "answer_old",
+      "answer_new"
+    ],
+    "haystack_sessions": [
+      [
+        {
+          "role": "user",
+          "content": "I use setuptools as my build system.",
+          "has_answer": true
+        },
+        {
+          "role": "assistant",
+          "content": "Which Python version are you using?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I switched my build system to Hatch.",
+          "has_answer": true
+        },
+        {
+          "role": "assistant",
+          "content": "Hatch supports several build and testing workflows."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Do I need documentation?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "It can help new users."
+        }
+      ]
+    ]
+  },
+  {
+    "question_id": "fixture_missing_abs",
+    "question_type": "knowledge-update",
+    "question": "What is the name of my new release manager?",
+    "question_date": "2024/03/09 (Sat) 09:00",
+    "answer": "Insufficient information.",
+    "haystack_dates": [
+      "2024/03/01 (Fri) 12:00",
+      "2024/03/02 (Sat) 10:00"
+    ],
+    "haystack_session_ids": [
+      "answer_distractor",
+      "other"
+    ],
+    "answer_session_ids": [
+      "answer_distractor"
+    ],
+    "haystack_sessions": [
+      [
+        {
+          "role": "user",
+          "content": "We changed our release process.",
+          "has_answer": true
+        },
+        {
+          "role": "assistant",
+          "content": "How will you manage the new release?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Our test machines run Linux."
+        },
+        {
+          "role": "assistant",
+          "content": "Ok."
+        }
+      ]
+    ]
+  }
+]

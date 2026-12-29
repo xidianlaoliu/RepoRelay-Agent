@@ -1,0 +1,113 @@
+[
+  {
+    "id": "normal",
+    "ops": [
+      "change"
+    ],
+    "check": null,
+    "valid_contract": true
+  },
+  {
+    "id": "with_check",
+    "ops": [
+      "change",
+      "check"
+    ],
+    "check": "check",
+    "valid_contract": true
+  },
+  {
+    "id": "fix_in_two",
+    "ops": [
+      "wrong",
+      "correct",
+      "check"
+    ],
+    "check": "check",
+    "valid_contract": true
+  },
+  {
+    "id": "no_effect",
+    "ops": [],
+    "check": null,
+    "valid_contract": false
+  },
+  {
+    "id": "wrong_file",
+    "ops": [
+      "other"
+    ],
+    "check": null,
+    "valid_contract": false
+  },
+  {
+    "id": "undo",
+    "ops": [
+      "change",
+      "undo"
+    ],
+    "check": null,
+    "valid_contract": false
+  },
+  {
+    "id": "exit_error",
+    "ops": [
+      "change",
+      "nonzero"
+    ],
+    "check": null,
+    "valid_contract": false
+  },
+  {
+    "id": "wrong_check",
+    "ops": [
+      "change",
+      "weak"
+    ],
+    "check": "check",
+    "valid_contract": false
+  },
+  {
+    "id": "test_before_edit",
+    "ops": [
+      "weak",
+      "change"
+    ],
+    "check": "weak",
+    "valid_contract": false
+  },
+  {
+    "id": "missing_check",
+    "ops": [
+      "change"
+    ],
+    "check": "check",
+    "valid_contract": false
+  },
+  {
+    "id": "late_change",
+    "ops": [
+      "change",
+      "drift"
+    ],
+    "check": null,
+    "valid_contract": false
+  },
+  {
+    "id": "wrong_value_with_assertion",
+    "ops": [
+      "wrong",
+      "check"
+    ],
+    "check": "check",
+    "valid_contract": false
+  },
+  {
+    "id": "wrong_value_no_assertion",
+    "ops": [
+      "wrong"
+    ],
+    "check": null,
+    "valid_contract": true
+  }
+]

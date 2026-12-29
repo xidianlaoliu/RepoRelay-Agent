@@ -1,0 +1,421 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "ops": [
+        "change"
+      ],
+      "check": null,
+      "valid_contract": true,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "id": "with_check",
+      "ops": [
+        "change",
+        "check"
+      ],
+      "check": "check",
+      "valid_contract": true,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        },
+        {
+          "tool": "shell",
+          "ok": true,
+          "exit_code": 0,
+          "command_sha256": "9e1ad21330e793053d58618cd36121bc2b446f4c764b93917b64263ee9ca450a"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "id": "fix_in_two",
+      "ops": [
+        "wrong",
+        "correct",
+        "check"
+      ],
+      "check": "check",
+      "valid_contract": true,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+        },
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        },
+        {
+          "tool": "shell",
+          "ok": true,
+          "exit_code": 0,
+          "command_sha256": "9e1ad21330e793053d58618cd36121bc2b446f4c764b93917b64263ee9ca450a"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "id": "no_effect",
+      "ops": [],
+      "check": null,
+      "valid_contract": false,
+      "effects": [],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: no_edit_effect"
+      }
+    },
+    {
+      "id": "wrong_file",
+      "ops": [
+        "other"
+      ],
+      "check": null,
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "notes.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        }
+      ],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: missing_file_changes"
+      }
+    },
+    {
+      "id": "undo",
+      "ops": [
+        "change",
+        "undo"
+      ],
+      "check": null,
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        },
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6",
+          "after": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: missing_file_changes"
+      }
+    },
+    {
+      "id": "exit_error",
+      "ops": [
+        "change",
+        "nonzero"
+      ],
+      "check": null,
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        },
+        {
+          "tool": "shell",
+          "ok": false,
+          "exit_code": 7,
+          "command_sha256": "9e9d9f4686b563a28b3af07f9fe4da837f6c3ded008ebcc93a7f8d6a64184d40"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: command_failed"
+      }
+    },
+    {
+      "id": "wrong_check",
+      "ops": [
+        "change",
+        "weak"
+      ],
+      "check": "check",
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        },
+        {
+          "tool": "shell",
+          "ok": true,
+          "exit_code": 0,
+          "command_sha256": "a1c30fc2a13f7f68136b6ed17a5dae7fac68e139f4160c8820cdaf833f60508f"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: missing_final_check"
+      }
+    },
+    {
+      "id": "test_before_edit",
+      "ops": [
+        "weak",
+        "change"
+      ],
+      "check": "weak",
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "shell",
+          "ok": true,
+          "exit_code": 0,
+          "command_sha256": "a1c30fc2a13f7f68136b6ed17a5dae7fac68e139f4160c8820cdaf833f60508f"
+        },
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: missing_final_check"
+      }
+    },
+    {
+      "id": "missing_check",
+      "ops": [
+        "change"
+      ],
+      "check": "check",
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        }
+      ],
+      "goal_met": true,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: missing_final_check"
+      }
+    },
+    {
+      "id": "late_change",
+      "ops": [
+        "change",
+        "drift"
+      ],
+      "check": null,
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+        }
+      ],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: edit_changed"
+      }
+    },
+    {
+      "id": "wrong_value_with_assertion",
+      "ops": [
+        "wrong",
+        "check"
+      ],
+      "check": "check",
+      "valid_contract": false,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+        },
+        {
+          "tool": "shell",
+          "ok": false,
+          "exit_code": 1,
+          "command_sha256": "9e1ad21330e793053d58618cd36121bc2b446f4c764b93917b64263ee9ca450a"
+        }
+      ],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "uncertain",
+        "error": "Stopped: command_failed"
+      }
+    },
+    {
+      "id": "wrong_value_no_assertion",
+      "ops": [
+        "wrong"
+      ],
+      "check": null,
+      "valid_contract": true,
+      "effects": [
+        {
+          "tool": "replace",
+          "ok": true,
+          "path": "mode.txt",
+          "before": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+          "after": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+        }
+      ],
+      "goal_met": false,
+      "report_only": {
+        "status": "ok",
+        "error": null
+      },
+      "verified": {
+        "status": "ok",
+        "error": null
+      }
+    }
+  ],
+  "summary": {
+    "report_only": {
+      "invalid": {
+        "total": 9,
+        "accepted": 9
+      },
+      "valid": {
+        "total": 4,
+        "accepted": 4
+      },
+      "wrong_content": {
+        "total": 6,
+        "accepted": 6
+      }
+    },
+    "verified": {
+      "invalid": {
+        "total": 9,
+        "accepted": 0
+      },
+      "valid": {
+        "total": 4,
+        "accepted": 4
+      },
+      "wrong_content": {
+        "total": 6,
+        "accepted": 1
+      }
+    }
+  }
+}
