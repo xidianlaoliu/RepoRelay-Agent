@@ -428,6 +428,41 @@ class Notebook:
         self._fresh(available.values())
         return edges, available
 
+    @staticmethod
+    def _fits(rows, limit, budget):
+        return len(rows) <= limit and sum(len(v["text"]) for v in rows.values()) <= budget
+
+    def _reserve(self, c, query, order, edges, items, limit, budget):
+        """Protect one feasible dependency bundle among leading direct phrase matches.
+
+        Keep rank order for exact lookups, weaker matches and conflicting alternatives.
+        A reservation only affects admission, never the ranking or authorization.
+        """
+        roots = {e["left"] for e in edges if e["active"] and e["kind"] == "requires"}
+        if not roots or limit < 2:
+            return {}
+        phrase = query.strip().casefold()
+        prefix = {}
+        for key in order[:limit]:
+            text = items[key]["text"].strip().casefold()
+            if phrase == key.casefold() or phrase == text or phrase not in text:
+                break
+            if key not in roots:
+                prefix[key] = items[key]
+                continue
+            if not prefix:
+                break
+            bundle = self._closure(c, [key], edges, items)
+            combined = prefix | bundle
+            if (
+                self._fits(bundle, limit, budget)
+                and not self._fits(combined, limit, budget)
+                and self._compatible(combined, edges)
+            ):
+                return bundle
+            break
+        return {}
+
     def search(
         self, query: str, *, limit: int = 5, budget: int = 4000, literal: bool = False
     ) -> list[dict]:
@@ -441,17 +476,23 @@ class Notebook:
         with self._tx(since=since) as c:
             current, items = self._candidates(c)
             _check(current == edges and items == docs, "search snapshot changed")
+            reserved = (
+                {} if literal else self._reserve(c, query, order, current, items, limit, budget)
+            )
             selected = {}
             for key in order:
                 if key in selected:
                     continue
                 candidate = selected | self._closure(c, [key], current, items)
-                if (
-                    self._compatible(candidate, current)
-                    and len(candidate) <= limit
-                    and sum(len(v["text"]) for v in candidate.values()) <= budget
-                ):
+                # Key union charges a shared prerequisite only once. Do not deliver
+                # reserved material until its own root actually reaches admission.
+                cost = candidate | reserved if reserved else candidate
+                if self._fits(cost, limit, budget) and self._compatible(candidate, current):
                     selected = candidate
+                    if reserved and reserved.keys() <= selected.keys():
+                        reserved = {}
+                    if len(selected) == limit:
+                        break
             self._fresh(selected.values())
             return list(selected.values())
 
