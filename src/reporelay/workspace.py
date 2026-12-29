@@ -73,6 +73,12 @@ def _path(name: str, *, file=False) -> Path:
     return path
 
 
+def skill_path(name: str) -> Path:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", name):
+        raise ValueError("技能名称无效")
+    return _path(f"skills/{name}/SKILL.md", file=True)
+
+
 def _text(data: bytes) -> str:
     if len(data) > MAX_BYTES or b"\0" in data:
         raise ValueError("只支持不超过 1 MiB 的 UTF-8 文本")
@@ -315,7 +321,21 @@ class Workspace:
         )
         return Patch(str(p), old, new, _display(preview) or f"新建空文件 {p}")
 
-    def apply(self, patch: Patch) -> str:
+    def create_skill(self, name: str, text: str) -> str:
+        """Create only the approved skill. The caller must already have consent."""
+        path = skill_path(name)
+        if not text.strip() or "\0" in text or len(text.encode()) > 32 * 1024:
+            raise ValueError("技能必须是非空、至多 32 KiB 的 UTF-8 文本")
+        parent = Path()
+        for part in path.parent.parts:
+            with self._directory(parent) as fd, suppress(FileExistsError):
+                os.mkdir(part, mode=0o700, dir_fd=fd)
+            parent /= part
+        # apply reopens each directory without following links. old=None disallows
+        # replacing any file (even an empty one) and uses an exclusive link at commit.
+        return self.apply(Patch(str(path), None, text, ""), private_new=True)
+
+    def apply(self, patch: Patch, *, private_new: bool = False) -> str:
         p = _path(patch.path, file=True)
         _text(patch.new.encode())
         ticket = uuid4().hex
@@ -327,7 +347,7 @@ class Workspace:
             backup = {
                 "path": str(p),
                 "old": old.text if old else None,
-                "mode": old.mode if old else 0o644,
+                "mode": old.mode if old else (0o600 if private_new else 0o644),
             }
             with record.open("x", encoding="utf8") as stream:
                 json.dump(backup, stream)

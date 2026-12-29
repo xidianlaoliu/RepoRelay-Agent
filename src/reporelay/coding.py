@@ -122,6 +122,7 @@ class Assistant:
         role: str = "developer",
         inputs: dict | None = None,
         skill_name: str | None = None,
+        auto_skill: bool = False,
         image: str | None = None,
         effects: list[dict] | None = None,
     ) -> str:
@@ -139,7 +140,16 @@ class Assistant:
             extras["handoff"] = self.pinned.material()
         if inputs:
             extras["prerequisite_reports"] = inputs
-        if skill_name:
+        if auto_skill and skill_name is not None:
+            raise ValueError("不能同时指定和自动匹配技能")
+        if auto_skill:
+            from .skills import selected_skill
+
+            selected = selected_skill(w, question)
+            if selected:
+                name, text = selected
+                extras["skill"] = {"name": name, "text": text}
+        elif skill_name:
             extras["skill"] = skill(w, skill_name)
         attachment = image_url(w, image) if image else None
         writable = self.approve is not None and role in ("edit", "developer")

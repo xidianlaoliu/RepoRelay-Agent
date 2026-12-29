@@ -48,6 +48,10 @@ uv run reporelay chat --stream
 
 需要再核对任务目标时，使用 [`team --review`](docs/reviewer.md) 让只读评审检查结果。加上 `--rework 1` 可在驳回后返工一次。复杂的研究步骤可用 [`--subplan`](docs/subplan.md) 拆分为一层只读子计划。两项能力都按需启用，会增加模型调用。
 
+## 项目技能
+
+[技能指南](docs/skills.md)介绍了如何用 `skill match` 预览匹配、用 `chat --auto-skill` 按需加载项目技能。一次已完成的会话问答可以经人工确认存为草稿，草稿默认不参与自动匹配。
+
 ## 本机任务接口
 
 [Runtime HTTP API](docs/runtime-http.md) 允许同一台机器上的应用提交、查询和取消研究任务。服务只返回任务状态，不回传问题和答案正文。启动服务不会启动模型，执行任务需另行运行 `jobs work`。
@@ -68,4 +72,4 @@ uv run reporelay chat --stream
 
 以下内容为后续迭代目标。
 
-- **集成与演进**　SDK、Skill 自动匹配与经验沉淀
+- **集成与演进**　SDK

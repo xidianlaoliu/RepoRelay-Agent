@@ -87,13 +87,25 @@ def parser():
     chat = add("chat", "对话与工具调用。不传问题时进入交互终端")
     chat.add_argument("question", nargs="?")
     chat.add_argument("--session", help="单次对话指定会话后，最多保留八轮历史")
-    chat.add_argument("--skill", help="显式指定 skills/NAME/SKILL.md")
+    skill_options = chat.add_mutually_exclusive_group()
+    skill_options.add_argument(
+        "--auto-skill", action="store_true", help="从当前项目按标题和描述匹配最多一项技能"
+    )
+    skill_options.add_argument("--skill", help="显式指定 skills/NAME/SKILL.md")
     chat.add_argument("--image", help="显式发送本地图片，请先检查画面内容")
     chat.add_argument("--consult", action="store_true", help="允许请求独立只读子任务")
     chat.add_argument("--mcp-http", metavar="URL", help="连接须经审批的本机 MCP HTTP 工具服务")
     chat.add_argument(
         "--mcp", nargs=argparse.REMAINDER, help="可信外部工具服务的程序与参数，必须最后给出"
     )
+    skills = add("skill", "本地匹配项目技能，或将一次已完成的问答存为草稿").add_subparsers(
+        dest="skill_action", required=True
+    )
+    skills.add_parser("match", help="查看匹配的技能名称").add_argument("question")
+    save = skills.add_parser("save", help="从具名会话预览经验草稿")
+    save.add_argument("name")
+    save.add_argument("--session", required=True)
+    save.add_argument("--apply", action="store_true", help="显示完整草稿并请求人工批准")
     plan = add("plan", "让模型产生结构化计划，不执行")
     plan.add_argument("goal")
     group = add("team", "读取并校验项目内计划 JSON，显式执行时可启用多个 Agent")
@@ -303,7 +315,11 @@ async def _chat(project, args, pinned):
                         pinned=pinned,
                     )
                     return await agent.chat(
-                        question, session=session, skill_name=args.skill, image=args.image
+                        question,
+                        session=session,
+                        skill_name=args.skill,
+                        auto_skill=args.auto_skill,
+                        image=args.image,
                     )
             finally:
                 run.log("summary", **{k: v for k, v in run.summary().items() if k != "run"})
@@ -421,6 +437,22 @@ async def _agent(project, args):
 async def _ops(project, args):
     w = project.workspace
     match args.command:
+        case "skill":
+            from .skills import draft_skill, match_skill
+
+            if args.skill_action == "match":
+                return {"skill": match_skill(w, args.question)}
+            text = draft_skill(project, args.session, args.name)
+            target = f"skills/{args.name}/SKILL.md"
+            if not args.apply:
+                return {"path": target, "draft": text}
+            await _approval(
+                args, "skill_save", f"创建项目技能草稿（可能被 Git 跟踪） {target}\n{text}"
+            )
+            if draft_skill(project, args.session, args.name) != text:
+                raise Stopped("skill_draft_changed")
+            with _effect(args, "skill_save"):
+                return w.create_skill(args.name, text)
         case "shell":
             await _approval(args, "shell", "执行本机命令（非沙箱）\n" + encode(args.script))
             with _effect(args, "shell") as outcome:

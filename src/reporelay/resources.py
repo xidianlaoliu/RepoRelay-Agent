@@ -2,11 +2,10 @@
 
 import ast
 import base64
-import re
 from io import BytesIO
 from pathlib import Path
 
-from .workspace import Workspace
+from .workspace import Workspace, skill_path
 
 _IMAGE_TYPES = {".png": "PNG", ".jpeg": "JPEG", ".jpg": "JPEG", ".webp": "WEBP"}
 
@@ -19,9 +18,7 @@ def _text(workspace: Workspace, path: str, limit: int) -> str:
 
 
 def skill(workspace: Workspace, name: str) -> str:
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", name):
-        raise ValueError("技能名称无效")
-    text = _text(workspace, f"skills/{name}/SKILL.md", 32 * 1024)
+    text = _text(workspace, str(skill_path(name)), 32 * 1024)
     if not text.strip():
         raise ValueError("技能内容为空")
     return text
