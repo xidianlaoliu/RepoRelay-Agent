@@ -438,7 +438,7 @@ class Notebook:
         protected = set()
         roots = {e["left"] for e in edges if e["active"] and e["kind"] == "requires"}
         phrase = query.strip().casefold()
-        signals = {t for t in terms(phrase) if len(t) > 1} if roots and not literal else set()
+        signals = set(terms(phrase)) if roots and not literal else set()
         matches = {}
 
         def hits(key):
@@ -462,7 +462,7 @@ class Notebook:
                 if (
                     len(group) == 1
                     or not signals
-                    or not hits(key)
+                    or not any(len(t) > 1 for t in hits(key))
                     or not self._fits(group, limit, budget)
                 ):
                     continue
@@ -470,11 +470,14 @@ class Notebook:
                 # matched query term of each discarded single, even under character pressure.
                 keep = protected.union(group)
                 covered = set().union(*(hits(k) for k in keep))
+                retains_phrase = any(phrase in items[k]["text"].casefold() for k in keep)
                 for prior in reversed(selected):
                     if prior in keep or phrase in (
                         prior.casefold(),
                         items[prior]["text"].strip().casefold(),
                     ):
+                        continue
+                    if not retains_phrase and phrase in items[prior]["text"].casefold():
                         continue
                     if hits(prior) and hits(prior) <= covered:
                         del candidate[prior]

@@ -88,3 +88,15 @@ def test_failed_exchange_does_not_partially_remove_candidates(tmp_path):
     b.connect("three", "four")
     # Dropping "two" alone is insufficient. The log is the unique match for "log".
     assert keys(b, "build log details", limit=2) == ["one", "two"]
+
+
+def test_version_digit_and_contiguous_phrase_are_not_lost(tmp_path):
+    b = Notebook(tmp_path / "notes", "p")
+    b.put("release", "pytest 8 release notes", expected=0)
+    b.put("old", "pytest 7 command", expected=0)
+    b.put("dependency", "isolated runner", expected=0)
+    b.connect("old", "dependency")
+    assert keys(b, "pytest 8", limit=2)[0] == "release"
+    b.put("old", "pytest migration from 8 to 7", expected=1)
+    b.connect("old", "dependency", expected=1)
+    assert "release" in keys(b, "pytest 8", limit=2)
