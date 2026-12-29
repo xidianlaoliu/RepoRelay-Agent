@@ -67,11 +67,17 @@ class Run:
         return left
 
     def use_tool(self, name: str):
+        self.use_tools([name])
+
+    def use_tools(self, names: list[str]):
+        """Admit a complete batch before dispatching any of its workers."""
         self.remaining()
-        if self.tools >= self.limits.tools:
+        if self.tools + len(names) > self.limits.tools:
             raise Stopped("tool_limit")
-        self.tools += 1
-        self.log("tool", name=name, index=self.tools)
+        first = self.tools + 1
+        self.tools += len(names)
+        for index, name in enumerate(names, first):
+            self.log("tool", name=name, index=index)
 
     def summary(self):
         return dict(

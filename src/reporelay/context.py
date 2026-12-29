@@ -103,6 +103,7 @@ class Context:
         instructions: str = "",
         tools: list[dict] | None = None,
         image: str | None = None,
+        parallel: bool = False,
     ) -> Request:
         """Drop old complete turns first; compact receipts without repeating their effects."""
         past = list(history)
@@ -132,7 +133,12 @@ class Context:
                 data["omitted_turns"] = len(history) - len(past)
             content = encode({"request": question}) + "\n" + observation(data)
             return Request(
-                instructions, content, tools or [], image=image, transcript=tuple(transcript)
+                instructions,
+                content,
+                tools or [],
+                image=image,
+                transcript=tuple(transcript),
+                parallel=parallel,
             )
 
         body = render()

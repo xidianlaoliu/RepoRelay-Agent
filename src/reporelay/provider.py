@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from . import credentials
+from .parallel import MAX_READS, validate_reads
 from .privacy import encode, require_safe
 
 
@@ -20,6 +21,11 @@ class Request:
     force: bool = False
     image: str | None = None
     transcript: tuple[dict, ...] = ()
+    parallel: bool = False
+
+    def __post_init__(self):
+        if self.parallel and self.force:
+            raise ValueError("强制结构化输出只允许单个动作")
 
     @property
     def size(self) -> int:
@@ -34,7 +40,7 @@ class Request:
             instructions=self.instructions,
             input=[{"role": "user", "content": body}, *self.transcript],
             tools=self.tools,
-            parallel_tool_calls=False,
+            parallel_tool_calls=self.parallel,
             tool_choice="required" if self.force else "auto",
             truncation="disabled",
         )
@@ -52,6 +58,7 @@ class Reply:
     text: str = ""
     action: Action | None = None
     usage: tuple[int, int] | None = None
+    actions: tuple[Action, ...] = ()
 
 
 class Model(Protocol):
@@ -82,7 +89,13 @@ def arguments(raw: str) -> dict:
     return data
 
 
-def parse(response, cap: int | None = None) -> Reply:
+def parse(
+    response,
+    cap: int | None = None,
+    *,
+    parallel: bool = False,
+    tools: list[dict] | None = None,
+) -> Reply:
     u = response.usage
     usage = None
     if (
@@ -111,20 +124,34 @@ def parse(response, cap: int | None = None) -> Reply:
     try:
         if any(it.type not in {"reasoning", "function_call", "message"} for it in response.output):
             raise ValueError
-        if len(calls) > 1:
+        if len(calls) > (MAX_READS if parallel else 1):
             raise ValueError
-        action = None
-        if calls:
-            item = calls[0]
-            if not item.call_id or not item.name or len(item.arguments) > 150000:
+        actions = []
+        for item in calls:
+            if (
+                not isinstance(item.call_id, str)
+                or not item.call_id.strip()
+                or not isinstance(item.name, str)
+                or not item.name.strip()
+                or not isinstance(item.arguments, str)
+                or len(item.arguments) > 150000
+            ):
                 raise ValueError
             action = Action(item.call_id, item.name, arguments(item.arguments))
             require_safe([action.id, action.name, action.arguments])
+            actions.append(action)
         text = response.output_text
         require_safe(text)
-        if not action and not text.strip():
+        if not actions and not text.strip():
             raise ValueError
-        return Reply(text, action, usage)
+        if len(actions) > 1:
+            batch = tuple(actions)
+            validate_reads(batch)
+            offered = {t.get("name") for t in tools or [] if t.get("type") == "function"}
+            if any(action.name not in offered for action in batch):
+                raise ValueError
+            return Reply(text, usage=usage, actions=batch)
+        return Reply(text, actions[0] if actions else None, usage)
     except (TypeError, AttributeError, ValueError, RecursionError):
         raise ProviderError("模型输出不完整、格式不合法或可能包含敏感信息", usage) from None
 
@@ -186,7 +213,7 @@ class OpenAIModel:
                 response = await self.client.responses.create(
                     **params, store=False, max_output_tokens=cap
                 )
-            return parse(response, cap)
+            return parse(response, cap, parallel=request.parallel, tools=request.tools)
         except (ProviderError, TimeoutError, asyncio.CancelledError):
             raise
         except Exception as exc:
