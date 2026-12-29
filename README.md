@@ -1,0 +1,63 @@
+# RepoRelay
+
+**面向研发交接的本地 Coding Agent · Python 3.12+**
+
+你让 Agent 修改构建脚本，它生成了补丁，停在终端等你确认。审批期间，同事更新了测试规范，要求测试命令增加网络限制。此时你点了同意，旧补丁还该写入仓库吗？
+
+RepoRelay 在模型推理前后、人工同意修改后，都会重新核查已绑定的交接依据。发现依据变了，就在写入前停下来，等你重新评估并确认新版本。
+
+[快速上手](#快速上手) · [交接工作流](docs/commands.md) · [上下文设计](docs/agent-context.md) · [检索与存储](docs/retrieval-quickstart.md) · [评测说明](docs/evaluation.md) · [路线图](#未来路线图)
+
+## 快速上手
+
+安装 Python 3.12+ 和 [uv](https://docs.astral.sh/uv/)，在仓库根目录依次运行以下命令。演示使用临时账本，无需 API 密钥。
+
+```bash
+uv sync
+uv run reporelay demo --handoff
+```
+
+演示中，测试命令会带上网络限制。修改无关段落不会让交接失效，修改规则原文则会阻断交付。重新确认后，交接版本推进至 `build@2`。
+
+如需在线对话，在交互终端中设置密钥。第一条命令会隐藏输入。在线对话调用 OpenAI API，按接口用量计费。
+
+```bash
+uv run reporelay auth set
+uv run reporelay chat
+```
+
+## 从交接到执行
+
+| 你想做什么 | RepoRelay 如何处理 |
+| --- | --- |
+| 找到测试命令和运行前提 | `brief` 检索项目记忆，沿已登记的依赖补齐必要条件 |
+| 把规则交给下一位开发者 | `compose` 发布交接组，`handoff` 核对指定版本，`ask` 按需读组并选择引用 |
+| 带着同一份约束分工 | `plan`、`team` 和单次 `chat` 可用 `--group` 指定交接版本。团队按 DAG 并行处理只读任务，编辑任务独占执行 |
+
+运行时支持共享预算、工具大结果分页与基础 [stdio MCP](docs/mcp.md)。
+
+<details>
+<summary>查看架构图 · 哪几步需要调用模型？</summary>
+
+![RepoRelay 任务规划、上下文装配与执行检查](docs/images/task.png)
+
+</details>
+
+## 设计取舍
+
+版本与依赖关系保存在本地 SQLite 中。来源可以绑定到 Markdown 区块、TOML 字段或 Python 符号，减少无关文本变动引起的误判。
+
+检索默认使用本地 BM25。需要语义检索时，可选用 pgvector 计算向量距离，通过 RRF 融合名次，再用 Cross-Encoder 精排。Redis 仅缓存排名，交付前仍由本地账本复核。
+
+## 安全边界
+
+当前版本需要手动登记依赖和来源。Shell 工具具备本机用户权限，执行外部命令前请审慎确认。交接核查可以拦截依据已失效的操作，无法保证模型输出正确。任务返回成功后仍需检查实际文件和测试结果。
+
+## 未来路线图
+
+以下内容均为后续迭代目标，尚未包含在 v0.1.0 中。
+
+- **优先推进**　完善终端实时流式展示
+- **执行与校验**　执行结果独立验证、同轮多工具并发、自动 Reviewer 与驳回返工、嵌套 Plan-and-Execute
+- **协议与治理**　MCP HTTP 支持、完整操作审计日志
+- **集成与演进**　Runtime HTTP API、SDK、Skill 自动匹配与经验沉淀

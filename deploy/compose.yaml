@@ -1,0 +1,28 @@
+name: reporelay-retrieval
+services:
+  pg:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: ${RR_PG_PASSWORD:?generate a local database password}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["vectors:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "relay", "-d", "relay"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      REDIS_PASSWORD: ${RR_REDIS_PASSWORD:?generate a local cache password}
+    command: ["sh", "-ec", 'exec redis-server --save "" --appendonly no --requirepass "$$REDIS_PASSWORD"']
+    ports: ["127.0.0.1:56379:6379"]
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  vectors: {}

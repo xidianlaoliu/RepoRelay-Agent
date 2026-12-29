@@ -1,0 +1,26 @@
+.venv/
+.env*
+*.key
+*.pem
+*.log
+*.sqlite*
+*.db*
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.cache/
+.DS_Store
+.reporelay/
+dist/
+build/
+*.py[cod]
+openai.env
+
+# Local drafts, credentials, model files and generated plans
+.local-notes/
+*.env
+*.onnx
+*.onnx_data
+review-plan.json
