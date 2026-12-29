@@ -367,7 +367,7 @@ class Assistant:
 
     async def _consent(self, name: str, detail: str):
         require_safe(detail)
-        allowed = self.approve is not None and await self.approve(detail)
+        allowed = self.approve is not None and (await self.approve(detail)) is True
         self.run.log("approval", name=name, ok=allowed)
         if not allowed:
             raise Stopped("approval_denied")

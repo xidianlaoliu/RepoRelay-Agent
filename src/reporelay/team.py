@@ -51,6 +51,15 @@ async def propose(goal: str, model: Model, run: Run, pinned: PinnedContext | Non
     return validate_plan(encode(action.arguments))
 
 
+async def plan_document(
+    goal: str, model: Model, run: Run, pinned: PinnedContext | None = None
+) -> dict:
+    document = (await propose(goal, model, run, pinned)).model_dump()
+    if pinned:
+        document["handoff_id"] = pinned.identity
+    return document
+
+
 def _task(step: Step) -> str:
     if step.role != "edit":
         return step.task
@@ -135,7 +144,7 @@ async def team(
     if agent.pinned and checkpoint:
         raise ValueError("绑定交接组的任务不复用历史检查点")
     if any(s.role == "edit" for s in plan.steps) and not agent.approve:
-        raise ValueError("计划包含 edit 步骤，必须在交互终端明确启用 --write")
+        raise ValueError("计划包含 edit 步骤，请在终端启用 --write 或由 SDK 提供逐次审批回调")
 
     async def work(step: Step, inputs: dict[str, str]) -> str | tuple[str, EditEvidence]:
         agent.run.log("start_step", step=step.id, role=step.role)

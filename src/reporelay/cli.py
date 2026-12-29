@@ -24,7 +24,7 @@ from .materials import PinnedContext
 from .privacy import encode, require_safe, terminal
 from .project import Project, identifier
 from .provider import OpenAIModel, ProviderError, arguments
-from .team import propose, split, team, validate_plan
+from .team import plan_document, split, team, validate_plan
 
 
 class Parser(argparse.ArgumentParser):
@@ -393,10 +393,7 @@ async def _agent(project, args):
                 case "ask":
                     return await query.answer(model, run, args.confirm)
                 case "plan":
-                    output = (await propose(args.goal, model, run, pinned)).model_dump()
-                    if pinned:
-                        output["handoff_id"] = pinned.identity
-                    return output
+                    return await plan_document(args.goal, model, run, pinned)
                 case "team":
                     agent = Assistant(
                         project,
