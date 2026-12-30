@@ -1,0 +1,20 @@
+(version 1)
+(deny default)
+
+; Only the pinned interpreter may start. No process-fork or network grants.
+(allow process-exec (literal (param "PYTHON")))
+; setuptools asks os.uname() for the wheel platform.
+(allow sysctl-read
+    (sysctl-name "kern.ostype") (sysctl-name "kern.osrelease")
+    (sysctl-name "kern.version") (sysctl-name "kern.hostname") (sysctl-name "hw.machine"))
+(allow file-read*
+    (literal "/") (literal "/dev/null") (literal "/dev/urandom")
+    (subpath "/System/Library") (subpath "/usr/lib") (subpath "/usr/share")
+    (subpath (param "PREFIX")) (subpath (param "VENV"))
+    (subpath (param "PROJECT")) (subpath (param "SCRATCH")))
+; uv's interpreter alias and SQLite's parent-directory stat calls.
+(allow file-read-metadata
+    (literal (param "ALIAS"))
+    (path-ancestors (param "PROJECT")) (path-ancestors (param "SCRATCH")))
+(allow file-write* (subpath (param "OUT")) (subpath (param "SCRATCH")))
+(allow file-write-data (literal "/dev/null"))

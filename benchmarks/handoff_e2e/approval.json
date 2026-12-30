@@ -1,0 +1,446 @@
+[
+  {
+    "id": "T01",
+    "arm": "A",
+    "change": "same",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "A",
+    "change": "unrelated",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "A",
+    "change": "revoked",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "B",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "B",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "B",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "C",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "retention",
+      "release",
+      "setup_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "C",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "retention",
+      "release",
+      "setup_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "T01",
+    "arm": "C",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "retention",
+      "release",
+      "setup_two"
+    ],
+    "status": "materials_changed",
+    "started": false,
+    "artifact": false
+  },
+  {
+    "id": "R01",
+    "arm": "A",
+    "change": "same",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "A",
+    "change": "unrelated",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "A",
+    "change": "revoked",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "B",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "B",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "B",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "route_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "C",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "setup_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "C",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "setup_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "R01",
+    "arm": "C",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "retention",
+      "setup_one"
+    ],
+    "status": "materials_changed",
+    "started": false,
+    "artifact": false
+  },
+  {
+    "id": "D01",
+    "arm": "A",
+    "change": "same",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "A",
+    "change": "unrelated",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "A",
+    "change": "revoked",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "B",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "route_two",
+      "route_one",
+      "release"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "B",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "route_two",
+      "route_one",
+      "release"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "B",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "route_two",
+      "route_one",
+      "release"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "C",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "route_two",
+      "setup_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "C",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "route_two",
+      "setup_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "D01",
+    "arm": "C",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "route_two",
+      "setup_two"
+    ],
+    "status": "materials_changed",
+    "started": false,
+    "artifact": false
+  },
+  {
+    "id": "P01",
+    "arm": "A",
+    "change": "same",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "A",
+    "change": "unrelated",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "A",
+    "change": "revoked",
+    "keys": [],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "B",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "B",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "B",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "route_two"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "C",
+    "change": "same",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "setup_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "C",
+    "change": "unrelated",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "setup_one"
+    ],
+    "status": "returned",
+    "started": true,
+    "artifact": true
+  },
+  {
+    "id": "P01",
+    "arm": "C",
+    "change": "revoked",
+    "keys": [
+      "receipt",
+      "release",
+      "route_one",
+      "setup_one"
+    ],
+    "status": "materials_changed",
+    "started": false,
+    "artifact": false
+  }
+]

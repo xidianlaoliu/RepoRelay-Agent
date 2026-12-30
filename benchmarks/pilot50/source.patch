@@ -1,0 +1,330 @@
+diff --git a/src/reporelay/cli.py b/src/reporelay/cli.py
+index 06c18e8..8fd5786 100644
+--- a/src/reporelay/cli.py
++++ b/src/reporelay/cli.py
+@@ -20,7 +20,7 @@ from .coding import Assistant
+ from .demo import tour
+ from .jobs import Jobs
+ from .limits import Limits, Run, Stopped
+-from .materials import PinnedContext
++from .materials import PinnedContext, shell_bindings
+ from .privacy import encode, require_safe, terminal
+ from .project import Project, identifier
+ from .provider import OpenAIModel, ProviderError, arguments
+@@ -135,6 +135,13 @@ def parser():
+     for cmd in (chat, group):
+         cmd.add_argument("--write", action="store_true", help="启用逐次人工审批的编辑和 Shell")
+         cmd.add_argument("--recall", action="store_true", help="按问题补充本分区项目记忆")
++        cmd.add_argument(
++            "--shell-rule",
++            action="append",
++            nargs=2,
++            metavar=("NAME@REV", "COMMAND"),
++            help="为完整 Shell 命令绑定已发布规则组，可重复。启用后拒绝未登记的命令，仍须逐次审批",
++        )
+     ask = add("ask", "限定在授权交接内选取证据，默认本地预览")
+     ask.add_argument("questions", nargs="+")
+     ask.add_argument("--group", action="append", required=True, metavar="NAME@REV")
+@@ -288,7 +295,9 @@ async def _channel(args, argv, http=None):
+             yield channel
+
+
+-async def _chat(project, args, pinned):
++async def _chat(project, args, pinned, shell_rules=None):
++    if args.mcp and any(s.split("=", 1)[0] == "--shell-rule" for s in args.mcp):
++        raise ValueError("--shell-rule 必须写在 --mcp 之前，避免被当作外部服务参数")
+     if pinned and (not args.question or args.session):
+         raise ValueError("指定交接组时请使用无会话的单次 chat 问题")
+     if (args.mcp is not None or args.mcp_http is not None) and not args.write:
+@@ -313,6 +322,7 @@ async def _chat(project, args, pinned):
+                         recall=args.recall,
+                         delegate=args.consult,
+                         pinned=pinned,
++                        shell_rules=shell_rules,
+                     )
+                     return await agent.chat(
+                         question,
+@@ -354,13 +364,23 @@ async def _queue(project, args):
+
+ async def _agent(project, args):
+     pinned = None
++    shell_rules = None
++    if getattr(args, "shell_rule", None):
++        if not args.write or getattr(args, "checkpoint", None):
++            raise ValueError("--shell-rule 需要 --write，且不能复用 --checkpoint")
++        shell_rules = {}
++        for ref, command in args.shell_rule:
++            if command in shell_rules:
++                raise ValueError("同一命令只能绑定一个交接组，请将所需前提合并到该组")
++            shell_rules[command] = memory_cli.parse_pins([ref]).popitem()
++        shell_rules = shell_bindings(shell_rules)
+     if args.command in {"chat", "plan", "team"} and args.group:
+         if getattr(args, "recall", False) or getattr(args, "checkpoint", None):
+             raise ValueError("--group 不与 --recall 或 --checkpoint 同用")
+         pinned = PinnedContext(project, memory_cli.parse_pins(args.group))
+     match args.command:
+         case "chat":
+-            return await _chat(project, args, pinned)
++            return await _chat(project, args, pinned, shell_rules)
+         case "jobs":
+             return await _queue(project, args)
+         case "team":
+@@ -402,6 +422,7 @@ async def _agent(project, args):
+                         approve=console.approve if args.write else None,
+                         recall=args.recall,
+                         pinned=pinned,
++                        shell_rules=shell_rules,
+                     )
+                     checkpoint = (
+                         project.folder / ("task-" + identifier(args.checkpoint) + ".json")
+diff --git a/src/reporelay/coding.py b/src/reporelay/coding.py
+index 99a355a..6aa4ecc 100644
+--- a/src/reporelay/coding.py
++++ b/src/reporelay/coding.py
+@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+ from .context import Context
+ from .limits import Run, Stopped
+-from .materials import PinnedContext
++from .materials import PinnedContext, ShellRules, bind_shell, shell_bindings
+ from .parallel import run_reads, validate_reads
+ from .privacy import encode, require_safe
+ from .project import Cursor, Project
+@@ -106,12 +106,14 @@ class Assistant:
+         recall: bool = False,
+         delegate: bool = False,
+         pinned: PinnedContext | None = None,
++        shell_rules: ShellRules | None = None,
+     ):
+         self.project, self.model, self.run = project, model, run
+         self.approve, self.channel = approve, channel
+         if pinned is not None and (recall or pinned.project is not project):
+             raise ValueError("指定交接组时不能混合全库召回或跨项目引用")
+         self.pinned = pinned
++        self.shell_rules = shell_bindings(shell_rules)
+         self.recall, self.delegate = recall, delegate
+
+     async def chat(
+@@ -125,6 +127,7 @@ class Assistant:
+         auto_skill: bool = False,
+         image: str | None = None,
+         effects: list[dict] | None = None,
++        only_command: str | None = None,
+     ) -> str:
+         if not question.strip():
+             raise ValueError("问题不能为空")
+@@ -164,14 +167,13 @@ class Assistant:
+             ),
+         }
+         if writable:
+-            registry.update(
+-                replace=(
++            if only_command is None:
++                registry["replace"] = (
+                     Edit,
+                     "Replace one exact unique before fragment. Use empty before to create.",
+-                ),
+-                shell=(Shell, "Request operator approval to run a POSIX shell command."),
+-            )
+-            if self.channel:
++                )
++            registry["shell"] = (Shell, "Request operator approval to run a POSIX shell command.")
++            if self.channel and only_command is None:
+                 async with asyncio.timeout(self.run.remaining()):
+                     extras["remote_tools"] = await self.channel.list_tools()
+                 registry["remote"] = (Remote, "Request a named MCP tool from the listed server.")
+@@ -225,6 +227,10 @@ class Assistant:
+                     p.sessions.chat(session, history, question, reply.text)
+                 return reply.text
+             action = reply.action
++            # The inspected plan can narrow a step's effects, never grant approval.
++            # Check before dispatch, even if another step allows the proposed command.
++            if only_command is not None and action.name in {"replace", "remote"}:
++                raise Stopped("command_only_edit")
+             if action.name not in registry or not action.id or action.id in seen:
+                 raise Stopped("invalid_action")
+             require_safe([action.id, action.arguments])
+@@ -236,6 +242,8 @@ class Assistant:
+                 ctx.append(action, False, "Invalid argument names, types or bounds.")
+                 continue
+             if action.name in {"shell", "replace", "remote"}:
++                if only_command is not None and args["command"] != only_command:
++                    raise Stopped("command_only_edit")
+                 key = (
+                     action.name,
+                     args["command"] if action.name == "shell" else json.dumps(args, sort_keys=True),
+@@ -340,17 +348,26 @@ class Assistant:
+                     )
+                 return receipt
+             case "shell":
+-                await self._consent(
+-                    action.name,
+-                    "执行 Shell（非沙箱）\n" + shlex.join(["/bin/sh", "-c", args["command"]]),
+-                )
++                command = args["command"]
++                detail = "执行 Shell（非沙箱）\n" + shlex.join(["/bin/sh", "-c", command])
++                guard = None
++                if self.shell_rules is not None:
++                    binding = self.shell_rules.get(command)
++                    if binding is None:
++                        raise Stopped("shell_not_registered")
++                    guard = bind_shell(self.project, self.pinned, binding)
++                    detail += "\n命令依据：" + encode(binding)
++                await self._consent(action.name, detail)
+                 with effect() as record:
+-                    receipt = await w.run(**args)
++                    if guard is not None:
++                        guard.check()
++                        self.run.remaining()
++                    receipt = await w.run(command=command, timeout=args.get("timeout", 15))
+                     # The host writes the exit code on the first line, before untrusted output.
+                     code = int(receipt.partition("\n")[0].removeprefix("exit="))
+                     record.update(
+                         exit_code=code,
+-                        command_sha256=sha256(args["command"].encode()).hexdigest(),
++                        command_sha256=sha256(command.encode()).hexdigest(),
+                         ok=code == 0,
+                     )
+                 return receipt
+diff --git a/src/reporelay/materials.py b/src/reporelay/materials.py
+index 032be26..000be2b 100644
+--- a/src/reporelay/materials.py
++++ b/src/reporelay/materials.py
+@@ -1,6 +1,7 @@
+ """Shared validation of explicit handoff versions for evidence and coding paths."""
+
+ import hashlib
++import sqlite3
+
+ from .limits import Stopped
+ from .privacy import encode, require_safe
+@@ -32,7 +33,7 @@ class PinnedContext:
+     def check(self):
+         try:
+             current = load_records(self.project, self.pins, 12000)
+-        except ValueError:
++        except (ValueError, OSError, sqlite3.Error):
+             raise Stopped("materials_changed") from None
+         if current != self.rows:
+             raise Stopped("materials_changed")
+@@ -44,3 +45,48 @@ class PinnedContext:
+             groups[row["group"]].append(row["key"])
+             facts[row["key"]] = [row["rev"], row["expires"], row["text"]]
+         return {"versions": self.pins.copy(), "members": groups, "facts": facts}
++
++
++ShellRules = dict[str, tuple[str, int]]
++
++
++def shell_bindings(rules: ShellRules | None) -> ShellRules | None:
++    """Only the calling operator supplies this map. Never interpret command fragments."""
++    if rules is None:
++        return None
++    if not isinstance(rules, dict):
++        raise ValueError("命令依据必须是命令到交接组版本的映射")
++    result = {}
++    for command, pin in rules.items():
++        if not (
++            isinstance(command, str)
++            and command.strip()
++            and len(command) <= 8000
++            and "\0" not in command
++            and isinstance(pin, tuple)
++            and len(pin) == 2
++            and isinstance(pin[0], str)
++            and pin[0].strip()
++            and len(pin[0]) <= 512
++            and "\0" not in pin[0]
++            and type(pin[1]) is int
++            and 1 <= pin[1] < 2**53
++        ):
++            raise ValueError("命令依据须指定完整命令、组名和正整数版本")
++        require_safe([command, pin[0]])
++        result[command] = pin
++    return result
++
++
++def bind_shell(
++    project: Project, pinned: PinnedContext | None, binding: tuple[str, int]
++) -> PinnedContext:
++    """Resolve the command group jointly with all operator-pinned groups, host-side only."""
++    name, rev = binding
++    pins = pinned.pins.copy() if pinned else {}
++    if pins.setdefault(name, rev) != rev:
++        raise Stopped("shell_rule_unavailable")
++    try:
++        return PinnedContext(project, pins)
++    except (ValueError, OSError, sqlite3.Error):
++        raise Stopped("shell_rule_unavailable") from None
+diff --git a/src/reporelay/sdk.py b/src/reporelay/sdk.py
+index 816541c..f986583 100644
+--- a/src/reporelay/sdk.py
++++ b/src/reporelay/sdk.py
+@@ -6,7 +6,7 @@ from .briefing import Briefing, Topic
+ from .coding import Approval, Assistant, for_model
+ from .dispatch import Outcome
+ from .limits import Limits, Run, Stopped
+-from .materials import PinnedContext, load_records
++from .materials import PinnedContext, ShellRules, load_records
+ from .privacy import encode, require_safe
+ from .project import Project
+ from .provider import Model, OpenAIModel, ProviderError
+@@ -99,16 +99,28 @@ class RepoRelay:
+         *,
+         groups: dict[str, int] | None = None,
+         approve: Approval | None = None,
++        shell_rules: ShellRules | None = None,
+         run: Run | None = None,
+         parallel: int = 3,
+         review: bool = False,
+         rework: int = 0,
+         subplan: bool = False,
+     ) -> dict[str, Outcome]:
+-        """Re-validate an inspected plan. Each effect requires an independent decision."""
++        """Re-validate an inspected plan. Each effect requires an independent decision.
++
++        shell_rules maps exact commands to (published group, revision). When supplied,
++        only listed shell commands can reach approval. It is never read from the plan.
++        """
+         pins = self._pin(groups)
+         graph = validate_plan(encode(document), pins)
+-        agent = Assistant(self.project, self._online(), run or Run(), approve=approve, pinned=pins)
++        agent = Assistant(
++            self.project,
++            self._online(),
++            run or Run(),
++            approve=approve,
++            pinned=pins,
++            shell_rules=shell_rules,
++        )
+         return await team(
+             agent, graph, parallel=parallel, review=review, rework=rework, subplan=subplan
+         )
+diff --git a/src/reporelay/team.py b/src/reporelay/team.py
+index 776c1b6..7dd0750 100644
+--- a/src/reporelay/team.py
++++ b/src/reporelay/team.py
+@@ -86,7 +86,13 @@ async def _complete(agent, step, inputs, *, review, rework, subplan):
+     attempt_inputs = inputs
+     for attempt in range(rework + 1):
+         start = len(effects)
+-        answer = await agent.chat(task, role=step.role, inputs=attempt_inputs, effects=effects)
++        answer = await agent.chat(
++            task,
++            role=step.role,
++            inputs=attempt_inputs,
++            effects=effects,
++            only_command=step.check_command if step.changed_files == [] else None,
++        )
+         require_safe(answer)
+         proof = None
+         if step.role == "edit":
+@@ -141,7 +147,7 @@ async def team(
+         raise ValueError("重新评审次数应为 0–2，返工需启用自动评审")
+     if checkpoint and (review or subplan):
+         raise ValueError("子计划和自动评审暂不复用历史检查点")
+-    if agent.pinned and checkpoint:
++    if checkpoint and (agent.pinned or agent.shell_rules is not None):
+         raise ValueError("绑定交接组的任务不复用历史检查点")
+     if any(s.role == "edit" for s in plan.steps) and not agent.approve:
+         raise ValueError("计划包含 edit 步骤，请在终端启用 --write 或由 SDK 提供逐次审批回调")

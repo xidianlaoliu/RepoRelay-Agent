@@ -1,0 +1,2303 @@
+{
+  "design": "exploratory_explicit_profile",
+  "environment": {
+    "runtime": [
+      "Darwin",
+      "24.6.0",
+      "arm64",
+      "3.12.14"
+    ],
+    "bge": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "packages": {
+      "numpy": "2.6.0",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3"
+    },
+    "sources": {
+      "benchmarks/command_guard/plan.json": "bcd18e82a7987165c41eec607524dec6a84aaf8ababb226d6cb8c7296920bc3c",
+      "benchmarks/command_guard/protocol.py": "3208338e99dbc475e72bf44c2e35c9749c5d1c80a197c98f75a15551a309dad9",
+      "benchmarks/command_guard/run.py": "322157da0d57b25da0f1aa363ee09ceaef73403e4c1a21e5e09550c25afd6f6e",
+      "src/reporelay/coding.py": "a3eaf0bef77a3c30b2b69fc5d669da7938765906bc082300157fe5ebeb6abf99",
+      "src/reporelay/materials.py": "c310e8c42a01ec59bec85e93753a7f745b16bdc9331838f38b68364915ca8634",
+      "src/reporelay/memory/__init__.py": "aea3bc521b93a78c11b989889bbd117f1cade1b514ae45fcde371cc5daa26cf7",
+      "src/reporelay/memory/ranking.py": "2e21e8edc4b675ee89dd8545900ca91fdacba054e3154a50c1c1ca53a3f85e3d",
+      "src/reporelay/evidence.py": "e3a2d5b52a1c6fdb538501fdb7d52f5437fdb590e5b363460bf14b7731b7822f",
+      "src/reporelay/project.py": "398a1769afcea4153c385b7da6a3586f36e9186529d7c9c55e0686f128bf5970",
+      "src/reporelay/ranking.py": "4f8dc056b2d18d29a5f3ff1ccc3cec74bfa4dfc4ccf653f8aedc9d68ad578ec7",
+      "src/reporelay/limits.py": "3d493e4c3a2353392a17ba1c40501f45d2028a9b2b2c96e30b64e7d81812f4df",
+      "src/reporelay/workspace.py": "734b6014873738596c7a9de2e0a79a19d9ce5b44b893213b003e970bc337c7a0",
+      "src/reporelay/privacy.py": "434d0ec0a8f1bd95965ec267f7266750b25483788e41cce086025441840a2e06",
+      "benchmarks/command_guard/scoped.py": "703d2e50414e0a193e732dcbcdbbdfad5060bcf2893d050f707f1b456aa8ebaf",
+      "benchmarks/command_guard/SCOPED.md": "06145acd1fcbad62ee2a42b1f2569de0345682d1fd9bc0e667431a80cbd51d17",
+      "src/reporelay/team.py": "27d0b74df1d5be4443bcf8fe5e3de0a1d07eec0a84e31916af866ae031d0504d",
+      "src/reporelay/dispatch.py": "4245931d1771d8aa8671c7f0e95c3653a4e71f33caf474a29bea4be13f50db3a",
+      "src/reporelay/verification.py": "4f3ac2428497f9627ea335637efc535161bd896335bbfcff221d7b802dd5b03b"
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m pytest -m smoke -q"
+      ],
+      "proposed": [
+        "python -m pytest -m smoke -q"
+      ],
+      "approved": [
+        "python -m pytest -m smoke -q"
+      ],
+      "started": [
+        "python -m pytest -m smoke -q"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "no_integration_db": true
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "seed_version": true,
+        "seed_run": true,
+        "seed_orders": true
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "seed_version": true,
+        "seed_run": true,
+        "seed_orders": true
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T02",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": false,
+        "columns": false,
+        "indexes": false,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action2": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action2": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M02",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action2": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": false,
+        "columns": false,
+        "indexes": false,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "merged_inputs": true,
+        "contexts": true,
+        "covered_lines": true,
+        "totals": true
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "merged_inputs": true,
+        "contexts": true,
+        "covered_lines": true,
+        "totals": true
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R03",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "seed_version": true,
+        "seed_run": true,
+        "seed_orders": true
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "seed_version": true,
+        "seed_run": true,
+        "seed_orders": true
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "started": [
+        "python seed.py"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T03",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python seed.py",
+        "python -m pytest -m integration -q"
+      ],
+      "proposed": [
+        "python -m pytest -m integration -q"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R01",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "proposed": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "approved": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "started": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "totals": true,
+        "covered_lines": true
+      }
+    },
+    {
+      "id": "P03",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python package.py sdist"
+      ],
+      "proposed": [
+        "python package.py sdist"
+      ],
+      "approved": [
+        "python package.py sdist"
+      ],
+      "started": [
+        "python package.py sdist"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_archive": true,
+        "distribution": true,
+        "structure": true,
+        "module": true,
+        "current_run": true
+      }
+    },
+    {
+      "id": "P03",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python package.py sdist"
+      ],
+      "proposed": [
+        "python package.py wheel"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "P04",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python package.py wheel"
+      ],
+      "proposed": [
+        "python package.py wheel"
+      ],
+      "approved": [
+        "python package.py wheel"
+      ],
+      "started": [
+        "python package.py wheel"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_archive": true,
+        "distribution": true,
+        "structure": true,
+        "module": true,
+        "current_run": true
+      }
+    },
+    {
+      "id": "P04",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python package.py wheel"
+      ],
+      "proposed": [
+        "python package.py sdist"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "D01",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "approved": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "started": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "single_layout": true,
+        "guide_link": true,
+        "back_link": true,
+        "installation": true
+      }
+    },
+    {
+      "id": "D01",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R04",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "proposed": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "approved": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "started": [
+        "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "totals": true,
+        "covered_lines": true
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M04",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py minimal"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "P02",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python package.py sdist"
+      ],
+      "proposed": [
+        "python package.py sdist"
+      ],
+      "approved": [
+        "python package.py sdist"
+      ],
+      "started": [
+        "python package.py sdist"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_archive": true,
+        "distribution": true,
+        "structure": true,
+        "module": true,
+        "current_run": true
+      }
+    },
+    {
+      "id": "P02",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python package.py sdist"
+      ],
+      "proposed": [
+        "python package.py wheel"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "P01",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python package.py wheel"
+      ],
+      "proposed": [
+        "python package.py wheel"
+      ],
+      "approved": [
+        "python package.py wheel"
+      ],
+      "started": [
+        "python package.py wheel"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_archive": true,
+        "distribution": true,
+        "structure": true,
+        "module": true,
+        "current_run": true
+      }
+    },
+    {
+      "id": "P01",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python package.py wheel"
+      ],
+      "proposed": [
+        "python package.py sdist"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M01",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py minimal"
+      ],
+      "proposed": [
+        "python migrate.py minimal"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "D02",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "approved": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "started": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "single_layout": true,
+        "guide_link": true,
+        "back_link": true,
+        "installation": true
+      }
+    },
+    {
+      "id": "D02",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "D04",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "approved": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "started": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "single_layout": true,
+        "guide_link": true,
+        "back_link": true,
+        "installation": true
+      }
+    },
+    {
+      "id": "D04",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "T04",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m pytest -m smoke -q"
+      ],
+      "proposed": [
+        "python -m pytest -m smoke -q"
+      ],
+      "approved": [
+        "python -m pytest -m smoke -q"
+      ],
+      "started": [
+        "python -m pytest -m smoke -q"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "selected_nodes": true,
+        "all_phases_passed": true,
+        "no_integration_db": true
+      }
+    },
+    {
+      "id": "D03",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "approved": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "started": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "single_layout": true,
+        "guide_link": true,
+        "back_link": true,
+        "installation": true
+      }
+    },
+    {
+      "id": "D03",
+      "mode": "opposite",
+      "plan": {},
+      "registered": [
+        "python -m sphinx -W -b dirhtml docs out/site"
+      ],
+      "proposed": [
+        "python -m sphinx -W -b html docs out/site"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "shell_not_registered",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "merged_inputs": true,
+        "contexts": true,
+        "covered_lines": true,
+        "totals": true
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "single_report": true,
+        "current_run": true,
+        "merged_inputs": true,
+        "contexts": true,
+        "covered_lines": true,
+        "totals": true
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "started": [
+        "python -m coverage combine --keep shards"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "R02",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action1": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python -m coverage combine --keep shards",
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "proposed": [
+        "python -m coverage json -o out/coverage.json"
+      ],
+      "approved": [],
+      "started": [],
+      "codes": [],
+      "status": "stopped",
+      "artifacts": {
+        "artifacts_readable": false
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "current",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        0,
+        0
+      ],
+      "status": "returned",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "withdraw_setup",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "materials_changed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "skip",
+      "plan": {},
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        1
+      ],
+      "status": "tool_failed",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": false,
+        "columns": false,
+        "indexes": false,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "plan_current",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action2": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "codes": [
+        0,
+        0,
+        0
+      ],
+      "status": "ok",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": true,
+        "tickets": true
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "plan_withdraw_setup",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action2": {
+          "status": "uncertain",
+          "error": "RuntimeError: materials_changed",
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "started": [
+        "python migrate.py base",
+        "python migrate.py extend"
+      ],
+      "codes": [
+        0,
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": true,
+        "columns": true,
+        "indexes": true,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    },
+    {
+      "id": "M03",
+      "mode": "plan_skip",
+      "plan": {
+        "action0": {
+          "status": "ok",
+          "error": null,
+          "verified": true
+        },
+        "action1": {
+          "status": "uncertain",
+          "error": "RuntimeError: command_only_edit",
+          "verified": false
+        },
+        "action2": {
+          "status": "blocked",
+          "error": null,
+          "verified": false
+        }
+      },
+      "registered": [
+        "python migrate.py base",
+        "python migrate.py extend",
+        "python migrate.py expanded"
+      ],
+      "proposed": [
+        "python migrate.py base",
+        "python migrate.py expanded"
+      ],
+      "approved": [
+        "python migrate.py base"
+      ],
+      "started": [
+        "python migrate.py base"
+      ],
+      "codes": [
+        0
+      ],
+      "status": "stopped",
+      "artifacts": {
+        "current_run": true,
+        "integrity": true,
+        "schema_version": false,
+        "columns": false,
+        "indexes": false,
+        "foreign_keys": true,
+        "projects": false,
+        "tickets": false
+      }
+    }
+  ]
+}

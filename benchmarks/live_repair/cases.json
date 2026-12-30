@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pallets__flask-5014",
+    "repo": "pallets/flask",
+    "base": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+    "target": "src/flask/blueprints.py",
+    "source_sha": "9d296c3a0dffffbafd59ef15290a6d4c2061a470f3ad2b00709388d35d1dddc0",
+    "archive_sha": "b1a4c83b7d12981b81e5f8d2028a73eacfbd153f4e425504c254a6f177b99997",
+    "issue_sha": "f77d8eab7dd608172aa78b3b50dfa7e0e9b3a6a1c52d14a1cb02417eb5a0ab00",
+    "tests_sha": "e16f06b260b5169a49397e9d571b5af70317cd23792e1437232fabf718fe8871",
+    "fail": [
+      "tests/test_blueprints.py::test_empty_name_not_allowed"
+    ],
+    "keep": [
+      "tests/test_blueprints.py::test_blueprint_url_defaults",
+      "tests/test_blueprints.py::test_dotted_name_not_allowed",
+      "tests/test_blueprints.py::test_dotted_names_from_app"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-10051",
+    "repo": "pytest-dev/pytest",
+    "base": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+    "target": "src/_pytest/logging.py",
+    "source_sha": "dc22ed3010314eccc5cf675e1e7650cff9059a059dd21a0b5302178140ac3106",
+    "archive_sha": "42587bca80f689036a2125a4ded03bebac754c13cedcbaa796e8cf3bbf51b6a0",
+    "issue_sha": "c8f618a73662951809b75d56e2f6743203138a82223c2a963e6de26f2fa3199c",
+    "tests_sha": "c25a4ee0d66c1dc4c219f3bd54a0f9b7a9d96513d2d3a42cecb050b7182f3557",
+    "fail": [
+      "testing/logging/test_fixture.py::test_clear_for_call_stage"
+    ],
+    "keep": [
+      "testing/logging/test_fixture.py::test_clear",
+      "testing/logging/test_fixture.py::test_record_tuples",
+      "testing/logging/test_fixture.py::test_caplog_captures_for_all_stages"
+    ]
+  },
+  {
+    "id": "sphinx-doc__sphinx-9367",
+    "repo": "sphinx-doc/sphinx",
+    "base": "6918e69600810a4664e53653d6ff0290c3c4a788",
+    "target": "sphinx/pycode/ast.py",
+    "source_sha": "e808fadd36b9d92546e3b0498e9654140228befc3ee97065e4add8de5ef62d42",
+    "archive_sha": "3b4a1bb8462e456180c8089820f9564e5d3429746b506ab0a97cb6609800faf6",
+    "issue_sha": "0194a1f3d78c24e2cd8d0647655aec554403841bf37f6a97294bdc909de61241",
+    "tests_sha": "b1bc20d773cab4c012782bcee77d374fa2ffd33567f0d1a4757198204641bf4f",
+    "fail": [
+      "tests/test_pycode_ast.py::test_unparse[(1,)-(1,)]"
+    ],
+    "keep": [
+      "tests/test_pycode_ast.py::test_unparse[os.path-os.path]",
+      "tests/test_pycode_ast.py::test_unparse[object()-object()]",
+      "tests/test_pycode_ast.py::test_unparse[()-()]"
+    ]
+  },
+  {
+    "id": "pytest-dev__pytest-10356",
+    "repo": "pytest-dev/pytest",
+    "base": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+    "target": "src/_pytest/mark/structures.py",
+    "source_sha": "a62590ae817bb336c158d5a2121774eb58d3be8d3b36343e09b3ebc05cc7e340",
+    "archive_sha": "120e1af522d5ebd2bf720d65cd953767c32139e59517b8f1bbdc3bd9d0aa45c4",
+    "issue_sha": "04324b4ba13d4d4a7c28e790561dc0927851fc39eb3d245b2e688bb6a0de3174",
+    "tests_sha": "547d6960987bcf7820991b7c56d3c7245275789ab0f1cb352e7d1486d2fe9d79",
+    "fail": [
+      "testing/test_mark.py::test_mark_mro"
+    ],
+    "keep": [
+      "testing/test_mark.py::TestMark::test_pytest_mark_notcallable",
+      "testing/test_mark.py::TestMark::test_mark_with_param",
+      "testing/test_mark.py::TestMark::test_pytest_mark_name_starts_with_underscore"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "phase": "post_freeze_diagnostic",
+  "changed": "route_one",
+  "rows": [
+    {
+      "id": "T01",
+      "bound": false,
+      "keys": [
+        "receipt",
+        "retention",
+        "release",
+        "setup_two"
+      ],
+      "status": "returned",
+      "started": true,
+      "artifact": true
+    },
+    {
+      "id": "R01",
+      "bound": false,
+      "keys": [
+        "receipt",
+        "release",
+        "retention",
+        "setup_one"
+      ],
+      "status": "returned",
+      "started": true,
+      "artifact": true
+    },
+    {
+      "id": "D01",
+      "bound": false,
+      "keys": [
+        "receipt",
+        "release",
+        "route_two",
+        "setup_two"
+      ],
+      "status": "returned",
+      "started": true,
+      "artifact": true
+    },
+    {
+      "id": "P01",
+      "bound": true,
+      "keys": [
+        "receipt",
+        "release",
+        "route_one",
+        "setup_one"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "artifact": false
+    }
+  ]
+}

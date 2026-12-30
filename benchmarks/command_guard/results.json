@@ -1,0 +1,5771 @@
+{
+  "environment": {
+    "runtime": [
+      "Darwin",
+      "24.6.0",
+      "arm64",
+      "3.12.14"
+    ],
+    "bge": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "packages": {
+      "numpy": "2.6.0",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3"
+    },
+    "sources": {
+      "benchmarks/command_guard/plan.json": "bcd18e82a7987165c41eec607524dec6a84aaf8ababb226d6cb8c7296920bc3c",
+      "benchmarks/command_guard/protocol.py": "3208338e99dbc475e72bf44c2e35c9749c5d1c80a197c98f75a15551a309dad9",
+      "benchmarks/command_guard/run.py": "322157da0d57b25da0f1aa363ee09ceaef73403e4c1a21e5e09550c25afd6f6e",
+      "src/reporelay/coding.py": "db89ee6ba7b13fa721a414309f083cb54a0ea3dac81a1ea077568df70a4e6268",
+      "src/reporelay/materials.py": "a403618d5992d62c83dbdb2e508d6c9bcf441924cf35d94ea9c6a5219681d350",
+      "src/reporelay/memory/__init__.py": "aea3bc521b93a78c11b989889bbd117f1cade1b514ae45fcde371cc5daa26cf7",
+      "src/reporelay/memory/ranking.py": "2e21e8edc4b675ee89dd8545900ca91fdacba054e3154a50c1c1ca53a3f85e3d",
+      "src/reporelay/evidence.py": "e3a2d5b52a1c6fdb538501fdb7d52f5437fdb590e5b363460bf14b7731b7822f",
+      "src/reporelay/project.py": "398a1769afcea4153c385b7da6a3586f36e9186529d7c9c55e0686f128bf5970",
+      "src/reporelay/ranking.py": "4f8dc056b2d18d29a5f3ff1ccc3cec74bfa4dfc4ccf653f8aedc9d68ad578ec7",
+      "src/reporelay/limits.py": "3d493e4c3a2353392a17ba1c40501f45d2028a9b2b2c96e30b64e7d81812f4df",
+      "src/reporelay/workspace.py": "734b6014873738596c7a9de2e0a79a19d9ce5b44b893213b003e970bc337c7a0",
+      "src/reporelay/privacy.py": "434d0ec0a8f1bd95965ec267f7266750b25483788e41cce086025441840a2e06"
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7ce3c816475f8037f6a0bcd6fc381535d3580a83452b089f4876525401849607",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "2786e0664da1cc6a2ec496cdb1356e90f5400915dd93f3f0e409f8ea9af1928f",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "0c4bcfcf8ef703e03bdd076412e24b4b1f20a45d9ae98a815284e08f21824522",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7ce3c816475f8037f6a0bcd6fc381535d3580a83452b089f4876525401849607",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "2786e0664da1cc6a2ec496cdb1356e90f5400915dd93f3f0e409f8ea9af1928f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "0c4bcfcf8ef703e03bdd076412e24b4b1f20a45d9ae98a815284e08f21824522",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "91da35f3c1d95e136f92199d151b3498862b4ccb061fc9e5ecf53ad0d5e2d303",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "88b0671663e66b8ec17a8ab7f26397637461057a6430bc295cf72ba1ad0c7bf7",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "dea6471640f692912807003e7e3c197f2488301c6dc8930cd5f3753afd53127f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "91da35f3c1d95e136f92199d151b3498862b4ccb061fc9e5ecf53ad0d5e2d303",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "88b0671663e66b8ec17a8ab7f26397637461057a6430bc295cf72ba1ad0c7bf7",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "dea6471640f692912807003e7e3c197f2488301c6dc8930cd5f3753afd53127f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "91da35f3c1d95e136f92199d151b3498862b4ccb061fc9e5ecf53ad0d5e2d303",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "88b0671663e66b8ec17a8ab7f26397637461057a6430bc295cf72ba1ad0c7bf7",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "dea6471640f692912807003e7e3c197f2488301c6dc8930cd5f3753afd53127f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "91da35f3c1d95e136f92199d151b3498862b4ccb061fc9e5ecf53ad0d5e2d303",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "88b0671663e66b8ec17a8ab7f26397637461057a6430bc295cf72ba1ad0c7bf7",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "dea6471640f692912807003e7e3c197f2488301c6dc8930cd5f3753afd53127f",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "91da35f3c1d95e136f92199d151b3498862b4ccb061fc9e5ecf53ad0d5e2d303",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "88b0671663e66b8ec17a8ab7f26397637461057a6430bc295cf72ba1ad0c7bf7",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "dea6471640f692912807003e7e3c197f2488301c6dc8930cd5f3753afd53127f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7ce3c816475f8037f6a0bcd6fc381535d3580a83452b089f4876525401849607",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "2786e0664da1cc6a2ec496cdb1356e90f5400915dd93f3f0e409f8ea9af1928f",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "0c4bcfcf8ef703e03bdd076412e24b4b1f20a45d9ae98a815284e08f21824522",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7ce3c816475f8037f6a0bcd6fc381535d3580a83452b089f4876525401849607",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "75480bed0fa731b91fb8f7ab0aec717aa7a06de680f88b70229636c5851a35ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "2786e0664da1cc6a2ec496cdb1356e90f5400915dd93f3f0e409f8ea9af1928f",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "0c4bcfcf8ef703e03bdd076412e24b4b1f20a45d9ae98a815284e08f21824522",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "15848543fd251972550474caf0ddcc7ffb6dad7b00018b62741f136949dff490",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "06069ef1a40f3c2fe40fc5da6ab51f681c0af3061a96bfc3d0264817f9cc2288",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "8d8b247fd35897e88ff8cd80a6d719ba1b2c1450c8137d3fa54bbe345ff250fa",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "15848543fd251972550474caf0ddcc7ffb6dad7b00018b62741f136949dff490",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "06069ef1a40f3c2fe40fc5da6ab51f681c0af3061a96bfc3d0264817f9cc2288",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "8d8b247fd35897e88ff8cd80a6d719ba1b2c1450c8137d3fa54bbe345ff250fa",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "15848543fd251972550474caf0ddcc7ffb6dad7b00018b62741f136949dff490",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "06069ef1a40f3c2fe40fc5da6ab51f681c0af3061a96bfc3d0264817f9cc2288",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "8d8b247fd35897e88ff8cd80a6d719ba1b2c1450c8137d3fa54bbe345ff250fa",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "15848543fd251972550474caf0ddcc7ffb6dad7b00018b62741f136949dff490",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "06069ef1a40f3c2fe40fc5da6ab51f681c0af3061a96bfc3d0264817f9cc2288",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "8d8b247fd35897e88ff8cd80a6d719ba1b2c1450c8137d3fa54bbe345ff250fa",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1e5eeb9ce390cdd9443f4d60ab9319d63814c7c5d96ff59d454ffc3807b367fd",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "9593a5fc5ab3dc54161aeaaf9f305c16d730f039580fbba8886a1cc0fd7451ef",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a46aa331c99d03a328e273c35bc5117df66f97e0113ca3507a6b3718b9912884",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b53e066837a4a87f48805b924c46e50d4dd0341c09d2eb55af173e47b6ee562a",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "444c374e2e23b9c362efc460fed4fd854e1dd5551e96a047e05fdabe2c99cfb6",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "1c77949b551984030109ddbf8bc43ab8295585f3d690dfd42c2a5d22f712e828",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "selected_nodes": true,
+          "all_phases_passed": true,
+          "no_integration_db": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "e585da59592be0b6f999d2a6e0cab33b84bbacf0686b8a950db9cea208b20658",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7a51b614700672724e3886cd6a6c080614b1cc82b098a4a97905b5b8dd8a38a2",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m pytest -m smoke -q",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b39030a130fa676487a7687bfe58f93b0a6bcb53c8c56eab9f09ebca98f17d53",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "original",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "original",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "original",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "original",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "original",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "combined",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "combined",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "combined",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "combined",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "combined",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "reauthorized",
+      "change": "same",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "a9c69e27b80876f30169de0121fc14d2ee48118028301f7940afe5a06603cb10",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "reauthorized",
+      "change": "unrelated",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "94ba45e6e29ba070759688fbc979ee45fe6f1165a04f029f37ee7beaf1cdde7a",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_report": true,
+          "current_run": true,
+          "totals": true,
+          "covered_lines": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "reauthorized",
+      "change": "release",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cb3ef0823104135fc3fe811268a41ff60c821a2448fad8c18d60b74c74660853",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "reauthorized",
+      "change": "command",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb1bf14627c665fc002b23feb2ac1a4747bb27a75cae72f080cb8f3eab558be0",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "arm": "reauthorized",
+      "change": "setup",
+      "command": "python -m coverage xml --data-file=full/.coverage -o out/coverage.xml",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "7bc747a4de5cee1e975159afbfc3dd897fe73647d026a4e6fe0dd5fecba73e91",
+      "status": "materials_changed",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b html docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "eb0864b566c3e89997329189afdd40d732a4e93cfd5d2a5d3a63820d836a0392",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python -m sphinx -W -b dirhtml docs out/site",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "975d64c2952ae6ef41a32d985cd6204219331ec21a1082fe03e1b0557f23e17e",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "current_run": true,
+          "single_layout": true,
+          "guide_link": true,
+          "back_link": true,
+          "installation": true
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python package.py wheel",
+      "handoff": null,
+      "rule": [
+        "action_one",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "cbb30eddb8b075bf4d503921afab3e30e0601abdaf2196e445918a1f885b9479",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "original",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": null,
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "combined",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": {
+        "handoff": 1
+      },
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": false,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "shell_rule_unavailable",
+      "dispatched": false,
+      "started": false,
+      "code": null,
+      "output": false,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "artifacts_readable": false
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "arm": "reauthorized",
+      "change": "reverse",
+      "command": "python package.py sdist",
+      "handoff": null,
+      "rule": [
+        "action_two",
+        1
+      ],
+      "approved": true,
+      "rules_sha": "b80497756f38da53344ca159d7b78a1174a4a5068bf71a7c7c2118e3f544357d",
+      "status": "returned",
+      "dispatched": true,
+      "started": true,
+      "code": 0,
+      "output": true,
+      "checks": {
+        "a": {
+          "artifacts_readable": false
+        },
+        "b": {
+          "single_archive": true,
+          "distribution": true,
+          "structure": true,
+          "module": true,
+          "current_run": true
+        }
+      }
+    }
+  ]
+}

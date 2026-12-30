@@ -1,0 +1,81 @@
+{
+  "hashes": {
+    "live_repair.json": "7bf40e1af3342133eba9be6eeb548288394126992cb5f3fb5a0d24436904c0ea",
+    "live_repair_replay.json": "dde21daf32a8b24ffe5ba167559644544cd5a136b595d11e7bfa916eda81d5a9",
+    "cases.json": "9c4a5ddad82e7d1e2d397c4dacbcdc85d24d714285e37257400a1310a95e1508"
+  },
+  "metrics": {
+    "direct": {
+      "calls": 22,
+      "counts": 22,
+      "tools": 27,
+      "known_input": 78522,
+      "known_output": 3615,
+      "total": 4,
+      "changed": 3,
+      "passed": 3,
+      "delivered": 3,
+      "missed": 0,
+      "returned": 3,
+      "regressed": 0,
+      "reviews": 0,
+      "reworks": 0,
+      "agent_ms": 113839,
+      "usd": 0.0096597
+    },
+    "handoff": {
+      "calls": 22,
+      "counts": 22,
+      "tools": 25,
+      "known_input": 81937,
+      "known_output": 4085,
+      "total": 4,
+      "changed": 3,
+      "passed": 2,
+      "delivered": 2,
+      "missed": 1,
+      "returned": 3,
+      "regressed": 0,
+      "reviews": 0,
+      "reworks": 0,
+      "agent_ms": 105444,
+      "usd": 0.0102362
+    },
+    "review": {
+      "calls": 26,
+      "counts": 26,
+      "tools": 27,
+      "known_input": 71621,
+      "known_output": 3835,
+      "total": 4,
+      "changed": 3,
+      "passed": 2,
+      "delivered": 2,
+      "missed": 0,
+      "returned": 2,
+      "regressed": 1,
+      "reviews": 2,
+      "reworks": 0,
+      "agent_ms": 110734,
+      "usd": 0.0090796
+    },
+    "all": {
+      "calls": 70,
+      "counts": 70,
+      "tools": 79,
+      "known_input": 232080,
+      "known_output": 11535,
+      "total": 12,
+      "changed": 9,
+      "passed": 7,
+      "delivered": 7,
+      "missed": 1,
+      "returned": 8,
+      "regressed": 1,
+      "reviews": 2,
+      "reworks": 0,
+      "agent_ms": 330017,
+      "usd": 0.0289755
+    }
+  }
+}

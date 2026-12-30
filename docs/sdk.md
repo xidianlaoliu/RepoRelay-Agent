@@ -1,5 +1,9 @@
 # 在 Python 应用里使用 RepoRelay
 
+若需要自动选材，可对 `chat` 或 `execute` 传入 `recall=True` 或 `Recall(query="本轮构建", limit=4, budget=1250)`。检索结果只供参考，不能与显式 `groups` 混用。详见[候选与执行约束](decision-context.md)。
+
+执行计划时可在 `execute` 传入 `shell_rules={"printf checked": ("runner", 1)}`。指定后，未登记的 Shell 命令在审批前停止。已有固定组和命令组必须能共同交付，详见[命令与交接版本](command-guard.md)。
+
 SDK 适合在同一进程中直接访问本机项目。若编辑器只需提交任务、查看任务状态，请用[本机 Runtime API](runtime-http.md)，避免把工作区文件权限交给远程调用方。
 
 ## 1. 从无密钥调用开始

@@ -86,7 +86,13 @@ async def _complete(agent, step, inputs, *, review, rework, subplan):
     attempt_inputs = inputs
     for attempt in range(rework + 1):
         start = len(effects)
-        answer = await agent.chat(task, role=step.role, inputs=attempt_inputs, effects=effects)
+        answer = await agent.chat(
+            task,
+            role=step.role,
+            inputs=attempt_inputs,
+            effects=effects,
+            only_command=step.check_command if step.changed_files == [] else None,
+        )
         require_safe(answer)
         proof = None
         if step.role == "edit":
@@ -141,7 +147,7 @@ async def team(
         raise ValueError("重新评审次数应为 0–2，返工需启用自动评审")
     if checkpoint and (review or subplan):
         raise ValueError("子计划和自动评审暂不复用历史检查点")
-    if agent.pinned and checkpoint:
+    if checkpoint and (agent.pinned or agent.shell_rules is not None):
         raise ValueError("绑定交接组的任务不复用历史检查点")
     if any(s.role == "edit" for s in plan.steps) and not agent.approve:
         raise ValueError("计划包含 edit 步骤，请在终端启用 --write 或由 SDK 提供逐次审批回调")

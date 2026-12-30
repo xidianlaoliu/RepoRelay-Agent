@@ -3,16 +3,25 @@
 from pathlib import Path
 
 from .briefing import Briefing, Topic
-from .coding import Approval, Assistant, for_model
+from .coding import Approval, Assistant, Recall, for_model
 from .dispatch import Outcome
 from .limits import Limits, Run, Stopped
-from .materials import PinnedContext, load_records
+from .materials import PinnedContext, ShellRules, load_records
 from .privacy import encode, require_safe
 from .project import Project
 from .provider import Model, OpenAIModel, ProviderError
 from .team import plan_document, team, validate_plan
 
-__all__ = ["Limits", "OpenAIModel", "ProviderError", "RepoRelay", "Run", "Stopped", "Topic"]
+__all__ = [
+    "Limits",
+    "OpenAIModel",
+    "ProviderError",
+    "Recall",
+    "RepoRelay",
+    "Run",
+    "Stopped",
+    "Topic",
+]
 
 
 class RepoRelay:
@@ -79,7 +88,7 @@ class RepoRelay:
         *,
         groups: dict[str, int] | None = None,
         session: str | None = None,
-        recall: bool = False,
+        recall: bool | Recall = False,
         run: Run | None = None,
     ) -> str:
         """Read-only chat. Writing requires an explicit approval callback on execute()."""
@@ -99,16 +108,30 @@ class RepoRelay:
         *,
         groups: dict[str, int] | None = None,
         approve: Approval | None = None,
+        shell_rules: ShellRules | None = None,
+        recall: bool | Recall = False,
         run: Run | None = None,
         parallel: int = 3,
         review: bool = False,
         rework: int = 0,
         subplan: bool = False,
     ) -> dict[str, Outcome]:
-        """Re-validate an inspected plan. Each effect requires an independent decision."""
+        """Re-validate an inspected plan. Each effect requires an independent decision.
+
+        shell_rules maps exact commands to (published group, revision). When supplied,
+        only listed shell commands can reach approval. It is never read from the plan.
+        """
         pins = self._pin(groups)
         graph = validate_plan(encode(document), pins)
-        agent = Assistant(self.project, self._online(), run or Run(), approve=approve, pinned=pins)
+        agent = Assistant(
+            self.project,
+            self._online(),
+            run or Run(),
+            approve=approve,
+            pinned=pins,
+            shell_rules=shell_rules,
+            recall=recall,
+        )
         return await team(
             agent, graph, parallel=parallel, review=review, rework=rework, subplan=subplan
         )

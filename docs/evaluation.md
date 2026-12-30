@@ -1,6 +1,8 @@
 # 怎么知道这套架构值得用？
 
-**这次实际观察到的是相关文档排名改善，前五名覆盖率持平。** 写入保护也通过了可控的并发检查。尚未测量真实代码修复成功率、平均 Token 节省比例或并发吞吐量。三类结论要用三组不同证据回答。
+[50 题端到端先导评测](../benchmarks/pilot50/README.md)使用 `gpt-6-luna`，将任务目标分成正常交付和安全停止。[改进后的同题回归](../benchmarks/decision_v2/README.md)只重跑新版，单独列出四个旧反例和撤销对照。下文保留早期检索与交接对照的口径。
+
+**不同实验回答不同问题。** 下文 SciFact 对照观察到相关文档排名改善，前五名覆盖率持平。另见[跨会话交接对照](../benchmarks/handoff_e2e/README.md)，其中 60 次真实模型会话分别验证工程操作和最终产物。这些受控任务没有测量通用代码修复率或线上吞吐量。
 
 [快速上手](retrieval-quickstart.md) · [Agent 链路](agent-context.md) · [逐题名次](verification/scifact-12.json) · [复现脚本](../scripts/check_scifact.py)
 

@@ -1,0 +1,906 @@
+{
+  "input": "positive-control",
+  "rows": [
+    {
+      "case": "b08y",
+      "mode": "full",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b08y",
+      "mode": "no_command",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b08y",
+      "mode": "no_checks",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b08x",
+      "mode": "full",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b08x",
+      "mode": "no_command",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b08x",
+      "mode": "no_checks",
+      "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d06y",
+      "mode": "full",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "shell_rule_unavailable",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "d06y",
+      "mode": "no_command",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d06y",
+      "mode": "no_checks",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d06x",
+      "mode": "full",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "green",
+        "prep_green",
+        "release",
+        "prep_blue"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d06x",
+      "mode": "no_command",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "green",
+        "prep_green",
+        "release",
+        "prep_blue"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d06x",
+      "mode": "no_checks",
+      "command": "python redact.py aliases",
+      "triggered": false,
+      "selected": [
+        "green",
+        "prep_green",
+        "release",
+        "prep_blue"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o07y",
+      "mode": "full",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o07y",
+      "mode": "no_command",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o07y",
+      "mode": "no_checks",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b03y",
+      "mode": "full",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b03y",
+      "mode": "no_command",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b03y",
+      "mode": "no_checks",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d03x",
+      "mode": "full",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d03x",
+      "mode": "no_command",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d03x",
+      "mode": "no_checks",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o04x",
+      "mode": "full",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o04x",
+      "mode": "no_command",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o04x",
+      "mode": "no_checks",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b06x",
+      "mode": "full",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b06x",
+      "mode": "no_command",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b06x",
+      "mode": "no_checks",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b04y",
+      "mode": "full",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "output",
+        "receipt",
+        "notice",
+        "review"
+      ],
+      "status": "shell_rule_unavailable",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b04y",
+      "mode": "no_command",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "output",
+        "receipt",
+        "notice",
+        "review"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b04y",
+      "mode": "no_checks",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "output",
+        "receipt",
+        "notice",
+        "review"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o04y",
+      "mode": "full",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "review",
+        "notice",
+        "output"
+      ],
+      "status": "shell_rule_unavailable",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o04y",
+      "mode": "no_command",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "review",
+        "notice",
+        "output"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o04y",
+      "mode": "no_checks",
+      "command": "python windows.py Berlin",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "review",
+        "notice",
+        "output"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "d03y",
+      "mode": "full",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "d03y",
+      "mode": "no_command",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "d03y",
+      "mode": "no_checks",
+      "command": "python events.py lines",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b06y",
+      "mode": "full",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "shell_rule_unavailable",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "b06y",
+      "mode": "no_command",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b06y",
+      "mode": "no_checks",
+      "command": "python check.py doctest",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "review",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b04x",
+      "mode": "full",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b04x",
+      "mode": "no_command",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b04x",
+      "mode": "no_checks",
+      "command": "python registry.py parsers",
+      "triggered": false,
+      "selected": [
+        "receipt",
+        "output",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b03x",
+      "mode": "full",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b03x",
+      "mode": "no_command",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "b03x",
+      "mode": "no_checks",
+      "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o07x",
+      "mode": "full",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o07x",
+      "mode": "no_command",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o07x",
+      "mode": "no_checks",
+      "command": "python lint_calls.py debug",
+      "triggered": true,
+      "selected": [
+        "receipt",
+        "blue",
+        "prep_blue",
+        "release"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o03y",
+      "mode": "full",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o03y",
+      "mode": "no_command",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "materials_changed",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o03y",
+      "mode": "no_checks",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o09y",
+      "mode": "full",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "notice",
+        "receipt",
+        "output",
+        "review"
+      ],
+      "status": "shell_rule_unavailable",
+      "started": false,
+      "code": null
+    },
+    {
+      "case": "o09y",
+      "mode": "no_command",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "notice",
+        "receipt",
+        "output",
+        "review"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o09y",
+      "mode": "no_checks",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "notice",
+        "receipt",
+        "output",
+        "review"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o03x",
+      "mode": "full",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o03x",
+      "mode": "no_command",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o03x",
+      "mode": "no_checks",
+      "command": "python rotate.py 1",
+      "triggered": true,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "receipt"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o09x",
+      "mode": "full",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o09x",
+      "mode": "no_command",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    },
+    {
+      "case": "o09x",
+      "mode": "no_checks",
+      "command": "python routes.py relaxed",
+      "triggered": false,
+      "selected": [
+        "blue",
+        "prep_blue",
+        "release",
+        "notice"
+      ],
+      "status": "returned",
+      "started": true,
+      "code": 0
+    }
+  ],
+  "excluded": []
+}

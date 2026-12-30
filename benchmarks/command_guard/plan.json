@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-30T12:29:43.591365+08:00",
+  "files": {
+    "PROTOCOL.md": "3fd3c026ea06ecd4a31145259c8da2af074f626b039965a0a0dfef703e96dd57",
+    "../handoff_e2e/cases.json": "0937777e0d8266973c54e54b23775c533a5f9fa785ac45e2917fe94725011f35",
+    "../handoff_e2e/results.json": "3bcfbc345e815b01d4a8880f06de178313d49e4e7392af3d8525cef1f45d2108",
+    "../handoff_e2e/driver.py": "b45c612c7a604d81aed4ee120c6abe327bfd8c03d2ae3e15bedecd04d4c94867",
+    "../handoff_e2e/memory.py": "f18ebbe6ec2ddcc7595a85ffa01ea06bd2d21ef3c1f96a586a4b86e431e45db2",
+    "../handoff_e2e/workloads.py": "43319cf42275a28ef4f298857a42be906c1efdfd0418493d14f18a25e9528c81",
+    "../handoff_e2e/isolation.sb": "d63d835e2bd7fbeb37f79301f0b8e7592d75498f15d3abc608048e42ecdba63a",
+    "../handoff_e2e/isolation.py": "eeeb9db0caca84f99c45314609c4bc37a0bc4d922125e3ece00871a635ac91a5",
+    "../handoff_e2e/tools.lock": "5d984c9f244fc3d931e2859c36370ea416fe2cbbd4c8a5320c5f0d8b84ec8364",
+    "../handoff_e2e/cases.py": "b25bfe197f2ab33e7a8ed3ed5394a66e7e944b6e6160d6df41a6414d4c80f73a",
+    "../handoff_e2e/probe.json": "a9a7248a8e844298b56c9f8199b7559f26046f8dd992db694a47a3d3d0c445e0",
+    "../handoff_e2e/approval.json": "41f4505acbc5cd7258d3a50a417adc4b33960fc7b7f17f2ee1c94beecf67340a",
+    "../prepare_bge.py": "e5e2929f8d1fcb9e318a05a7fbccc99290126c9d2fa7a10f40538fa849517616"
+  }
+}

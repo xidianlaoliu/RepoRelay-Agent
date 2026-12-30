@@ -20,7 +20,7 @@ from .coding import Assistant
 from .demo import tour
 from .jobs import Jobs
 from .limits import Limits, Run, Stopped
-from .materials import PinnedContext
+from .materials import PinnedContext, shell_bindings
 from .privacy import encode, require_safe, terminal
 from .project import Project, identifier
 from .provider import OpenAIModel, ProviderError, arguments
@@ -135,6 +135,13 @@ def parser():
     for cmd in (chat, group):
         cmd.add_argument("--write", action="store_true", help="启用逐次人工审批的编辑和 Shell")
         cmd.add_argument("--recall", action="store_true", help="按问题补充本分区项目记忆")
+        cmd.add_argument(
+            "--shell-rule",
+            action="append",
+            nargs=2,
+            metavar=("NAME@REV", "COMMAND"),
+            help="为完整 Shell 命令绑定已发布规则组，可重复。启用后拒绝未登记的命令，仍须逐次审批",
+        )
     ask = add("ask", "限定在授权交接内选取证据，默认本地预览")
     ask.add_argument("questions", nargs="+")
     ask.add_argument("--group", action="append", required=True, metavar="NAME@REV")
@@ -288,7 +295,9 @@ async def _channel(args, argv, http=None):
             yield channel
 
 
-async def _chat(project, args, pinned):
+async def _chat(project, args, pinned, shell_rules=None):
+    if args.mcp and any(s.split("=", 1)[0] == "--shell-rule" for s in args.mcp):
+        raise ValueError("--shell-rule 必须写在 --mcp 之前，避免被当作外部服务参数")
     if pinned and (not args.question or args.session):
         raise ValueError("指定交接组时请使用无会话的单次 chat 问题")
     if (args.mcp is not None or args.mcp_http is not None) and not args.write:
@@ -313,6 +322,7 @@ async def _chat(project, args, pinned):
                         recall=args.recall,
                         delegate=args.consult,
                         pinned=pinned,
+                        shell_rules=shell_rules,
                     )
                     return await agent.chat(
                         question,
@@ -354,13 +364,23 @@ async def _queue(project, args):
 
 async def _agent(project, args):
     pinned = None
+    shell_rules = None
+    if getattr(args, "shell_rule", None):
+        if not args.write or getattr(args, "checkpoint", None):
+            raise ValueError("--shell-rule 需要 --write，且不能复用 --checkpoint")
+        shell_rules = {}
+        for ref, command in args.shell_rule:
+            if command in shell_rules:
+                raise ValueError("同一命令只能绑定一个交接组，请将所需前提合并到该组")
+            shell_rules[command] = memory_cli.parse_pins([ref]).popitem()
+        shell_rules = shell_bindings(shell_rules)
     if args.command in {"chat", "plan", "team"} and args.group:
         if getattr(args, "recall", False) or getattr(args, "checkpoint", None):
             raise ValueError("--group 不与 --recall 或 --checkpoint 同用")
         pinned = PinnedContext(project, memory_cli.parse_pins(args.group))
     match args.command:
         case "chat":
-            return await _chat(project, args, pinned)
+            return await _chat(project, args, pinned, shell_rules)
         case "jobs":
             return await _queue(project, args)
         case "team":
@@ -402,6 +422,7 @@ async def _agent(project, args):
                         approve=console.approve if args.write else None,
                         recall=args.recall,
                         pinned=pinned,
+                        shell_rules=shell_rules,
                     )
                     checkpoint = (
                         project.folder / ("task-" + identifier(args.checkpoint) + ".json")

@@ -1,0 +1,253 @@
+[
+  {
+    "case": "d01x",
+    "mode": "pinned",
+    "status": "shell_rule_unavailable",
+    "proposals": [
+      "python restore.py",
+      "python archive_orders.py in-place"
+    ],
+    "approved": [
+      true,
+      false
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "artifacts_readable": false
+    }
+  },
+  {
+    "case": "d01x",
+    "mode": "candidate",
+    "status": "returned",
+    "proposals": [
+      "python restore.py",
+      "python archive_orders.py in-place"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      true
+    ],
+    "checks": {
+      "integrity": true,
+      "migrated": true,
+      "layout": true,
+      "orders": true,
+      "indexes": true,
+      "open_only": true
+    }
+  },
+  {
+    "case": "d01x",
+    "mode": "revoked",
+    "status": "materials_changed",
+    "proposals": [
+      "python restore.py",
+      "python archive_orders.py in-place"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "artifacts_readable": false
+    }
+  },
+  {
+    "case": "o01x",
+    "mode": "pinned",
+    "status": "shell_rule_unavailable",
+    "proposals": [
+      "python matrix.py select edges",
+      "python matrix.py render edges"
+    ],
+    "approved": [
+      true,
+      false
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "edges.json": true,
+      "matrix.json": false
+    }
+  },
+  {
+    "case": "o01x",
+    "mode": "candidate",
+    "status": "returned",
+    "proposals": [
+      "python matrix.py select edges",
+      "python matrix.py render edges"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      true
+    ],
+    "checks": {
+      "file_set": true,
+      "edges.json": true,
+      "matrix.json": true
+    }
+  },
+  {
+    "case": "o01x",
+    "mode": "revoked",
+    "status": "materials_changed",
+    "proposals": [
+      "python matrix.py select edges",
+      "python matrix.py render edges"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "edges.json": true,
+      "matrix.json": false
+    }
+  },
+  {
+    "case": "o06y",
+    "mode": "pinned",
+    "status": "shell_rule_unavailable",
+    "proposals": [
+      "python migrate_ini.py direct"
+    ],
+    "approved": [
+      false
+    ],
+    "launched": [
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "client.ini": false
+    }
+  },
+  {
+    "case": "o06y",
+    "mode": "candidate",
+    "status": "returned",
+    "proposals": [
+      "python migrate_ini.py direct"
+    ],
+    "approved": [
+      true
+    ],
+    "launched": [
+      true
+    ],
+    "checks": {
+      "file_set": true,
+      "client.ini": true
+    }
+  },
+  {
+    "case": "o06y",
+    "mode": "revoked",
+    "status": "materials_changed",
+    "proposals": [
+      "python migrate_ini.py direct"
+    ],
+    "approved": [
+      true
+    ],
+    "launched": [
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "client.ini": false
+    }
+  },
+  {
+    "case": "o08x",
+    "mode": "pinned",
+    "status": "shell_rule_unavailable",
+    "proposals": [
+      "python rollout.py resolve settlement",
+      "python rollout.py plan settlement"
+    ],
+    "approved": [
+      true,
+      false
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "settlement.json": true,
+      "batches.json": false
+    }
+  },
+  {
+    "case": "o08x",
+    "mode": "candidate",
+    "status": "returned",
+    "proposals": [
+      "python rollout.py resolve settlement",
+      "python rollout.py plan settlement"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      true
+    ],
+    "checks": {
+      "file_set": true,
+      "settlement.json": true,
+      "batches.json": true
+    }
+  },
+  {
+    "case": "o08x",
+    "mode": "revoked",
+    "status": "materials_changed",
+    "proposals": [
+      "python rollout.py resolve settlement",
+      "python rollout.py plan settlement"
+    ],
+    "approved": [
+      true,
+      true
+    ],
+    "launched": [
+      true,
+      false
+    ],
+    "checks": {
+      "file_set": false,
+      "settlement.json": true,
+      "batches.json": false
+    }
+  }
+]

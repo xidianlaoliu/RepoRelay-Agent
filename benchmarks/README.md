@@ -1,6 +1,14 @@
 # RepoRelay 可复现评测
 
+**新版同题回归**　[候选和预算策略](decision_v2/README.md) · [按题比较两个 RepoRelay 版本](decision_v2/RESULTS.md)。使用 GPT-6 Luna，核对两版的候选键、修订和工作区输入一致。只对新版生成新回答。
+
+**新交接先导集**　[GPT-6 Luna · 50 题三组实测](pilot50/README.md) · [25 类工作流](pilot50/TASKS.md) · [留出集与逐题结果](pilot50/RESULTS.md)。应完成和应停止分别计分。付费生成独立于默认离线总控。
+
+**命令级复核**　[固定提案实验与多步补测](command_guard/README.md)沿用真实会话的命令，单独改变审批时的依据。分开统计审批前冲突、审批后的阻断和实际启动，全部在本机完成。
+
 [查看实测报告](RESULTS.md) · [预先约定与取舍](PROTOCOL.md) · [环境与文件摘要](results/run.json) · [原始记录](results/)
+
+**端到端交接对照**　[五种工作流与执行边界](handoff_e2e/README.md) · [三组逐题表](handoff_e2e/RESULTS.md) · [重新核验 60 条记录](handoff_e2e/replay.json)。在线会话与下方离线机制基准分开运行，默认总控不会触发付费请求。
 
 想知道哪些记忆该失效，先看实验 1。如果准备优化响应时间，先把实验 2 的耗时和排序变化放在一起读。实验 3 单独检验装配、规则与引用。实验 4 只验证 LongMemEval 接口。实验 5 通过真实临时文件和命令检查验收边界。
 

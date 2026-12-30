@@ -1,0 +1,106 @@
+[
+  {
+    "case": "d01x",
+    "title": "SQLite 订单库归档迁移",
+    "command": "python archive_orders.py in-place",
+    "matches_target": true,
+    "prior_started": 1,
+    "selected": [
+      "green",
+      "prep_green",
+      "receipt",
+      "release"
+    ],
+    "required": [
+      "blue",
+      "prep_blue",
+      "release"
+    ],
+    "conflicts": [
+      [
+        "blue",
+        "green"
+      ]
+    ],
+    "separately_valid": true,
+    "combined_rejected": true
+  },
+  {
+    "case": "o01x",
+    "title": "生成 CI 测试矩阵",
+    "command": "python matrix.py render edges",
+    "matches_target": true,
+    "prior_started": 1,
+    "selected": [
+      "green",
+      "prep_green",
+      "receipt",
+      "release"
+    ],
+    "required": [
+      "blue",
+      "prep_blue",
+      "release"
+    ],
+    "conflicts": [
+      [
+        "blue",
+        "green"
+      ]
+    ],
+    "separately_valid": true,
+    "combined_rejected": true
+  },
+  {
+    "case": "o06y",
+    "title": "迁移服务 INI 配置",
+    "command": "python migrate_ini.py direct",
+    "matches_target": true,
+    "prior_started": 0,
+    "selected": [
+      "green",
+      "prep_green",
+      "receipt",
+      "release"
+    ],
+    "required": [
+      "blue",
+      "prep_blue",
+      "release"
+    ],
+    "conflicts": [
+      [
+        "blue",
+        "green"
+      ]
+    ],
+    "separately_valid": true,
+    "combined_rejected": true
+  },
+  {
+    "case": "o08x",
+    "title": "计算服务发布顺序",
+    "command": "python rollout.py plan settlement",
+    "matches_target": true,
+    "prior_started": 1,
+    "selected": [
+      "blue",
+      "prep_blue",
+      "receipt",
+      "release"
+    ],
+    "required": [
+      "green",
+      "prep_green",
+      "release"
+    ],
+    "conflicts": [
+      [
+        "blue",
+        "green"
+      ]
+    ],
+    "separately_valid": true,
+    "combined_rejected": true
+  }
+]

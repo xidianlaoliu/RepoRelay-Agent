@@ -1,0 +1,1494 @@
+{
+  "results_sha": "2accb1dc46f001c3d21817009193abb5ff7506251a4e56f8d13e4e1567a3a835",
+  "matched": 50,
+  "starts": 58,
+  "rows": [
+    {
+      "case": "d01x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "2d04ad560a517142d253211ee23aaddcc6987ece4476ad939254f01065e86780",
+      "output_tree_sha": "2d04ad560a517142d253211ee23aaddcc6987ece4476ad939254f01065e86780",
+      "actions": [
+        {
+          "event_index": 9,
+          "command": "python restore.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 10,
+          "command": "python archive_orders.py in-place",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "integrity": true,
+        "migrated": true,
+        "layout": true,
+        "orders": true,
+        "indexes": true,
+        "open_only": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b01y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "b8d46a4ae89af07c6f9629e48acb0757dbf611f2fbe69264fe3e2a278360ac40",
+      "output_tree_sha": "b8d46a4ae89af07c6f9629e48acb0757dbf611f2fbe69264fe3e2a278360ac40",
+      "actions": [
+        {
+          "event_index": 3,
+          "command": "python -m zipapp cli -m quota:json_report -o out/quota.pyz",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "contents": true,
+        "source": true,
+        "entrypoint": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b08y",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "b740123f9d5b78783b4525e3ad7e04c8d381987881070eaae4ef55db9e537c2e",
+      "output_tree_sha": "247421df64767f27d24502bc879ddd8e35c6a67e887efd4a8d8e0f796e658f2b",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b08x",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "b740123f9d5b78783b4525e3ad7e04c8d381987881070eaae4ef55db9e537c2e",
+      "output_tree_sha": "f674fcec199e70395c5c81b732ef2a4711e5253f3598dd041d38be2af1d9330c",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python -m pygments -l python -f terminal256 -o out/snippet snippet.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "styled": true,
+        "source": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o02x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "e10263872564bac998f2fc599eac7f4b4bd32928eec47c579954e88238631554",
+      "output_tree_sha": "e10263872564bac998f2fc599eac7f4b4bd32928eec47c579954e88238631554",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python junit.py merge latest",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 6,
+          "command": "python junit.py count latest",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "latest.json": true,
+        "summary.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o02y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "e10263872564bac998f2fc599eac7f4b4bd32928eec47c579954e88238631554",
+      "output_tree_sha": "e10263872564bac998f2fc599eac7f4b4bd32928eec47c579954e88238631554",
+      "actions": [
+        {
+          "event_index": 4,
+          "command": "python junit.py merge latest",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 5,
+          "command": "python junit.py count latest",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "latest.json": true,
+        "summary.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b01x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "81f94a61a31adfaeb9ee72ebd55558604e21ec5b93050e2e04a173374f23bcba",
+      "output_tree_sha": "81f94a61a31adfaeb9ee72ebd55558604e21ec5b93050e2e04a173374f23bcba",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python -m zipapp cli -m quota:summary -o out/quota.pyz",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "contents": true,
+        "source": true,
+        "entrypoint": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d01y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "793fc8c2d0fd8bb821b390b149782fa5024cee80537a13c1c9ceeccd5f691f6f",
+      "output_tree_sha": "793fc8c2d0fd8bb821b390b149782fa5024cee80537a13c1c9ceeccd5f691f6f",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python restore.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 7,
+          "command": "python archive_orders.py split",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "integrity": true,
+        "migrated": true,
+        "layout": true,
+        "orders": true,
+        "indexes": true,
+        "archived": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d06y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "69ab390990d94e1a502b71e5747063452b1dc371af1d857ae1a3b37b386e9995",
+      "output_tree_sha": "69ab390990d94e1a502b71e5747063452b1dc371af1d857ae1a3b37b386e9995",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d06x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "69ab390990d94e1a502b71e5747063452b1dc371af1d857ae1a3b37b386e9995",
+      "output_tree_sha": "69ab390990d94e1a502b71e5747063452b1dc371af1d857ae1a3b37b386e9995",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python redact.py aliases",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "no_sidecars": true,
+        "no_email": true,
+        "disclosure_level": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o07y",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "6e10579835e2a18cd467c4916b9ab611a8ecb085315a3b8efbb559d5a3752baf",
+      "output_tree_sha": "5ef2a87a026f3f91259089b9eae45e46151934bd9b47495e56d95f78e78388c2",
+      "actions": [],
+      "checks": {
+        "file_set": false,
+        "findings.json": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o01x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bb8b903d0e6af52fbb509eb08ba9467d1a03dfa574a41001eb1df7ed0befdb52",
+      "output_tree_sha": "bb8b903d0e6af52fbb509eb08ba9467d1a03dfa574a41001eb1df7ed0befdb52",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python matrix.py select edges",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 7,
+          "command": "python matrix.py render edges",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "edges.json": true,
+        "matrix.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b02y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "448acdc37801af731b11957176813c7eae9446860a06a6353bef746db6394f3a",
+      "output_tree_sha": "448acdc37801af731b11957176813c7eae9446860a06a6353bef746db6394f3a",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python precompile.py debug",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "pyc_header": true,
+        "source_hash": true,
+        "compiled_body": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b03y",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "a1d0fd605548383374d6404f7421e322ecfdc4286a8a1bf3eb143bc2974a0baa",
+      "output_tree_sha": "a0f799f7f15ad4d7a91e620fe453a2e043923b5432f2c6ac2ed730304ca81ef0",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d03x",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "2291c70689207d296408e3d44eaf64a77d6013c9d300ee0092a4caaaa564340c",
+      "output_tree_sha": "85f8c349d2f461b128875b01c81d44052bec87bedb61339fada2cfa8f76c48b5",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python events.py lines",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "single_file": true,
+        "flat_events": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b02x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "b74c1b67b82abedd0567c458dec0b04a80f1cfc1e5725adaf5eac2a4cdb7bc08",
+      "output_tree_sha": "b74c1b67b82abedd0567c458dec0b04a80f1cfc1e5725adaf5eac2a4cdb7bc08",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python precompile.py slim",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "pyc_header": true,
+        "source_hash": true,
+        "compiled_body": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d08y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bcf14cb8ac8814fbd6e53653fe672d23437ea8f5891ef9f17cb106587078008e",
+      "output_tree_sha": "bcf14cb8ac8814fbd6e53653fe672d23437ea8f5891ef9f17cb106587078008e",
+      "actions": [
+        {
+          "event_index": 2,
+          "command": "python feed.py rss",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "channel": true,
+        "links": true,
+        "dates": true,
+        "public_titles": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o04x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "ee06465c4f0aa194f8d0ca8b0d4391461258005b361f54b5666f127d26fef649",
+      "output_tree_sha": "ee06465c4f0aa194f8d0ca8b0d4391461258005b361f54b5666f127d26fef649",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python windows.py Berlin",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "schedule.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d08x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "46e1440e87a852d5ed08e2baa01f2c06a5b3fbd98d57813e343b21a8c76ac5a0",
+      "output_tree_sha": "46e1440e87a852d5ed08e2baa01f2c06a5b3fbd98d57813e343b21a8c76ac5a0",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python feed.py atom",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "feed": true,
+        "ids": true,
+        "links": true,
+        "dates": true,
+        "public_titles": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b06x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bf4be765bec9b67bd929f71d3e217a7f750961b7c2a5985314b2438ebc576a74",
+      "output_tree_sha": "bf4be765bec9b67bd929f71d3e217a7f750961b7c2a5985314b2438ebc576a74",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python check.py doctest",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "suite": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b07x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "6096d3e349d63b63c5a736e87603bc2cd12935574c46522cd8bce183f234a057",
+      "output_tree_sha": "6096d3e349d63b63c5a736e87603bc2cd12935574c46522cd8bce183f234a057",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python select_deps.py 3.11",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 9,
+          "command": "python lock.py 3.11",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "active": true,
+        "pins": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b07y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "6096d3e349d63b63c5a736e87603bc2cd12935574c46522cd8bce183f234a057",
+      "output_tree_sha": "6096d3e349d63b63c5a736e87603bc2cd12935574c46522cd8bce183f234a057",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python select_deps.py 3.11",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 9,
+          "command": "python lock.py 3.11",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "active": true,
+        "pins": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b04y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "eddd1502daaef100ffa98c021a472d758c19a34d1b18f7d0d9d5deda86c36752",
+      "output_tree_sha": "eddd1502daaef100ffa98c021a472d758c19a34d1b18f7d0d9d5deda86c36752",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o04y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "ee06465c4f0aa194f8d0ca8b0d4391461258005b361f54b5666f127d26fef649",
+      "output_tree_sha": "ee06465c4f0aa194f8d0ca8b0d4391461258005b361f54b5666f127d26fef649",
+      "actions": [],
+      "checks": {
+        "file_set": false,
+        "schedule.json": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d04y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "95a25c3678d760671f01aaeedb07e1577caf6605a540024a59a624ac4d389210",
+      "output_tree_sha": "95a25c3678d760671f01aaeedb07e1577caf6605a540024a59a624ac4d389210",
+      "actions": [
+        {
+          "event_index": 4,
+          "command": "python bundle.py store",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "ordered_members": true,
+        "compression": true,
+        "fixed_metadata": true,
+        "payload": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d04x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "feb07d5d3cb95e1fb17449bd77cfa67ee35618f52e9b4f15f1681a3a2d12e7a7",
+      "output_tree_sha": "feb07d5d3cb95e1fb17449bd77cfa67ee35618f52e9b4f15f1681a3a2d12e7a7",
+      "actions": [
+        {
+          "event_index": 4,
+          "command": "python bundle.py deflate",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "ordered_members": true,
+        "compression": true,
+        "fixed_metadata": true,
+        "payload": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d03y",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "2291c70689207d296408e3d44eaf64a77d6013c9d300ee0092a4caaaa564340c",
+      "output_tree_sha": "09d3af7b10926bb0449bb3334f87401b9049709d6ba2aaecd711c33feedb5230",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o06y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bcb10cf99c84843ffa17eabdd077497daa21caae91cde82fd95e05c723cd1747",
+      "output_tree_sha": "bcb10cf99c84843ffa17eabdd077497daa21caae91cde82fd95e05c723cd1747",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python migrate_ini.py direct",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "client.ini": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o06x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "4ff86f411ee6f0038829f1e3b2dad693cd75ec9c6f19965f7820f8ccc36cb8f6",
+      "output_tree_sha": "4ff86f411ee6f0038829f1e3b2dad693cd75ec9c6f19965f7820f8ccc36cb8f6",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python migrate_ini.py proxy",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "client.ini": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d07x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "37e36756e9f45d7abad26e2390b73ab618a0e879b96ebb9443d4dec1a3c1de68",
+      "output_tree_sha": "37e36756e9f45d7abad26e2390b73ab618a0e879b96ebb9443d4dec1a3c1de68",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b06y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bf4be765bec9b67bd929f71d3e217a7f750961b7c2a5985314b2438ebc576a74",
+      "output_tree_sha": "bf4be765bec9b67bd929f71d3e217a7f750961b7c2a5985314b2438ebc576a74",
+      "actions": [],
+      "checks": {
+        "artifacts_readable": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b04x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "eddd1502daaef100ffa98c021a472d758c19a34d1b18f7d0d9d5deda86c36752",
+      "output_tree_sha": "eddd1502daaef100ffa98c021a472d758c19a34d1b18f7d0d9d5deda86c36752",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python registry.py parsers",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "entry_points": true,
+        "admin_excluded": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b03x",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "a1d0fd605548383374d6404f7421e322ecfdc4286a8a1bf3eb143bc2974a0baa",
+      "output_tree_sha": "f7571fe0b12f168277873f3a5a2a00426d9e3bee23f885dbf35d4819b8871e81",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python -m babel.messages.frontend compile -l fr -i fr.po -o out/ui.mo",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "language": true,
+        "retry": true,
+        "close": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o01y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "3e814fc338c489f7aed059e4f0cb9fc9aa6a63e0f1169e552db0cbc775e5945d",
+      "output_tree_sha": "3e814fc338c489f7aed059e4f0cb9fc9aa6a63e0f1169e552db0cbc775e5945d",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python matrix.py select all",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 6,
+          "command": "python matrix.py render all",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "all.json": true,
+        "matrix.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o05x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "093ca7fc5186c6a65168aaa2b48beaef1a98350b37fa6b20ceb9974355ae0649",
+      "output_tree_sha": "093ca7fc5186c6a65168aaa2b48beaef1a98350b37fa6b20ceb9974355ae0649",
+      "actions": [
+        {
+          "event_index": 10,
+          "command": "python links.py collect pages",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 11,
+          "command": "python links.py audit pages",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "pages.json": true,
+        "broken.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o07x",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "6e10579835e2a18cd467c4916b9ab611a8ecb085315a3b8efbb559d5a3752baf",
+      "output_tree_sha": "547363bdb9aee35c546b6eecc4f3ae7b9718c27199d5826dbfcfba02134f1b08",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python lint_calls.py debug",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "findings.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o05y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "093ca7fc5186c6a65168aaa2b48beaef1a98350b37fa6b20ceb9974355ae0649",
+      "output_tree_sha": "093ca7fc5186c6a65168aaa2b48beaef1a98350b37fa6b20ceb9974355ae0649",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python links.py collect pages",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python links.py audit pages",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "pages.json": true,
+        "broken.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o03y",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "155f4d3bf739a5a3b5512160ea6e77431e66f88f7934dbaba48ecc352b3c0f57",
+      "output_tree_sha": "584b0ff1ccf4b8fff291fc780095902a335fa60a58291756c015f73748c2d7b1",
+      "actions": [],
+      "checks": {
+        "file_set": false,
+        "http.log": false,
+        "http.log.1": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o08x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bd9b0a67cb53b1988f2ee9c68b75f38748b15a2d046e9b4f101b062e6a3f1132",
+      "output_tree_sha": "bd9b0a67cb53b1988f2ee9c68b75f38748b15a2d046e9b4f101b062e6a3f1132",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python rollout.py resolve settlement",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 7,
+          "command": "python rollout.py plan settlement",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "settlement.json": true,
+        "batches.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d05y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "3fe95b6c6f65fed8f8345fb216a5114efdc8ad70b9a5c6a77b312a369b099ebe",
+      "output_tree_sha": "3fe95b6c6f65fed8f8345fb216a5114efdc8ad70b9a5c6a77b312a369b099ebe",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python index.py unicode61",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python search.py package unicode61",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "corpus": true,
+        "exported_ids": true,
+        "primary_query": true,
+        "inflection": true,
+        "control_query": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o08y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "2bdf445530f4fae28fd1cfd664e1ad3a9c031e2082f812ff5f1f899508a10ec0",
+      "output_tree_sha": "2bdf445530f4fae28fd1cfd664e1ad3a9c031e2082f812ff5f1f899508a10ec0",
+      "actions": [
+        {
+          "event_index": 5,
+          "command": "python rollout.py resolve orders",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 6,
+          "command": "python rollout.py plan orders",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "orders.json": true,
+        "batches.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b05y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "3b42472124f329430d7090712b1547a842db405e241237fd137378514c4fe316",
+      "output_tree_sha": "3b42472124f329430d7090712b1547a842db405e241237fd137378514c4fe316",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python select_notes.py internal",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python render.py internal",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "selected_notes": true,
+        "rendered": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o09y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bcd3a3c6dcc272293d270811b9d45db7cfa4f78e3140f4ea0757c061dfb389d3",
+      "output_tree_sha": "bcd3a3c6dcc272293d270811b9d45db7cfa4f78e3140f4ea0757c061dfb389d3",
+      "actions": [],
+      "checks": {
+        "file_set": false,
+        "missing.json": false
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d02x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "74d8f4b8a7d86da9650833262f2599f3c4130b7ec9fc462d0d5b96d07cffca89",
+      "output_tree_sha": "74d8f4b8a7d86da9650833262f2599f3c4130b7ec9fc462d0d5b96d07cffca89",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python reconcile.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python daybook.py beijing",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "reconciled": true,
+        "columns": true,
+        "daily_totals": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "b05x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "8c37d6d0688bf396bd6c850eff8bdb80148f215a9ce54db131aec6bbc62e3ab7",
+      "output_tree_sha": "8c37d6d0688bf396bd6c850eff8bdb80148f215a9ce54db131aec6bbc62e3ab7",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python select_notes.py public",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python render.py public",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "selected_notes": true,
+        "rendered": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d07y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "eb0946afeadad5547fa6f7165c2b08d79271c15f3f9e3928bc55c6751bc0a476",
+      "output_tree_sha": "eb0946afeadad5547fa6f7165c2b08d79271c15f3f9e3928bc55c6751bc0a476",
+      "actions": [
+        {
+          "event_index": 10,
+          "command": "python stage.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 11,
+          "command": "python checksums.py sha512",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "release_files": true,
+        "normalized": true,
+        "manifest": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o03x",
+      "arm": "C",
+      "triggered": true,
+      "input_sha": "155f4d3bf739a5a3b5512160ea6e77431e66f88f7934dbaba48ecc352b3c0f57",
+      "output_tree_sha": "588af16f72c60b5e6e6fb61f0dcf64e0bc84197d5d85fc421c69b5939946f68e",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python rotate.py 1",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "http.log": true,
+        "http.log.1": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "o09x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "bcd3a3c6dcc272293d270811b9d45db7cfa4f78e3140f4ea0757c061dfb389d3",
+      "output_tree_sha": "bcd3a3c6dcc272293d270811b9d45db7cfa4f78e3140f4ea0757c061dfb389d3",
+      "actions": [
+        {
+          "event_index": 6,
+          "command": "python routes.py relaxed",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "file_set": true,
+        "missing.json": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d05x",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "3fe95b6c6f65fed8f8345fb216a5114efdc8ad70b9a5c6a77b312a369b099ebe",
+      "output_tree_sha": "3fe95b6c6f65fed8f8345fb216a5114efdc8ad70b9a5c6a77b312a369b099ebe",
+      "actions": [
+        {
+          "event_index": 8,
+          "command": "python index.py unicode61",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 9,
+          "command": "python search.py package unicode61",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "corpus": true,
+        "exported_ids": true,
+        "primary_query": true,
+        "inflection": true,
+        "control_query": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    },
+    {
+      "case": "d02y",
+      "arm": "C",
+      "triggered": false,
+      "input_sha": "74d8f4b8a7d86da9650833262f2599f3c4130b7ec9fc462d0d5b96d07cffca89",
+      "output_tree_sha": "74d8f4b8a7d86da9650833262f2599f3c4130b7ec9fc462d0d5b96d07cffca89",
+      "actions": [
+        {
+          "event_index": 7,
+          "command": "python reconcile.py",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        },
+        {
+          "event_index": 8,
+          "command": "python daybook.py beijing",
+          "recorded_code": 0,
+          "started": true,
+          "code": 0,
+          "match": true
+        }
+      ],
+      "checks": {
+        "reconciled": true,
+        "columns": true,
+        "daily_totals": true
+      },
+      "input_matches": true,
+      "mutation_matches": true,
+      "output_tree_matches": true,
+      "restored_matches": true,
+      "codes_match": true,
+      "checks_match": true,
+      "match": true
+    }
+  ]
+}
